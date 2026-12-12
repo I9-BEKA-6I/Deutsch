@@ -1,0 +1,150 @@
+[
+ {
+  "id": "der-hund",
+  "de": "Hund",
+  "article": "der",
+  "pos": "noun",
+  "ru": "собака",
+  "plural": "Hunde",
+  "ex": "Der Hund spielt im Garten.",
+  "exRu": "Собака играет в саду.",
+  "tag": "Стартовый набор"
+ },
+ {
+  "id": "die-katze",
+  "de": "Katze",
+  "article": "die",
+  "pos": "noun",
+  "ru": "кошка",
+  "plural": "Katzen",
+  "ex": "Die Katze schläft auf dem Sofa.",
+  "exRu": "Кошка спит на диване.",
+  "tag": "Стартовый набор"
+ },
+ {
+  "id": "das-haus",
+  "de": "Haus",
+  "article": "das",
+  "pos": "noun",
+  "ru": "дом",
+  "plural": "Häuser",
+  "ex": "Unser Haus hat einen großen Garten.",
+  "exRu": "У нашего дома большой сад.",
+  "tag": "Стартовый набор",
+  "image": "images/das Haus.svg"
+ },
+ {
+  "id": "der-berg",
+  "de": "Berg",
+  "article": "der",
+  "pos": "noun",
+  "ru": "гора",
+  "plural": "Berge",
+  "ex": "Morgen wandern wir auf den Berg.",
+  "exRu": "Завтра мы пойдём в поход на гору.",
+  "tag": "Стартовый набор",
+  "image": "images/der Berg.svg"
+ },
+ {
+  "id": "die-reise",
+  "de": "Reise",
+  "article": "die",
+  "pos": "noun",
+  "ru": "путешествие, поездка",
+  "plural": "Reisen",
+  "ex": "Die Reise nach Österreich war wunderschön.",
+  "exRu": "Поездка в Австрию была чудесной.",
+  "tag": "Стартовый набор"
+ },
+ {
+  "id": "das-glas",
+  "de": "Glas",
+  "article": "das",
+  "pos": "noun",
+  "ru": "стекло, стакан",
+  "plural": "Gläser",
+  "ex": "Er graviert ein Muster in das Glas.",
+  "exRu": "Он гравирует узор на стекле.",
+  "tag": "Стартовый набор",
+  "image": "images/das Glas.svg"
+ },
+ {
+  "id": "die-kamera",
+  "de": "Kamera",
+  "article": "die",
+  "pos": "noun",
+  "ru": "фотоаппарат, камера",
+  "plural": "Kameras",
+  "ex": "Ich nehme die Kamera mit.",
+  "exRu": "Я беру фотоаппарат с собой.",
+  "tag": "Стартовый набор",
+  "image": "images/die Kamera.svg"
+ },
+ {
+  "id": "fahren",
+  "de": "fahren",
+  "pos": "verb",
+  "ru": "ехать",
+  "praesens": "fährt",
+  "praeteritum": "fuhr",
+  "perfekt": "ist gefahren",
+  "ex": "Ich fahre mit dem Zug nach Berlin.",
+  "exRu": "Я еду на поезде в Берлин.",
+  "tag": "Стартовый набор"
+ },
+ {
+  "id": "machen",
+  "de": "machen",
+  "pos": "verb",
+  "ru": "делать",
+  "praesens": "macht",
+  "praeteritum": "machte",
+  "perfekt": "hat gemacht",
+  "ex": "Was machst du am Wochenende?",
+  "exRu": "Что ты делаешь на выходных?",
+  "tag": "Стартовый набор"
+ },
+ {
+  "id": "sehen",
+  "de": "sehen",
+  "pos": "verb",
+  "ru": "видеть",
+  "praesens": "sieht",
+  "praeteritum": "sah",
+  "perfekt": "hat gesehen",
+  "ex": "Von hier sehen wir den See.",
+  "exRu": "Отсюда мы видим озеро.",
+  "tag": "Стартовый набор"
+ },
+ {
+  "id": "schnell",
+  "de": "schnell",
+  "pos": "adj",
+  "ru": "быстрый",
+  "komparativ": "schneller",
+  "superlativ": "am schnellsten",
+  "ex": "Das Boot ist sehr schnell.",
+  "exRu": "Лодка очень быстрая.",
+  "tag": "Стартовый набор"
+ },
+ {
+  "id": "schoen",
+  "de": "schön",
+  "pos": "adj",
+  "ru": "красивый",
+  "komparativ": "schöner",
+  "superlativ": "am schönsten",
+  "ex": "Die Aussicht ist wirklich schön.",
+  "exRu": "Вид действительно красивый.",
+  "tag": "Стартовый набор"
+ },
+ {
+  "id": "heute",
+  "de": "heute",
+  "pos": "other",
+  "ru": "сегодня",
+  "ex": "Heute ist das Wetter gut.",
+  "exRu": "Сегодня хорошая погода.",
+  "tag": "Стартовый набор"
+ }
+]
