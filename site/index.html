@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wortschatz — немецкие слова</title>
-<meta name="claude:search" content="Личный тренажёр немецких слов: добавляешь слова с переводом, артиклем, формами, примером и картинкой, а затем повторяешь их по системе интервальных повторений. Упражнения: написание слова, выбор перевода, сборка предложения, выбор картинки и выбор правильной грамматической формы. Жёлтая шапка в духе словаря, артикли окрашены: der синий, die красный, das зелёный. Слова и картинки также подтягиваются из файла words.json рядом со страницей. Похоже на карточки Anki или Quizlet.">
+<meta name="claude:search" content="Личный тренажёр немецких слов: добавляешь слова с переводом, артиклем, формами, примером и картинкой, а затем повторяешь их по системе интервальных повторений. Упражнения: написание слова, выбор перевода, сборка предложения, выбор картинки, выбор правильной грамматической формы и отдельная тренировка форм глаголов Präteritum и Perfekt. Жёлтая шапка в духе словаря, артикли окрашены: der синий, die красный, das зелёный. Слова и картинки также подтягиваются из файла words.json рядом со страницей. Похоже на карточки Anki или Quizlet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -50,7 +50,7 @@ section[hidden]{display:none}
 .modes{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
 .modes button{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
 .modes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-#card{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,36px);min-height:460px}
+#card,#vcard{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,36px);min-height:460px}
 .cbar{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;font-weight:600}
 .prog{height:6px;background:var(--line);border-radius:6px;margin:10px 0 24px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
 .q{text-align:center}
@@ -135,6 +135,7 @@ h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:16px}
  </div>
  <div class="wrap"><nav>
   <a href="#train" data-v="train">Тренировка</a>
+  <a href="#verbs" data-v="verbs">Глаголы</a>
   <a href="#words" data-v="words">Мои слова</a>
   <a href="#add" data-v="add">Добавить</a>
  </nav></div>
@@ -177,6 +178,34 @@ h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:16px}
   </div>
  </section>
 
+ <section id="v-verbs" hidden>
+  <div class="train">
+   <div>
+    <div class="modes" id="vmodes" role="group" aria-label="Какие формы">
+     <button data-f="both" aria-pressed="true">Präteritum и Perfekt</button>
+     <button data-f="prt" aria-pressed="false">Только Präteritum</button>
+     <button data-f="perf" aria-pressed="false">Только Perfekt</button>
+    </div>
+    <div id="vcard"><div class="empty">Загружаю глаголы…</div></div>
+   </div>
+   <aside>
+    <div class="panel">
+     <h3>Какие глаголы</h3>
+     <div style="display:grid;gap:10px">
+      <select id="vscope" aria-label="Набор глаголов"><option value="seen">Уже начатые в тренировке</option><option value="all">Все глаголы учебника по порядку</option></select>
+      <select id="vkind" aria-label="Тип глаголов"><option value="all">Сильные и слабые</option><option value="irr">Только сильные и неправильные</option><option value="reg">Только слабые (правильные)</option></select>
+     </div>
+     <p class="note" style="margin:10px 0 0" id="vnote"></p>
+    </div>
+    <div class="panel">
+     <h3>Прогресс форм</h3>
+     <div class="bars" id="vbars"></div>
+     <p class="note" style="margin:10px 0 0">Сначала форму выбираете из вариантов, после двух верных ответов подряд — пишете сами. У этой тренировки свои интервалы повторения.</p>
+    </div>
+   </aside>
+  </div>
+ </section>
+
  <section id="v-words" hidden>
   <div class="tools">
    <input id="q" type="text" placeholder="Поиск по слову или переводу" aria-label="Поиск">
@@ -185,6 +214,7 @@ h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:16px}
     <option value="due">К повторению</option>
     <option value="new">Ещё не начатые</option>
     <option value="learn">Выученные</option>
+    <option value="verb">Глаголы</option>
     <option value="noimg">Без картинки</option>
    </select>
    <button class="btn" id="copyall">Скопировать список</button>
@@ -398,7 +428,9 @@ function grade(w,res){
  else if(res==='bad'){n.lvl=0;n.wrong=(n.wrong||0)+1}
  n.due=res==='bad'?today():res==='near'?addDays(1):addDays(IV[n.lvl]||1);
  n.last=Date.now();
- store.save(n);
+ store.save(n);bump(res);
+}
+function bump(res){
  const t=today();
  if(stats.day!==t){stats.streak=stats.day===addDays(-1)?(stats.streak||0)+1:1;stats.day=t;stats.n=0;stats.ok=0}
  stats.n++;if(res==='ok')stats.ok++;
@@ -640,12 +672,13 @@ function refresh(){
  $('#bars').innerHTML=g.map(([l,f])=>{const c=words.filter(f).length;return `<div><span>${l}</span><span><i style="width:${Math.max(c?4:0,c/max*100)}%"></i></span><em>${c}</em></div>`}).join('');
  if(view()==='words')renderList();
  if(!ses&&loaded&&view()==='train'&&!$('#card .done'))startSession(false);
+ if(loaded&&view()==='verbs'){vBars();if(!vses&&!$('#vcard .done'))vStart(false)}
 }
 function dueText(w){if(isNew(w))return 'ещё не начато';if(isDue(w))return 'сегодня';const d=Math.round((new Date(w.due+'T00:00')-new Date(today()+'T00:00'))/864e5);return `через ${d} дн.`}
 function renderList(){
  const q=$('#q').value.trim().toLowerCase(),f=$('#flt').value;
  let l=words.filter(w=>!q||full(w).toLowerCase().includes(q)||(w.ru||'').toLowerCase().includes(q)||(w.tag||'').toLowerCase().includes(q));
- l=l.filter(w=>f==='all'||(f==='due'&&isDue(w))||(f==='new'&&isNew(w))||(f==='learn'&&w.lvl>=5)||(f==='noimg'&&!imgSrc(w)));
+ l=l.filter(w=>f==='all'||(f==='due'&&isDue(w))||(f==='new'&&isNew(w))||(f==='learn'&&w.lvl>=5)||(f==='noimg'&&!imgSrc(w))||(f==='verb'&&w.pos==='verb'));
  l.sort(byAdded);
  if(!words.length){$('#list').innerHTML=`<div class="empty">Здесь появятся ваши слова. <a href="#add">Добавить первое</a></div>`;return}
  if(!l.length){$('#list').innerHTML=`<div class="empty">Ничего не найдено</div>`;return}
@@ -773,13 +806,139 @@ ${SCHEMA}`);
  $('#bulk').value='';b.disabled=false;
 });
 
+/* ---------- verb forms trainer ---------- */
+let vmode='both',vses=null;
+const VF={prt:'Präteritum',perf:'Perfekt'};
+const verbsAll=()=>words.filter(w=>w.pos==='verb'&&w.forms?.prt&&w.forms?.perf);
+function vStem(w){const t=w.forms.prt.trim().split(/\s+/);const part=t.length>1?t[t.length-1]:'';let inf=w.de.trim();if(part&&inf.startsWith(part))inf=inf.slice(part.length);return{stem:inf.replace(/e?n$/,''),part}}
+function isRegular(w){const{stem}=vStem(w);const p=w.forms.prt.trim().split(/\s+/)[0];return p===stem+'te'||p===stem+'ete'}
+function vPool(){
+ let l=verbsAll();const k=$('#vkind').value;
+ if(k==='irr')l=l.filter(w=>!isRegular(w));else if(k==='reg')l=l.filter(isRegular);
+ l.sort(byAdded);
+ if($('#vscope').value==='seen'){
+  const s=l.filter(w=>w.seen>0||w.vf);
+  if(s.length>=4)return{l:s,note:`Глаголов в тренировке: ${s.length} — те, что вы уже начали учить.`};
+  return{l:l.slice(0,12),note:'Начатых глаголов пока мало, поэтому взяты первые 12 глаголов учебника.'};
+ }
+ return{l,note:`Глаголов: ${l.length}, по порядку учебника.`};
+}
+const vForms=()=>vmode==='both'?['prt','perf']:[vmode];
+function vBars(){
+ const {l}=vPool();
+ $('#vbars').innerHTML=vForms().map(f=>{
+  const st=l.map(w=>(w.vf||{})[f]);const n=l.length||1;
+  const learn=st.filter(x=>x&&x.l>=3).length,work=st.filter(x=>x&&x.l<3).length;
+  return `<div><span>${VF[f]}</span><span><i style="width:${Math.max(learn?4:0,learn/n*100)}%;background:var(--okb)"></i></span><em>${learn}</em></div><div><span class="note">в работе</span><span><i style="width:${Math.max(work?4:0,work/n*100)}%"></i></span><em>${work}</em></div>`;
+ }).join('')+`<p class="note" style="margin:6px 0 0">Зелёным — форма выучена (3+ верных ответа подряд).</p>`;
+}
+function vStart(force){
+ if(!loaded)return;
+ const {l,note}=vPool();$('#vnote').textContent=note;vBars();
+ if(!l.length){vses=null;$('#vcard').innerHTML=`<div class="empty"><h2 style="color:var(--ink)">Нет глаголов с формами</h2><p>Добавьте глаголы с Präteritum и Perfekt или смените фильтр справа.</p></div>`;return}
+ const items=[];l.forEach(w=>vForms().forEach(f=>items.push({id:w.id,f,st:(w.vf||{})[f],a:w.added||0})));
+ let due=shuffle(items.filter(i=>i.st&&i.st.d<=today())).sort((a,b)=>a.st.l-b.st.l).slice(0,15);
+ let fresh=items.filter(i=>!i.st).sort((a,b)=>a.a-b.a||(a.f==='prt'?-1:1)).slice(0,Math.max(6,15-due.length));
+ if(!force&&!due.length){
+  const nxt=items.filter(i=>i.st).map(i=>i.st.d).sort()[0];
+  if(!fresh.length){vses=null;$('#vcard').innerHTML=`<div class="done"><div class="big">Формы повторены!</div><p class="hint">${nxt?'Следующее повторение: '+esc(nxt)+'. ':''}Можно потренироваться ещё — пойдут самые слабые формы.</p><div class="row"><button class="btn pri" data-v="force">Тренироваться ещё</button></div></div>`;return}
+ }
+ if(force&&!due.length&&!fresh.length)due=shuffle(items).sort((a,b)=>a.st.l-b.st.l).slice(0,12);
+ const q=shuffle([...due,...fresh]).map(i=>({id:i.id,f:i.f}));
+ vses={q,i:0,ok:0,near:0,bad:0,re:new Set(),miss:[],done:false,cur:null};
+ vShow();
+}
+function vDistr(w,f){
+ const c=w.forms[f],{stem,part}=vStem(w),P=part?' '+part:'',set=new Set();
+ if(f==='prt'){set.add(stem+'te'+P);const t=c.split(' ');set.add(t[0]+(t[0].endsWith('e')?'n':'te')+(t[1]?' '+t[1]:''))}
+ else{const [aux,...r]=c.split(' ');const pp=r.join(' ');set.add((aux==='hat'?'ist':'hat')+' '+pp);
+  const ge=(part||'')+'ge'+stem;set.add(aux+' '+ge+'t');set.add(aux+' '+ge+'en');}
+ variants(c,f).forEach(x=>set.add(x));
+ set.delete(c);
+ return shuffle([...set].filter(x=>x&&x.length>2)).slice(0,3);
+}
+function vShow(){
+ if(vses.i>=vses.q.length)return vSummary();
+ const it=vses.q[vses.i];const w=words.find(x=>x.id===it.id);
+ if(!w){vses.i++;return vShow()}
+ const st=(w.vf||{})[it.f];const lvl=st?.l||0;const type=lvl<2?'choose':'type';
+ vses.done=false;vses.cur={w,f:it.f,type};
+ const c=w.forms[it.f];
+ let body;
+ if(type==='choose'){
+  const opts=shuffle([c,...vDistr(w,it.f)]);vses.cur.opts=opts;vses.cur.ci=opts.indexOf(c);
+  body=`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-v="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+ }else body=`<input id="vans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${it.f==='perf'?'hat … / ist …':'…'}" aria-label="Ответ">
+  <div class="uml">${['ä','ö','ü','ß'].map(x=>`<button data-v="uml" data-c="${x}" tabindex="-1">${x}</button>`).join('')}</div>
+  <div class="row"><button class="btn pri" data-v="check">Проверить</button><button class="btn" data-v="idk">Не знаю</button></div>`;
+ $('#vcard').innerHTML=`<div class="cbar"><span>${VF[it.f]} · ${type==='choose'?'выберите форму':'напишите форму'}</span><span>${vses.i+1} / ${vses.q.length}</span></div><div class="prog"><i style="width:${vses.i/vses.q.length*100}%"></i></div>
+ <div class="q"><div class="big">${esc(w.de)} <button class="ic" data-v="say" aria-label="Произнести">${ICON.say}</button></div><div class="hint">${esc(w.ru)} · Präsens: er ${esc(w.forms.p3||'')}</div>
+ <div class="big" style="font-size:clamp(22px,3.4vw,30px);margin-top:18px">${VF[it.f]}: <span class="hint" style="font-size:inherit">er/sie/es</span> ___</div>${body}</div><div id="vfb"></div>`;
+ $('#vans')?.focus({preventScroll:true});
+}
+function vCheck(){
+ const {w,f}=vses.cur,c=w.forms[f],v=$('#vans').value;if(!v.trim())return;
+ const st=x=>norm(x).replace(/^(er|sie|es|er\/sie\/es)\s+/,'');
+ let res='bad',msg=`Ваш ответ: ${esc(v)}`;
+ const a=st(v),b=norm(c);
+ if(a===b){res='ok';msg=''}
+ else if(fold(a)===fold(b)){res='near';msg='Не забывайте умлауты и ß.'}
+ else if(f==='perf'&&a.split(' ').slice(1).join(' ')===b.split(' ').slice(1).join(' ')&&a.split(' ').length>1){res='near';msg=`Причастие верное, но вспомогательный глагол — <b>${esc(c.split(' ')[0])}</b>.`}
+ else if(f==='perf'&&a.split(' ').length===1&&a===b.split(' ').slice(1).join(' ')){res='near';msg=`Не забудьте вспомогательный глагол: <b>${esc(c.split(' ')[0])}</b>.`}
+ else if(b.length>3&&lev(a,b)===1){res='near';msg='Опечатка в одну букву.'}
+ $('#vans').disabled=true;vFeedback(res,msg);
+}
+function vFeedback(res,msg){
+ if(vses.done)return;vses.done=true;
+ const {w,f}=vses.cur;const vf={...(w.vf||{})};const s={l:0,...(vf[f]||{})};
+ if(res==='ok'){s.l=Math.min(s.l+1,IV.length-1);s.d=addDays(IV[s.l]||1)}
+ else if(res==='near')s.d=addDays(1);
+ else{s.l=0;s.d=today()}
+ vf[f]=s;store.save({...w,vf});bump(res);vses[res]++;
+ if(res==='bad'&&!vses.re.has(w.id+f)){vses.re.add(w.id+f);vses.q.push({id:w.id,f});vses.miss.push(w.id)}
+ const F=w.forms;
+ $('#vfb').innerHTML=`<div class="fb ${res}"><b>${{ok:'Верно!',near:'Почти!',bad:'Неверно'}[res]}</b> ${msg}
+ <div class="ans">${esc(w.de)} — ${f==='prt'?'<u>':''}${esc(F.prt)}${f==='prt'?'</u>':''} — ${f==='perf'?'<u>':''}${esc(F.perf)}${f==='perf'?'</u>':''} <button class="ic" data-v="say" aria-label="Произнести">${ICON.say}</button></div>
+ <div class="note">${isRegular(w)?'слабый (правильный) глагол':'сильный / неправильный глагол'} · ${esc(w.ru)}</div>
+ <button class="btn pri" data-v="next" id="vnext" style="margin-top:12px">Дальше</button></div>`;
+ document.querySelectorAll('#vcard .row .btn').forEach(b=>b.disabled=true);
+ $('#vnext').focus({preventScroll:true});$('#vfb').scrollIntoView({block:'nearest',behavior:'smooth'});
+ if(res!=='bad')vSay(w);
+}
+const vSay=w=>say(`${w.de}, ${w.forms.prt}, ${w.forms.perf}`);
+function vSummary(){
+ const total=vses.ok+vses.near+vses.bad;const miss=[...new Set(vses.miss)].map(id=>words.find(x=>x.id===id)).filter(Boolean);
+ $('#vcard').innerHTML=`<div class="done"><div class="hint">Раунд завершён</div><div class="big">${vses.ok} из ${total}</div><p class="hint">верно с первого раза${vses.near?` · почти: ${vses.near}`:''}</p>
+ ${miss.length?`<p style="margin-top:20px"><b>Повторите:</b><br>${miss.map(w=>`${esc(w.de)} — ${esc(w.forms.prt)} — ${esc(w.forms.perf)}`).join('<br>')}</p>`:''}
+ <div class="row"><button class="btn pri" data-v="again">Следующий раунд</button></div></div>`;
+ vses=null;vBars();
+}
+$('#vcard').addEventListener('click',e=>{
+ const b=e.target.closest('[data-v]');if(!b)return;const a=b.dataset.v;const c=vses?.cur;
+ if(a==='say'&&c)vSay(c.w);
+ else if(a==='next'){vses.i++;vShow()}
+ else if(a==='check')vCheck();
+ else if(a==='idk'&&c&&!vses.done){const i=$('#vans');if(i)i.disabled=true;vFeedback('bad','')}
+ else if(a==='uml'){const i=$('#vans');if(i&&!i.disabled){const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+b.dataset.c+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1)}}
+ else if(a==='opt'&&c&&!vses.done){const v=+b.dataset.i;const all=[...document.querySelectorAll('#vcard .opt')];all.forEach(x=>x.disabled=true);all[c.ci]?.classList.add('right');if(v!==c.ci)b.classList.add('wrong');vFeedback(v===c.ci?'ok':'bad','')}
+ else if(a==='again'||a==='force')vStart(true);
+});
+document.addEventListener('keydown',e=>{
+ if(view()!=='verbs'||!vses)return;const tag=e.target.tagName;
+ if(e.key==='Enter'){if(vses.done){e.preventDefault();vses.i++;vShow()}else if(e.target.id==='vans'){e.preventDefault();vCheck()}}
+ else if(/^[1-4]$/.test(e.key)&&tag!=='INPUT'&&tag!=='SELECT'&&!vses.done){const o=document.querySelectorAll('#vcard .opt')[+e.key-1];if(o)o.click()}
+});
+$('#vmodes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vmode=b.dataset.f;document.querySelectorAll('#vmodes button').forEach(x=>x.setAttribute('aria-pressed',x===b));vses=null;vStart(false)});
+['vscope','vkind'].forEach(id=>$('#'+id).addEventListener('change',()=>{try{localStorage.setItem('wz-'+id,$('#'+id).value)}catch{}vses=null;vStart(false)}));
+try{for(const id of ['vscope','vkind']){const v=localStorage.getItem('wz-'+id);if(v)$('#'+id).value=v}}catch{}
+
 /* ---------- toast & routing ---------- */
 let tT=null;
 function toast(t,undo,sticky){
  $('#toast-t').textContent=t;const b=$('#toast-b');b.hidden=!undo;b.onclick=()=>{undo();$('#toast').style.display='none'};
  $('#toast').style.display='flex';clearTimeout(tT);if(!sticky)tT=setTimeout(()=>$('#toast').style.display='none',undo?6000:3000);
 }
-const VIEWS=['train','words','add'];
+const VIEWS=['train','verbs','words','add'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'train'}
 function route(){
  const v=view();
@@ -787,6 +946,7 @@ function route(){
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='words')renderList();
  if(v==='train'&&loaded&&!ses)startSession(false);
+ if(v==='verbs'&&loaded&&!vses)vStart(false);
  if(v==='add'&&!editId)fillForm(null);
 }
 window.addEventListener('hashchange',route);
