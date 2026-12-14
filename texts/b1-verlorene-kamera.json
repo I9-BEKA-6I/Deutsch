@@ -1,0 +1,55 @@
+{
+ "id": "b1-verlorene-kamera",
+ "title": "Die verlorene Kamera",
+ "level": "B1",
+ "topic": "Путешествия · Präteritum",
+ "text": "Als Jonas letzten Sommer durch Norwegen {{pick:reiste|reist|gereist}}, passierte ihm etwas Unerwartetes. An einem Morgen wanderte er allein zu einem Wasserfall, {{pick:der|den|dem}} in keinem Reiseführer stand. Der Weg war steil und rutschig, {{pick:trotzdem|deshalb|obwohl}} wollte er unbedingt ein Video für seinen Kanal drehen.\n\nOben angekommen, stellte er seine Kamera auf einen Stein und filmte eine halbe Stunde lang. Erst im Tal bemerkte er, dass seine Kamera nicht mehr in seinem {{type:Rucksack|рюкзак}} war. Er ärgerte sich sehr, denn auf der Speicherkarte {{pick:waren|wurden|hatten}} alle Aufnahmen der letzten zwei Wochen.\n\nWeil es schon dunkel wurde, {{type:konnte|können → Präteritum}} er nicht mehr zurückgehen. Am nächsten Tag stieg er noch einmal hinauf, aber die Kamera war weg. Enttäuscht schrieb er einen Beitrag in einer Facebook-Gruppe für Wanderer. Zwei Tage später meldete sich eine ältere Frau aus dem Dorf: Ihr Enkel {{pick:hatte|war|wurde}} die Kamera gefunden und mit nach Hause genommen.\n\nJonas holte sie sofort ab und wollte dem Jungen Geld geben, doch die Familie lehnte ab. Stattdessen lud sie ihn zum Abendessen {{type:ein|einladen: отделяемая приставка}}. Heute sagt Jonas: „Wenn ich die Kamera nicht verloren {{pick:hätte|habe|wäre}}, hätte ich diese wunderbaren Menschen nie {{type:kennengelernt|познакомиться: kennenlernen → Partizip II}}.“",
+ "questions": [
+  {
+   "q": "Warum ging Jonas zum Wasserfall?",
+   "options": [
+    "Er wollte dort ein Video drehen",
+    "Er suchte seine Kamera",
+    "Eine Frau aus dem Dorf hatte ihn eingeladen"
+   ],
+   "answer": 0,
+   "why": "«…wollte er unbedingt ein Video für seinen Kanal drehen.»"
+  },
+  {
+   "q": "Der Wasserfall ist bei Touristen sehr bekannt.",
+   "rfn": "falsch",
+   "why": "Водопада нет ни в одном путеводителе — значит, туристы о нём почти не знают."
+  },
+  {
+   "q": "Jonas ging noch am selben Abend zurück, um die Kamera zu suchen.",
+   "rfn": "falsch",
+   "why": "Уже темнело, поэтому он поднялся снова только на следующий день."
+  },
+  {
+   "q": "Wer hat die Kamera gefunden?",
+   "options": [
+    "Eine ältere Frau",
+    "Der Enkel einer Frau aus dem Dorf",
+    "Ein anderer Wanderer"
+   ],
+   "answer": 1,
+   "why": "«Ihr Enkel hatte die Kamera gefunden…»"
+  },
+  {
+   "q": "Die Familie wollte für die Kamera eine Belohnung.",
+   "rfn": "falsch",
+   "why": "Семья отказалась от денег и вместо этого пригласила его на ужин."
+  },
+  {
+   "q": "Jonas hat in Norwegen auch Polarlichter gesehen.",
+   "rfn": "nicht",
+   "why": "О северном сиянии в тексте ничего нет."
+  },
+  {
+   "q": "Am Ende ist Jonas froh über das, was passiert ist.",
+   "rfn": "richtig",
+   "why": "Он говорит, что без потери камеры не познакомился бы с этими замечательными людьми."
+  }
+ ],
+ "order": 101
+}

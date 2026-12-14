@@ -1,0 +1,50 @@
+{
+ "id": "b1-tag-ohne-handy",
+ "title": "Ein Tag ohne Handy",
+ "level": "B1",
+ "topic": "Эксперимент · Konjunktiv II",
+ "text": "Letzten Monat machte unser Kurs an der Volkshochschule ein Experiment: Einen ganzen Tag lang {{pick:sollten|sollen|gesollt}} wir unser Handy nicht benutzen. Ich hielt das zuerst für eine einfache Aufgabe, {{pick:denn|weil|obwohl}} ich war mir sicher: So oft benutze ich es gar nicht. Doch schon am Morgen merkte ich, wie oft ich automatisch nach dem Telefon griff.\n\nOhne Wecker-App musste ich einen alten Wecker benutzen, {{pick:den|der|dem}} ich im Keller gefunden hatte. In der U-Bahn las ich zum ersten Mal seit Langem ein Buch, statt auf den Bildschirm zu {{type:schauen|смотреть}}. Mittags wollte ich mich mit einer Freundin treffen, aber wir hatten keine genaue Uhrzeit vereinbart. Ich wartete fast eine Stunde im Café, {{pick:bis|als|wenn}} sie endlich kam.\n\nAm Nachmittag passierte etwas Überraschendes: Ich wurde ruhiger. Ich bemerkte Dinge, die ich sonst {{type:übersehe|не замечать: übersehen → Präsens, ich}}: das Licht auf dem Fluss, die Gespräche der Leute um mich herum. Am Abend war ich müde, aber zufrieden.\n\nNatürlich habe ich am nächsten Tag mein Handy wieder eingeschaltet. Trotzdem hat sich etwas geändert: Beim Essen lege ich es jetzt in ein anderes {{type:Zimmer|комната}}, und am Sonntag bleibt es oft {{pick:ausgeschaltet|ausschalten|ausgeschalten}}. Ich glaube, ohne das Experiment {{pick:hätte|wäre|würde}} ich nie bemerkt, wie sehr mich das Handy ablenkt.",
+ "questions": [
+  {
+   "q": "Wer hatte die Idee für das Experiment?",
+   "options": [
+    "Die Freundin",
+    "Der Kurs an der Volkshochschule",
+    "Die Familie der Person"
+   ],
+   "answer": 1,
+   "why": "«…machte unser Kurs an der Volkshochschule ein Experiment.»"
+  },
+  {
+   "q": "Am Anfang dachte die Person, dass die Aufgabe schwer wird.",
+   "rfn": "falsch",
+   "why": "«Ich hielt das zuerst für eine einfache Aufgabe.»"
+  },
+  {
+   "q": "Warum musste die Person im Café lange warten?",
+   "options": [
+    "Die Freundin hatte das Treffen vergessen",
+    "Sie hatten keine genaue Uhrzeit vereinbart",
+    "Die U-Bahn hatte Verspätung"
+   ],
+   "answer": 1,
+   "why": "Без телефона они не смогли договориться о точном времени."
+  },
+  {
+   "q": "Ohne Handy wurde die Person am Nachmittag nervöser.",
+   "rfn": "falsch",
+   "why": "«Ich wurde ruhiger.»"
+  },
+  {
+   "q": "Die Person benutzt ihr Handy jetzt gar nicht mehr.",
+   "rfn": "falsch",
+   "why": "На следующий день телефон снова включён — изменились только привычки."
+  },
+  {
+   "q": "Auch die Freundin hat an dem Experiment teilgenommen.",
+   "rfn": "nicht",
+   "why": "Участвовала ли подруга, не сказано."
+  }
+ ],
+ "order": 104
+}

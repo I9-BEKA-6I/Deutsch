@@ -1,0 +1,55 @@
+{
+ "id": "b1-glas-mit-geschichte",
+ "title": "Glas mit Geschichte",
+ "level": "B1",
+ "topic": "Работа · пассив",
+ "text": "Seit drei Jahren betreibt Elena eine kleine Werkstatt für Glasgravur in Leipzig. Früher arbeitete sie als Grafikdesignerin in einer großen Agentur, {{pick:aber|denn|weil}} die Arbeit am Computer machte sie auf Dauer unzufrieden. „Ich wollte etwas mit meinen Händen schaffen“, erzählt sie.\n\nIn ihrer Werkstatt {{pick:werden|sind|haben}} vor allem Geschenke hergestellt: Weingläser für Hochzeiten, Vasen mit Namen oder Glasplatten mit Fotos. Jeder Auftrag beginnt mit einem Gespräch, {{pick:in dem|in der|in den}} Elena genau fragt, was sich der Kunde wünscht. Danach zeichnet sie das Motiv und überträgt es auf das {{type:Glas|стекло}}.\n\nAm schwierigsten sind Porträts, denn schon ein kleiner Fehler kann ein ganzes Gesicht verändern. Für ein einziges Porträt {{type:braucht|brauchen → Präsens, sie}} Elena manchmal zwei volle Tage. {{pick:Deshalb|Trotzdem|Obwohl}} sind diese Aufträge auch die teuersten.\n\nIhre Kunden findet Elena fast nur über soziale Netzwerke. Jede Woche veröffentlicht sie kurze Videos, in denen man sieht, wie ein Motiv langsam im Glas {{pick:entsteht|entstehen|entstanden}}. „Die Leute lieben es, den Prozess zu sehen“, sagt sie. Wenn sie mehr Zeit {{pick:hätte|hat|wäre}}, würde sie gern Kurse für Anfänger anbieten. Im Moment ist sie aber bis zum Frühling {{type:ausgebucht|всё занято, нет свободных дат}}.",
+ "questions": [
+  {
+   "q": "Was hat Elena früher gemacht?",
+   "options": [
+    "Sie war Fotografin",
+    "Sie arbeitete als Grafikdesignerin",
+    "Sie hatte schon eine andere Werkstatt"
+   ],
+   "answer": 1,
+   "why": "«Früher arbeitete sie als Grafikdesignerin in einer großen Agentur.»"
+  },
+  {
+   "q": "Elena arbeitet lieber mit den Händen als am Computer.",
+   "rfn": "richtig",
+   "why": "Работа за компьютером её не устраивала: «Ich wollte etwas mit meinen Händen schaffen.»"
+  },
+  {
+   "q": "Warum sind Porträts besonders teuer?",
+   "options": [
+    "Weil das Glas teurer ist",
+    "Weil sie sehr viel Zeit brauchen",
+    "Weil nur wenige Kunden sie bestellen"
+   ],
+   "answer": 1,
+   "why": "На один портрет уходит до двух полных дней — «Deshalb» они самые дорогие."
+  },
+  {
+   "q": "Die meisten Kunden finden Elena über das Internet.",
+   "rfn": "richtig",
+   "why": "Клиентов она находит «fast nur über soziale Netzwerke»."
+  },
+  {
+   "q": "Elena bietet zurzeit Kurse für Anfänger an.",
+   "rfn": "falsch",
+   "why": "Konjunktiv II: курсы она проводила бы, если бы было больше времени, — сейчас их нет."
+  },
+  {
+   "q": "Im Winter hat Elena wenig zu tun.",
+   "rfn": "falsch",
+   "why": "Она полностью занята до весны — значит, и зимой работы много."
+  },
+  {
+   "q": "Elena hat zwei Mitarbeiterinnen.",
+   "rfn": "nicht",
+   "why": "О сотрудниках в тексте ничего не сказано."
+  }
+ ],
+ "order": 102
+}

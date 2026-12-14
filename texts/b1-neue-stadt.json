@@ -1,0 +1,50 @@
+{
+ "id": "b1-neue-stadt",
+ "title": "Allein in der großen Stadt",
+ "level": "B1",
+ "topic": "Переезд · придаточные",
+ "text": "Vor einem halben Jahr ist Daniel aus einem kleinen Dorf in Bayern nach Hamburg gezogen, {{pick:weil|denn|deshalb}} er dort eine Stelle als Ingenieur bekommen hatte. Am Anfang fand er alles aufregend: den Hafen, die vielen Menschen, die Konzerte. {{pick:Nach|Seit|Vor}} ein paar Wochen fühlte er sich jedoch ziemlich einsam.\n\nIn seinem Dorf kannte jeder jeden. Wenn er Hilfe brauchte, {{type:rief|anrufen → Präteritum}} er einfach einen Nachbarn an. In Hamburg dagegen kannte er nicht einmal die Namen der Leute in seinem Haus. Seine Kollegen waren zwar nett, aber nach der Arbeit gingen alle schnell nach Hause zu ihren {{type:Familien|семья, мн. ч.}}.\n\nEines Tages sah er im Treppenhaus einen Zettel: Die Nachbarin aus dem dritten Stock suchte jemanden, {{pick:der|den|dem}} ihr beim Tragen eines Schranks helfen konnte. Daniel klingelte bei ihr, und zusammen schafften sie es in einer Stunde. {{pick:Danach|Davor|Dagegen}} lud sie ihn auf einen Kaffee ein. So erfuhr er, dass es im Viertel einen Laufclub gab, der sich jeden {{type:Samstag|суббота}} im Park traf.\n\nInzwischen läuft Daniel jede Woche mit der Gruppe und hat dort echte Freunde gefunden. „Hätte ich den Zettel nicht gelesen, {{pick:wäre|hätte|würde}} ich wahrscheinlich immer noch allein“, sagt er. Zurück ins Dorf möchte er nicht mehr {{type:ziehen|переезжать}}.",
+ "questions": [
+  {
+   "q": "Warum ist Daniel nach Hamburg gezogen?",
+   "options": [
+    "Wegen einer neuen Arbeitsstelle",
+    "Wegen seiner Freundin",
+    "Weil er Konzerte liebt"
+   ],
+   "answer": 0,
+   "why": "«…weil er dort eine Stelle als Ingenieur bekommen hatte.»"
+  },
+  {
+   "q": "Am Anfang gefiel Daniel das Leben in Hamburg.",
+   "rfn": "richtig",
+   "why": "«Am Anfang fand er alles aufregend.»"
+  },
+  {
+   "q": "Daniels Kollegen verbrachten viel Freizeit mit ihm.",
+   "rfn": "falsch",
+   "why": "После работы коллеги быстро расходились по домам к семьям."
+  },
+  {
+   "q": "Wie hat Daniel vom Laufclub erfahren?",
+   "options": [
+    "Von seinen Kollegen",
+    "Von seiner Nachbarin",
+    "Aus dem Internet"
+   ],
+   "answer": 1,
+   "why": "Он узнал о клубе за кофе у соседки: «So erfuhr er…»"
+  },
+  {
+   "q": "Daniel möchte bald wieder in seinem Dorf wohnen.",
+   "rfn": "falsch",
+   "why": "«Zurück ins Dorf möchte er nicht mehr ziehen.»"
+  },
+  {
+   "q": "Daniel ist schon einen Marathon gelaufen.",
+   "rfn": "nicht",
+   "why": "О марафоне в тексте ничего не сказано."
+  }
+ ],
+ "order": 103
+}

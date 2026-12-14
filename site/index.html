@@ -964,7 +964,8 @@ $('#vmodes').addEventListener('click',e=>{const b=e.target.closest('button');if(
 try{for(const id of ['vscope','vkind']){const v=localStorage.getItem('wz-'+id);if(v)$('#'+id).value=v}}catch{}
 
 /* ---------- Lesen ---------- */
-let texts=null,aiStories=[],reading={},rd=null,rdGen=false;
+let texts=null,aiStories=[],reading={},rd=null,rdGen='';
+const isB1=t=>/^B/i.test(t.level||'');
 const RFN={richtig:'richtig',falsch:'falsch',nicht:'steht nicht im Text'};
 async function lesenOpen(){
  if(!texts){try{const r=await fetch('texts.json',{cache:'no-store'});texts=r.ok?await r.json():[]}catch{texts=[]}if(!Array.isArray(texts))texts=[]}
@@ -975,11 +976,12 @@ function gapsOf(t){return((t.text||'').match(/\{\{(pick|type):[^}]*\}\}/g)||[]).
 function lesenLib(){
  if(!texts)return;
  const L=allStories();
+ const card=t=>{const r=reading[t.id];
+  return `<button class="story" data-s="${esc(t.id)}"><span class="note">${esc(t.level||'')} · ${esc(t.topic||'')}${t.ai?' · создан ИИ':''}</span><h3>${esc(t.title)}</h3><span class="note">${gapsOf(t)} пропусков · ${(t.questions||[]).length} вопросов</span><span class="sc" style="color:${r?(r.best===r.max?'var(--okb)':'var(--ink)'):'var(--mut)'}">${r?`Лучший результат: ${r.best} из ${r.max}`:'Ещё не читали'}</span></button>`};
+ const gen=lv=>`<button class="story gen ai" data-gen="${lv}"><span class="note">Новый текст · ${lv}</span><h3>${rdGen===lv?'Пишу рассказ…':'Рассказ из моих слов'}</h3><span class="note">${lv==='B1'?'ИИ напишет историю уровня B1: придаточные, Präteritum, пассив, Konjunktiv II — со словами, которые вы учите.':'ИИ напишет историю уровня A2 со словами, которые вы сейчас учите.'}</span></button>`;
+ const grp=[['A1–A2','Короткие истории: настоящее время и Perfekt, простые вопросы.',L.filter(t=>!isB1(t)),'A2'],['B1','Длиннее и сложнее: придаточные предложения, Präteritum, пассив, Konjunktiv II, больше вопросов на вывод.',L.filter(isB1),'B1']];
  $('#lesen').innerHTML=`<h2>Lesen</h2><p class="note" style="margin-top:-8px;max-width:70ch">Прочитайте рассказ, заполните пропуски — где-то слово выбирается из списка, где-то его нужно вписать самому (подсказка в поле) — и ответьте на вопросы. Часть вопросов требует вывода: ответа нет в тексте дословно.</p>
- <div class="lib">${L.map(t=>{const r=reading[t.id];const max=gapsOf(t)+(t.questions||[]).length;
-  return `<button class="story" data-s="${esc(t.id)}"><span class="note">${esc(t.level||'')} · ${esc(t.topic||'')}${t.ai?' · создан ИИ':''}</span><h3>${esc(t.title)}</h3><span class="note">${gapsOf(t)} пропусков · ${(t.questions||[]).length} вопросов</span><span class="sc" style="color:${r?(r.best===r.max?'var(--okb)':'var(--ink)'):'var(--mut)'}">${r?`Лучший результат: ${r.best} из ${r.max}`:'Ещё не читали'}</span></button>`}).join('')}
-  <button class="story gen ai" id="gen"><span class="note">Новый текст</span><h3>${rdGen?'Пишу рассказ…':'Рассказ из моих слов'}</h3><span class="note">ИИ напишет историю уровня A2 со словами, которые вы сейчас учите, с пропусками и вопросами.</span></button>
- </div>`;
+ ${grp.map(([h,d,l,lv])=>`<h3 style="font-size:24px;margin:28px 0 4px">${h}</h3><p class="note" style="margin:0 0 14px">${d}</p><div class="lib">${l.map(card).join('')}${gen(lv)}</div>`).join('')}`;
 }
 function parseStory(t){
  const parts=[];let last=0,m;const re=/\{\{(pick|type):([^}]*)\}\}/g;
@@ -1017,7 +1019,7 @@ let lastGap=null;
 $('#lesen').addEventListener('focusin',e=>{if(e.target.matches('input.gap'))lastGap=e.target});
 $('#lesen').addEventListener('click',e=>{
  const s=e.target.closest('[data-s]');if(s){lesenRead(s.dataset.s);return}
- if(e.target.closest('#gen')){genStory();return}
+ const g=e.target.closest('[data-gen]');if(g){genStory(g.dataset.gen);return}
  if(e.target.closest('#lback')){rd=null;tts?.stop?.();lesenLib();window.scrollTo({top:0});return}
  const u=e.target.closest('.umlb');if(u&&lastGap&&!lastGap.disabled){const i=lastGap,p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+u.dataset.c+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1);return}
  const qb=e.target.closest('[data-q]');if(qb&&rd&&!rd.checked){const i=qb.dataset.q;rd.ans[i]=qb.dataset.a;qb.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===qb));return}
@@ -1057,28 +1059,28 @@ function lesenSay(){
  const txt=rd.parts.map(p=>!p.g?p.s:p.g==='pick'?p.ans:p.ans[0]).join('').replace(/\s+/g,' ').trim();
  if(tts){tts.speak(txt.slice(0,2000),{language:'de',rate:.9}).catch(()=>{})}else say(txt);
 }
-async function genStory(){
- if(!sample||rdGen)return;
+async function genStory(lv='A2'){
+ if(!sample||rdGen)return;const B=lv==='B1';
  let pool=words.filter(w=>w.seen>0).sort((a,b)=>(b.last||0)-(a.last||0)).slice(0,40);
  if(pool.length<10)pool=[...words].sort(byAdded).slice(0,40);
- rdGen=true;lesenLib();
+ rdGen=lv;lesenLib();
  try{
-  const v=await askJSON(`Ты — автор учебных текстов по немецкому языку для русскоязычного ученика уровня A2.
-Напиши короткий связный рассказ на немецком (130–180 слов, 3 абзаца) о повседневной жизни, путешествиях, природе или хобби. Используй по возможности слова ученика: ${pool.map(full).join(', ')}.
-Сделай в тексте 9 пропусков прямо внутри текста:
-- 5 пропусков с выбором: {{pick:ПРАВИЛЬНО|неверно1|неверно2}} — первым всегда верный вариант; неверные той же части речи и правдоподобные, но не подходят по смыслу или грамматике (артикль, форма глагола, падеж).
-- 4 пропуска для вписывания: {{type:ответ|подсказка}} — ответ одно слово; подсказка по-русски или инфинитив с формой, например «fahren → Perfekt»; допустимые варианты ответа через /.
+  const v=await askJSON(`Ты — автор учебных текстов по немецкому языку для русскоязычного ученика уровня ${lv}.
+${B?'Напиши связный рассказ на немецком (230–300 слов, 4 абзаца) о жизни, работе, путешествиях, природе или неожиданном событии. Используй грамматику уровня B1: придаточные (weil, obwohl, dass, als, wenn), относительные предложения, Präteritum в повествовании, Plusquamperfekt, пассив, Konjunktiv II, коннекторы (deshalb, trotzdem, stattdessen).':'Напиши короткий связный рассказ на немецком (130–180 слов, 3 абзаца) о повседневной жизни, путешествиях, природе или хобби.'} Используй по возможности слова ученика: ${pool.map(full).join(', ')}.
+Сделай в тексте ${B?11:9} пропусков прямо внутри текста:
+- ${B?6:5} пропусков с выбором: {{pick:ПРАВИЛЬНО|неверно1|неверно2}} — первым всегда верный вариант; неверные той же части речи и правдоподобные, но не подходят по смыслу или грамматике (артикль, форма глагола, падеж).
+- ${B?5:4} пропуска для вписывания: {{type:ответ|подсказка}} — ответ одно слово; подсказка по-русски или инфинитив с формой, например «fahren → Perfekt»; допустимые варианты ответа через /.
 Абзацы разделяй пустой строкой (\\n\\n). Немецкий текст должен быть грамматически безупречным.
-Затем 6 вопросов на немецком: 2 с выбором из трёх вариантов и 4 утверждения формата richtig / falsch / steht nicht im Text. Минимум 2 вопроса должны требовать вывода — ответ не написан в тексте прямо. Для каждого вопроса — короткое пояснение по-русски (why), со ссылкой на текст.
+Затем ${B?7:6} вопросов на немецком: 2 с выбором из трёх вариантов и ${B?5:4} утверждений формата richtig / falsch / steht nicht im Text. Минимум ${B?3:2} вопроса должны требовать вывода — ответ не написан в тексте прямо. Для каждого вопроса — короткое пояснение по-русски (why), со ссылкой на текст.
 Ответь только JSON:
-{"title":"короткий заголовок на немецком","topic":"тема по-русски, 1–3 слова","level":"A2","text":"…","questions":[{"q":"вопрос","options":["…","…","…"],"answer":0,"why":"…"},{"q":"утверждение","rfn":"richtig|falsch|nicht","why":"…"}]}`,'default');
-  const t={id:'ai-'+uid(),title:String(v?.title||'Neue Geschichte'),topic:String(v?.topic||''),level:String(v?.level||'A2'),text:String(v?.text||''),ai:true,created:Date.now(),
+{"title":"короткий заголовок на немецком","topic":"тема по-русски, 1–3 слова","level":"${lv}","text":"…","questions":[{"q":"вопрос","options":["…","…","…"],"answer":0,"why":"…"},{"q":"утверждение","rfn":"richtig|falsch|nicht","why":"…"}]}`,'default');
+  const t={id:'ai-'+uid(),title:String(v?.title||'Neue Geschichte'),topic:String(v?.topic||''),level:lv,text:String(v?.text||''),ai:true,created:Date.now(),
    questions:(Array.isArray(v?.questions)?v.questions:[]).filter(q=>q&&typeof q.q==='string'&&(RFN[q.rfn]||(Array.isArray(q.options)&&q.options.length>=2&&q.options[q.answer]!=null))).map(q=>q.rfn?{q:q.q,rfn:q.rfn,why:String(q.why||'')}:{q:q.q,options:q.options.map(String),answer:+q.answer,why:String(q.why||'')})};
   if(gapsOf(t)<4||t.questions.length<3)throw new Error('ИИ вернул неполный текст, попробуйте ещё раз');
   aiStories=[...aiStories,t];
   if(db&&store?.kind==='db')await db.doc('stories/'+t.id).set(clean(t));else LS.set('wz-stories',aiStories);
-  rdGen=false;lesenRead(t.id);
- }catch(e){rdGen=false;lesenLib();toast(e?.code==='rate_limited'?'ИИ занят, попробуйте через минуту':'Не получилось: '+(e?.message||'ошибка'))}
+  rdGen='';lesenRead(t.id);
+ }catch(e){rdGen='';lesenLib();toast(e?.code==='rate_limited'?'ИИ занят, попробуйте через минуту':'Не получилось: '+(e?.message||'ошибка'))}
 }
 
 /* ---------- toast & routing ---------- */

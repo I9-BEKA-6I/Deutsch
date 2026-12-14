@@ -1,0 +1,50 @@
+{
+ "id": "b1-bergrettung",
+ "title": "Einsatz für die Bergrettung",
+ "level": "B1",
+ "topic": "Горы · пассив",
+ "text": "Im vergangenen Oktober {{pick:wurde|wird|war}} die Bergrettung in Tirol zu einem ungewöhnlichen Einsatz gerufen. Zwei junge Touristen aus Berlin waren am Nachmittag zu einer Wanderung aufgebrochen, {{pick:obwohl|weil|damit}} der Wetterbericht Schnee angekündigt hatte. Sie trugen nur leichte Turnschuhe und hatten weder eine Karte noch eine {{type:Taschenlampe|фонарик}} dabei.\n\nGegen sechs Uhr wurde es dunkel, und die beiden fanden den Weg nicht mehr. Zum Glück hatte einer von ihnen noch Empfang auf dem Handy und rief den Notruf an. Die Retter baten die beiden, an Ort und Stelle zu bleiben und sich nicht zu {{type:bewegen|двигаться}}. Mithilfe der GPS-Daten des Handys {{pick:konnten|könnten|gekonnt}} sie die Position der Wanderer genau bestimmen.\n\nNach zwei Stunden erreichte das Team die jungen Männer, {{pick:die|denen|deren}} inzwischen stark froren. Sie bekamen warme Decken und heißen Tee und wurden sicher ins Tal {{pick:gebracht|gebringt|bringen}}.\n\nDer Leiter der Bergrettung sagt, dass solche Einsätze immer häufiger werden. Viele Touristen sehen schöne Fotos im Internet und unterschätzen die Gefahren der Berge. „Wer in die Berge geht, {{pick:sollte|sollten|gesollt}} sich vorher informieren, passende Kleidung tragen und nie zu spät losgehen“, rät er. Die beiden Berliner haben sich übrigens mit einem Brief bei den Rettern {{type:bedankt|sich bedanken → Perfekt}}.",
+ "questions": [
+  {
+   "q": "Woher kamen die beiden Wanderer?",
+   "options": [
+    "Aus Tirol",
+    "Aus Berlin",
+    "Aus der Schweiz"
+   ],
+   "answer": 1,
+   "why": "«Zwei junge Touristen aus Berlin…»"
+  },
+  {
+   "q": "Die Wanderer wussten nicht, dass Schnee angekündigt war.",
+   "rfn": "nicht",
+   "why": "Сказано только, что прогноз обещал снег; знали ли об этом туристы — неизвестно."
+  },
+  {
+   "q": "Die Wanderer waren gut ausgerüstet.",
+   "rfn": "falsch",
+   "why": "Лёгкие кроссовки, ни карты, ни фонарика."
+  },
+  {
+   "q": "Wie hat das Team die Wanderer gefunden?",
+   "options": [
+    "Mit einem Hubschrauber",
+    "Mithilfe der GPS-Daten des Handys",
+    "Weil die Wanderer laut gerufen haben"
+   ],
+   "answer": 1,
+   "why": "«Mithilfe der GPS-Daten des Handys konnten sie die Position … bestimmen.»"
+  },
+  {
+   "q": "Solche Einsätze gibt es heute seltener als früher.",
+   "rfn": "falsch",
+   "why": "«…dass solche Einsätze immer häufiger werden.»"
+  },
+  {
+   "q": "Die Wanderer waren den Rettern dankbar.",
+   "rfn": "richtig",
+   "why": "Они написали спасателям письмо с благодарностью."
+  }
+ ],
+ "order": 105
+}
