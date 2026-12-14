@@ -547,14 +547,16 @@ function show(){
  const cur=ses.cur={w,type};
  let h='';
  if(type==='write'){
-  h=`<div class="q">${pic}<div class="big">${esc(w.ru)}</div><div class="hint">${POS[w.pos]||''}${w.pos==='noun'&&w.article?' · напишите с артиклем':''}</div>
+  const wh=writeHint(w);
+  h=`<div class="q">${pic}<div class="big">${esc(w.ru)}</div><div class="hint">${POS[w.pos]||''}${w.pos==='noun'&&w.article?' · напишите с артиклем':''}</div>${wh?`<div class="hint" style="max-width:60ch;margin:8px auto 0;color:var(--ink)">${esc(wh)}</div>`:''}
   <input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="по-немецки…" aria-label="Ответ">
   <div class="uml">${['ä','ö','ü','ß'].map(c=>`<button data-act="uml" data-c="${c}" tabindex="-1">${c}</button>`).join('')}</div>
   <div class="row"><button class="btn pri" data-act="check">Проверить</button><button class="btn" data-act="idk">Не знаю</button></div></div>`;
  }else if(type==='choose'){
   const dir=Math.random()<.5?'de':'ru';cur.dir=dir;
-  const cand=words.filter(x=>x.id!==w.id&&x.ru!==w.ru&&x.seen>0);const same=cand.filter(x=>x.pos===w.pos);
-  const others=shuffle(same.length>=3?same:cand.length>=3?cand:words.filter(x=>x.id!==w.id&&x.ru!==w.ru)).slice(0,3);
+  const tid=new Set(twins(w).map(x=>x.id));const ok=x=>x.id!==w.id&&!tid.has(x.id)&&x.ru!==w.ru;
+  const cand=words.filter(x=>ok(x)&&x.seen>0);const same=cand.filter(x=>x.pos===w.pos);
+  const others=shuffle(same.length>=3?same:cand.length>=3?cand:words.filter(ok)).slice(0,3);
   cur.opts=shuffle([w,...others]);cur.ci=cur.opts.indexOf(w);
   h=`<div class="q">${dir==='de'?pic:''}<div class="big">${dir==='de'?wordHtml(w)+' '+sayBtn:esc(w.ru)}</div><div class="hint">${dir==='de'?'Что это значит?':'Как это по-немецки?'}</div>
   <div class="opts">${cur.opts.map((o,i)=>`<button class="opt" data-act="opt" data-v="${i}">${dir==='de'?esc(o.ru):wordHtml(o)}</button>`).join('')}</div></div>`;
@@ -597,9 +599,32 @@ function tiles(){
 const norm=s=>s.trim().replace(/\s+/g,' ').replace(/[.!?,]$/,'').toLowerCase();
 const fold=s=>norm(s).replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+/* слова с тем же переводом (der Arzt / die Ärztin — «врач») */
+const meanings=w=>(w.ru||'').toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(x=>x.trim()).filter(Boolean);
+function twins(w){const m=new Set(meanings(w));return words.filter(x=>x.id!==w.id&&meanings(x).some(y=>m.has(y)))}
+const GEN={der:'мужской род (der)',die:'женский род (die)',das:'средний род (das)'};
+function exBlank(w){
+ if(!w.ex)return'';const st=w.de.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const re=new RegExp('(^|[^\\p{L}])('+st.slice(0,Math.max(3,st.length-2))+'\\p{L}*)','iu');
+ if(!re.test(w.ex))return'';
+ return w.ex.replace(new RegExp('\\b(der|die|das|den|dem|des|ein|eine|einen|einem|einer)\\s+(?='+st.slice(0,Math.max(3,st.length-2))+')','giu'),'').replace(re,(m,a)=>a+'___');
+}
+function writeHint(w){
+ const t=twins(w);if(!t.length)return'';
+ const bits=[];
+ if(w.article&&t.some(x=>(x.article||'')!==w.article))bits.push(GEN[w.article]);
+ if(!w.article||t.some(x=>(x.article||'')===(w.article||'')))bits.push(`начинается на «${w.de.slice(0,1)}…»`);
+ const ex=exBlank(w);if(ex)bits.push(`пример: ${ex}`);
+ return bits.length?`Этот перевод есть у нескольких слов. Подсказка: ${bits.join(' · ')}`:'';
+}
 function checkWrite(){
  const w=ses.cur.w,v=$('#ans').value;if(!v.trim())return;
  const exp=full(w);let res='bad',msg='';
+ const tw=twins(w).find(x=>norm(v)===norm(full(x))||(norm(v)===norm(x.de)&&norm(v)!==norm(w.de)));
+ if(tw&&norm(v)!==norm(exp)){
+  $('#fb').innerHTML=`<div class="fb near"><b>Тоже «${esc(w.ru)}»,</b> но здесь имеется в виду другое слово — попробуйте ещё раз. Ошибкой не считается.<div class="note" style="margin-top:6px">${esc(writeHint(w)||'Подсказка: начинается на «'+w.de.slice(0,1)+'…»')}</div></div>`;
+  const i=$('#ans');i.select();i.focus();return;
+ }
  if(norm(v)===norm(exp)){res='ok';if(v.trim().replace(/[.!?]$/,'')!==exp)msg='Обратите внимание на заглавные буквы.'}
  else if(fold(v)===fold(exp)){res='near';msg='Не забывайте умлауты и ß.'}
  else if(w.article&&(norm(v)===norm(w.de)||norm(v.replace(/^(der|die|das)\s+/i,''))===norm(w.de))){res='near';msg=`Слово верно, но артикль — <span class="art a-${esc(w.article)}">${esc(w.article)}</span>.`}
