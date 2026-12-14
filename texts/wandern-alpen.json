@@ -1,0 +1,50 @@
+{
+ "id": "wandern-alpen",
+ "title": "Wandern in den Alpen",
+ "level": "A1–A2",
+ "topic": "Горы и походы",
+ "text": "Am Samstag {{pick:fahren|fährt|fahrt}} Tim und seine Freundin Lena in die Berge. Sie stehen früh {{pick:auf|an|aus}}, denn der Weg ist lang. Im Rucksack haben sie Wasser, Brot, Käse und zwei Äpfel.\n\nUm acht Uhr beginnen sie zu {{type:wandern|ходить в поход}}. Das Wetter ist {{pick:schön|langweilig|teuer}}: Die Sonne scheint und es ist nicht zu heiß. Nach zwei {{type:Stunden|час, мн. ч.}} machen sie eine Pause an einem kleinen See. Lena macht viele Fotos, denn die Aussicht ist wirklich toll.\n\nAm Nachmittag wird das Wetter {{pick:schlecht|billig|groß}}. Es ist windig und es beginnt zu regnen. Zum Glück gibt es eine Hütte. Dort trinken sie {{pick:einen|eine|ein}} Tee und essen Kuchen. Um sechs Uhr sind sie wieder unten im Tal. Tim ist müde, aber {{type:glücklich|счастливый}}. „Nächsten Samstag {{pick:wandern|wanderst|wandert}} wir wieder!“, sagt er.",
+ "questions": [
+  {
+   "q": "Wann beginnen Tim und Lena zu wandern?",
+   "options": [
+    "Um sechs Uhr",
+    "Um acht Uhr",
+    "Am Nachmittag"
+   ],
+   "answer": 1,
+   "why": "«Um acht Uhr beginnen sie zu wandern.»"
+  },
+  {
+   "q": "Tim und Lena machen an einem See eine Pause.",
+   "rfn": "richtig",
+   "why": "«…machen sie eine Pause an einem kleinen See.»"
+  },
+  {
+   "q": "Lena fotografiert nicht gern.",
+   "rfn": "falsch",
+   "why": "Лена делает много фотографий — значит, фотографировать ей нравится."
+  },
+  {
+   "q": "Warum gehen sie in die Hütte?",
+   "options": [
+    "Weil sie Hunger haben",
+    "Weil es regnet",
+    "Weil Lena müde ist"
+   ],
+   "answer": 1,
+   "why": "«…es beginnt zu regnen. Zum Glück gibt es eine Hütte.»"
+  },
+  {
+   "q": "Tim und Lena übernachten in der Hütte.",
+   "rfn": "falsch",
+   "why": "В шесть часов они уже внизу, в долине, — ночевать в хижине они не остались."
+  },
+  {
+   "q": "Tim hat einen Hund.",
+   "rfn": "nicht",
+   "why": "О собаке в тексте ничего не сказано."
+  }
+ ],
+ "order": 1
+}

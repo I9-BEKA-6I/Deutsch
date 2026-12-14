@@ -1,0 +1,45 @@
+{
+ "id": "reisevideo",
+ "title": "Ein Video über die Reise",
+ "level": "A2",
+ "topic": "Путешествия · видео",
+ "text": "Sofia reist gern und macht Videos für ihren Instagram-Kanal. Im Sommer {{pick:war|ist|hat}} sie zwei Wochen in Italien. Sie ist mit dem Zug von München nach Verona {{type:gefahren|fahren → Perfekt}} und dann weiter ans Meer.\n\nJeden Tag hat sie viel gefilmt: den Strand, die alten Häuser, das Essen im Restaurant. Am {{pick:liebsten|gern|lieber}} filmt sie am Morgen, weil das Licht dann so weich ist. Abends {{pick:sitzt|sitzen|saß}} sie im Hotel und schneidet die Videos am Laptop.\n\nDas ist viel Arbeit: Für ein Video von drei Minuten braucht sie oft vier {{type:Stunden|час, мн. ч.}}. Aber Sofia findet die Arbeit nicht {{pick:langweilig|interessant|schön}}, sie liebt sie. Ihr bestes Video haben schon 20 000 Leute {{pick:gesehen|gesieht|sahen}}. Jetzt plant sie ihre nächste {{type:Reise|путешествие}}: nach Norwegen, in die Berge.",
+ "questions": [
+  {
+   "q": "Wie ist Sofia nach Italien gereist?",
+   "options": [
+    "Mit dem Flugzeug",
+    "Mit dem Zug",
+    "Mit dem Auto"
+   ],
+   "answer": 1,
+   "why": "«Sie ist mit dem Zug von München nach Verona gefahren.»"
+  },
+  {
+   "q": "Sofia filmt am liebsten am Abend.",
+   "rfn": "falsch",
+   "why": "«Am liebsten filmt sie am Morgen.» Вечером она монтирует."
+  },
+  {
+   "q": "Was macht Sofia am Abend?",
+   "options": [
+    "Sie geht schwimmen",
+    "Sie schneidet Videos",
+    "Sie schläft früh"
+   ],
+   "answer": 1,
+   "why": "«Abends sitzt sie im Hotel und schneidet die Videos am Laptop.»"
+  },
+  {
+   "q": "Ein kurzes Video ist für Sofia schnell fertig.",
+   "rfn": "falsch",
+   "why": "На видео в три минуты у неё уходит около четырёх часов."
+  },
+  {
+   "q": "Sofia war schon einmal in Norwegen.",
+   "rfn": "nicht",
+   "why": "Норвегия — только план; была ли она там раньше, не сказано."
+  }
+ ],
+ "order": 5
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wortschatz — немецкие слова</title>
-<meta name="claude:search" content="Личный тренажёр немецких слов: добавляешь слова с переводом, артиклем, формами, примером и картинкой, а затем повторяешь их по системе интервальных повторений. Упражнения: написание слова, выбор перевода, сборка предложения, выбор картинки, выбор правильной грамматической формы и отдельная тренировка форм глаголов Präteritum и Perfekt. Жёлтая шапка в духе словаря, артикли окрашены: der синий, die красный, das зелёный. Слова и картинки также подтягиваются из файла words.json рядом со страницей. Похоже на карточки Anki или Quizlet.">
+<meta name="claude:search" content="Личный тренажёр немецких слов: добавляешь слова с переводом, артиклем, формами, примером и картинкой, а затем повторяешь их по системе интервальных повторений. Упражнения: написание слова, выбор перевода, сборка предложения, выбор картинки, выбор правильной грамматической формы отдельная тренировка форм глаголов Präteritum и Perfekt и раздел Lesen: рассказы с пропусками и вопросами по тексту. Жёлтая шапка в духе словаря, артикли окрашены: der синий, die красный, das зелёный. Слова и картинки также подтягиваются из файла words.json рядом со страницей. Похоже на карточки Anki или Quizlet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -116,6 +116,31 @@ h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:16px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
 #toast button{background:transparent;border:0;color:var(--y);font-weight:700;min-height:36px}
 .spin{opacity:.6;pointer-events:none}
+/* lesen */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.story{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:18px;min-height:140px;display:flex;flex-direction:column;gap:6px}
+.story:hover{border-color:var(--ink)}
+.story h3{font-size:22px}
+.story .sc{margin-top:auto;font-weight:600;font-size:14px}
+.story.gen{background:var(--y);color:var(--yk);border-color:var(--yk)}
+.story.gen .note{color:var(--yk)}
+.reader{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:1000px){.reader{grid-template-columns:minmax(0,1fr)}}
+.txt{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px);font-size:19px;line-height:2.1}
+.txt p{margin:0 0 1em}
+.gap{display:inline-block;width:auto;min-height:38px;padding:2px 8px;font:inherit;font-size:17px;line-height:1.4;border:2px solid var(--ink);border-radius:8px;background:var(--bg);vertical-align:baseline;max-width:100%}
+select.gap{padding-right:4px}
+.gap.ok{border-color:var(--okb);background:var(--ok)}.gap.near{border-color:#c89b00;background:var(--near)}.gap.bad{border-color:var(--badb);background:var(--bad)}
+.fix{color:var(--okb);font-weight:700;font-size:16px;margin-left:4px}
+.qq{border-bottom:1px solid var(--line);padding:14px 0}
+.qq p{margin:0 0 8px;font-weight:600}
+.qo{display:flex;flex-wrap:wrap;gap:8px}
+.qo button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:500}
+.qo button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.qo button.right{border-color:var(--okb);background:var(--ok);color:var(--ink)}.qo button.wrong{border-color:var(--badb);background:var(--bad);color:var(--ink)}
+.why{font-size:15px;color:var(--mut);margin:8px 0 0}
+.score{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:20px 0}
+.back{background:none;border:0;padding:8px 0;min-height:44px;font-weight:600;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -136,6 +161,7 @@ h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:16px}
  <div class="wrap"><nav>
   <a href="#train" data-v="train">Тренировка</a>
   <a href="#verbs" data-v="verbs">Глаголы</a>
+  <a href="#lesen" data-v="lesen">Lesen</a>
   <a href="#words" data-v="words">Мои слова</a>
   <a href="#add" data-v="add">Добавить</a>
  </nav></div>
@@ -205,6 +231,8 @@ h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:16px}
    </aside>
   </div>
  </section>
+
+ <section id="v-lesen" hidden><div id="lesen"><div class="empty">Загружаю тексты…</div></div></section>
 
  <section id="v-words" hidden>
   <div class="tools">
@@ -336,6 +364,7 @@ const use=n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>
 function goLocal(msg){
  if(store)return;
  store=localStore();loaded=true;
+ reading=LS.get('wz-reading',{});aiStories=LS.get('wz-stories',[]);
  if(msg)$('#mode-note').textContent=msg;
  refresh();autoStart();syncRepo();
 }
@@ -354,6 +383,8 @@ function boot(){
    if(!repoDone&&!snap.metadata?.fromCache)syncRepo();
   },err=>{clearTimeout(timer);goLocal('Нет доступа к облачному словарю ('+(err?.message||err?.code||'ошибка')+') — работаю в этом браузере.')});
   db.doc('meta/stats').onSnapshot(s=>{if(s.exists){stats={...stats,...s.data()};refreshStats()}},()=>{});
+  db.doc('meta/reading').onSnapshot(s=>{if(s.exists){reading={...s.data()};if(view()==='lesen'&&!rd)lesenLib()}},()=>{});
+  db.collection('stories').onSnapshot(s=>{aiStories=s.docs.map(d=>({...d.data(),id:(d.data()||{}).id||d.id}));if(view()==='lesen'&&!rd)lesenLib()},()=>{});
  });
  use('tts').then(t=>{tts=t});
  use('assets').then(a=>{assets=a});
@@ -391,9 +422,9 @@ async function say(text){
 }
 
 /* ---------- AI helpers ---------- */
-async function askJSON(prompt){
- if(typeof sample.json==='function')return await sample.json(prompt,{modelTier:'quick'});
- const r=await sample(prompt,{modelTier:'quick'});const m=(r.text||'').match(/[\[{][\s\S]*[\]}]/);return JSON.parse(m[0]);
+async function askJSON(prompt,tier='quick'){
+ if(typeof sample.json==='function')return await sample.json(prompt,{modelTier:tier});
+ const r=await sample(prompt,{modelTier:tier});const m=(r.text||'').match(/[\[{][\s\S]*[\]}]/);return JSON.parse(m[0]);
 }
 const SCHEMA=`{"de":"слово без артикля; существительные с большой буквы","article":"der, die, das или пустая строка (только у существительных)","pos":"noun, verb, adj или other","ru":"короткий перевод на русский, 1–3 варианта через запятую","plural":"мн. число без артикля, или пусто","praesens3":"форма er/sie/es в Präsens","praeteritum":"форма er/sie/es в Präteritum","perfekt":"например hat gemacht или ist gefahren","komparativ":"","superlativ":"в форме am …","ex":"простое естественное предложение уровня A2 с этим словом, 5–9 слов","exRu":"перевод примера на русский"}`;
 function fromAI(v,base={}){
@@ -932,13 +963,131 @@ $('#vmodes').addEventListener('click',e=>{const b=e.target.closest('button');if(
 ['vscope','vkind'].forEach(id=>$('#'+id).addEventListener('change',()=>{try{localStorage.setItem('wz-'+id,$('#'+id).value)}catch{}vses=null;vStart(false)}));
 try{for(const id of ['vscope','vkind']){const v=localStorage.getItem('wz-'+id);if(v)$('#'+id).value=v}}catch{}
 
+/* ---------- Lesen ---------- */
+let texts=null,aiStories=[],reading={},rd=null,rdGen=false;
+const RFN={richtig:'richtig',falsch:'falsch',nicht:'steht nicht im Text'};
+async function lesenOpen(){
+ if(!texts){try{const r=await fetch('texts.json',{cache:'no-store'});texts=r.ok?await r.json():[]}catch{texts=[]}if(!Array.isArray(texts))texts=[]}
+ if(!rd)lesenLib();
+}
+function allStories(){const ids=new Set(texts.map(t=>t.id));return[...texts,...aiStories.filter(t=>!ids.has(t.id)).sort((a,b)=>(a.created||0)-(b.created||0))]}
+function gapsOf(t){return((t.text||'').match(/\{\{(pick|type):[^}]*\}\}/g)||[]).length}
+function lesenLib(){
+ if(!texts)return;
+ const L=allStories();
+ $('#lesen').innerHTML=`<h2>Lesen</h2><p class="note" style="margin-top:-8px;max-width:70ch">Прочитайте рассказ, заполните пропуски — где-то слово выбирается из списка, где-то его нужно вписать самому (подсказка в поле) — и ответьте на вопросы. Часть вопросов требует вывода: ответа нет в тексте дословно.</p>
+ <div class="lib">${L.map(t=>{const r=reading[t.id];const max=gapsOf(t)+(t.questions||[]).length;
+  return `<button class="story" data-s="${esc(t.id)}"><span class="note">${esc(t.level||'')} · ${esc(t.topic||'')}${t.ai?' · создан ИИ':''}</span><h3>${esc(t.title)}</h3><span class="note">${gapsOf(t)} пропусков · ${(t.questions||[]).length} вопросов</span><span class="sc" style="color:${r?(r.best===r.max?'var(--okb)':'var(--ink)'):'var(--mut)'}">${r?`Лучший результат: ${r.best} из ${r.max}`:'Ещё не читали'}</span></button>`}).join('')}
+  <button class="story gen ai" id="gen"><span class="note">Новый текст</span><h3>${rdGen?'Пишу рассказ…':'Рассказ из моих слов'}</h3><span class="note">ИИ напишет историю уровня A2 со словами, которые вы сейчас учите, с пропусками и вопросами.</span></button>
+ </div>`;
+}
+function parseStory(t){
+ const parts=[];let last=0,m;const re=/\{\{(pick|type):([^}]*)\}\}/g;
+ while((m=re.exec(t))){parts.push({s:t.slice(last,m.index)});const a=m[2].split('|').map(x=>x.trim());
+  if(m[1]==='pick')parts.push({g:'pick',ans:a[0],opts:shuffle([...new Set(a.filter(Boolean))])});
+  else parts.push({g:'type',ans:a[0].split('/').map(x=>x.trim()).filter(Boolean),hint:a[1]||''});
+  last=re.lastIndex}
+ parts.push({s:t.slice(last)});return parts;
+}
+function lesenRead(id){
+ const t=allStories().find(x=>x.id===id);if(!t)return;
+ const parts=parseStory(t.text||'');const gaps=parts.filter(p=>p.g);
+ rd={t,parts,gaps,ans:{},checked:false};
+ let gi=0;
+ const html='<p>'+parts.map(p=>{
+  if(!p.g)return esc(p.s).replace(/\n\s*\n/g,'</p><p>').replace(/\n/g,'<br>');
+  const i=gi++;
+  if(p.g==='pick')return `<select class="gap" id="gap${i}" data-gi="${i}" aria-label="Пропуск ${i+1}"><option value="">—</option>${p.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+  const w=Math.max(6,Math.min(26,Math.max(Math.max(...p.ans.map(a=>a.length))+3,p.hint.length+2)));
+  return `<input class="gap" id="gap${i}" data-gi="${i}" style="width:${w}ch" placeholder="${esc(p.hint)}" title="${esc(p.hint)}" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Пропуск ${i+1}: ${esc(p.hint)}">`;
+ }).join('')+'</p>';
+ const qs=t.questions||[];
+ $('#lesen').innerHTML=`<button class="back" id="lback">← Все тексты</button>
+ <h2>${esc(t.title)}</h2><p class="note" style="margin-top:-8px">${esc(t.level||'')} · ${esc(t.topic||'')} · ${gaps.length} пропусков, ${qs.length} вопросов</p>
+ <div class="reader"><div><div class="txt">${html}</div>
+  <div class="uml" style="justify-content:flex-start">${['ä','ö','ü','ß'].map(c=>`<button data-c="${c}" class="umlb" tabindex="-1">${c}</button>`).join('')}</div></div>
+ <div><h3 style="font-size:22px;margin-bottom:4px">Fragen zum Text</h3>
+  ${qs.map((q,i)=>`<div class="qq" id="qq${i}"><p>${i+1}. ${esc(q.q)}</p><div class="qo">${(q.rfn?Object.keys(RFN):q.options.map((_,k)=>k)).map(k=>`<button data-q="${i}" data-a="${k}" aria-pressed="false">${esc(q.rfn?RFN[k]:q.options[k])}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('')}
+  <div id="lres"></div>
+  <div class="row" style="justify-content:flex-start"><button class="btn pri" id="lcheck">Проверить</button></div>
+ </div></div>`;
+ window.scrollTo({top:0});
+}
+let lastGap=null;
+$('#lesen').addEventListener('focusin',e=>{if(e.target.matches('input.gap'))lastGap=e.target});
+$('#lesen').addEventListener('click',e=>{
+ const s=e.target.closest('[data-s]');if(s){lesenRead(s.dataset.s);return}
+ if(e.target.closest('#gen')){genStory();return}
+ if(e.target.closest('#lback')){rd=null;tts?.stop?.();lesenLib();window.scrollTo({top:0});return}
+ const u=e.target.closest('.umlb');if(u&&lastGap&&!lastGap.disabled){const i=lastGap,p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+u.dataset.c+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1);return}
+ const qb=e.target.closest('[data-q]');if(qb&&rd&&!rd.checked){const i=qb.dataset.q;rd.ans[i]=qb.dataset.a;qb.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===qb));return}
+ if(e.target.closest('#lcheck'))lesenCheck();
+ if(e.target.closest('#lagain'))lesenRead(rd.t.id);
+ if(e.target.closest('#lnext')){const L=allStories();const i=L.findIndex(x=>x.id===rd.t.id);const n=L.find((x,k)=>k>i&&!reading[x.id])||L[(i+1)%L.length];lesenRead(n.id)}
+ if(e.target.closest('#lsay'))lesenSay();
+});
+function lesenCheck(){
+ if(!rd||rd.checked)return;
+ let gOk=0,qOk=0;
+ rd.gaps.forEach((g,i)=>{
+  const el=$('#gap'+i);const v=el.value.trim().replace(/[.,!?]$/,'');let r='bad';
+  if(g.g==='pick')r=v===g.ans?'ok':'bad';
+  else if(g.ans.some(a=>norm(a)===norm(v)))r='ok';
+  else if(g.ans.some(a=>fold(a)===fold(v)))r='near';
+  el.classList.add(r);el.disabled=true;if(r!=='bad')gOk++;
+  if(r!=='ok'){const f=document.createElement('span');f.className='fix';f.textContent=g.g==='pick'?g.ans:g.ans[0];el.after(f)}
+ });
+ (rd.t.questions||[]).forEach((q,i)=>{
+  const right=q.rfn?q.rfn:String(q.answer);const a=rd.ans[i];
+  const box=$('#qq'+i);box.querySelectorAll('button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed','false');if(b.dataset.a===right)b.classList.add('right');else if(b.dataset.a===a)b.classList.add('wrong')});
+  if(a===right)qOk++;
+  const w=box.querySelector('.why');w.hidden=false;w.textContent=(a===right?'Верно. ':a==null?'Нет ответа. ':'Неверно. ')+(q.why||'');
+ });
+ rd.checked=true;
+ const total=gOk+qOk,max=rd.gaps.length+(rd.t.questions||[]).length;
+ const prev=reading[rd.t.id];reading={...reading,[rd.t.id]:{best:Math.max(prev?.best||0,total),max,last:total,date:today()}};
+ if(db&&store?.kind==='db')db.doc('meta/reading').set(clean(reading)).catch(()=>{});else LS.set('wz-reading',reading);
+ bump(total/max>=.8?'ok':'bad');
+ $('#lres').innerHTML=`<div class="score"><div><div class="big2">${gOk}/${rd.gaps.length}</div><span class="note">пропуски</span></div><div><div class="big2">${qOk}/${(rd.t.questions||[]).length}</div><span class="note">вопросы</span></div></div>`;
+ $('#lcheck').parentElement.innerHTML=`<button class="btn pri" id="lnext">Следующий текст</button><button class="btn" id="lagain">Пройти заново</button><button class="btn" id="lsay">Прослушать текст</button>`;
+ $('#lres').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function lesenSay(){
+ if(!rd)return;
+ const txt=rd.parts.map(p=>!p.g?p.s:p.g==='pick'?p.ans:p.ans[0]).join('').replace(/\s+/g,' ').trim();
+ if(tts){tts.speak(txt.slice(0,2000),{language:'de',rate:.9}).catch(()=>{})}else say(txt);
+}
+async function genStory(){
+ if(!sample||rdGen)return;
+ let pool=words.filter(w=>w.seen>0).sort((a,b)=>(b.last||0)-(a.last||0)).slice(0,40);
+ if(pool.length<10)pool=[...words].sort(byAdded).slice(0,40);
+ rdGen=true;lesenLib();
+ try{
+  const v=await askJSON(`Ты — автор учебных текстов по немецкому языку для русскоязычного ученика уровня A2.
+Напиши короткий связный рассказ на немецком (130–180 слов, 3 абзаца) о повседневной жизни, путешествиях, природе или хобби. Используй по возможности слова ученика: ${pool.map(full).join(', ')}.
+Сделай в тексте 9 пропусков прямо внутри текста:
+- 5 пропусков с выбором: {{pick:ПРАВИЛЬНО|неверно1|неверно2}} — первым всегда верный вариант; неверные той же части речи и правдоподобные, но не подходят по смыслу или грамматике (артикль, форма глагола, падеж).
+- 4 пропуска для вписывания: {{type:ответ|подсказка}} — ответ одно слово; подсказка по-русски или инфинитив с формой, например «fahren → Perfekt»; допустимые варианты ответа через /.
+Абзацы разделяй пустой строкой (\\n\\n). Немецкий текст должен быть грамматически безупречным.
+Затем 6 вопросов на немецком: 2 с выбором из трёх вариантов и 4 утверждения формата richtig / falsch / steht nicht im Text. Минимум 2 вопроса должны требовать вывода — ответ не написан в тексте прямо. Для каждого вопроса — короткое пояснение по-русски (why), со ссылкой на текст.
+Ответь только JSON:
+{"title":"короткий заголовок на немецком","topic":"тема по-русски, 1–3 слова","level":"A2","text":"…","questions":[{"q":"вопрос","options":["…","…","…"],"answer":0,"why":"…"},{"q":"утверждение","rfn":"richtig|falsch|nicht","why":"…"}]}`,'default');
+  const t={id:'ai-'+uid(),title:String(v?.title||'Neue Geschichte'),topic:String(v?.topic||''),level:String(v?.level||'A2'),text:String(v?.text||''),ai:true,created:Date.now(),
+   questions:(Array.isArray(v?.questions)?v.questions:[]).filter(q=>q&&typeof q.q==='string'&&(RFN[q.rfn]||(Array.isArray(q.options)&&q.options.length>=2&&q.options[q.answer]!=null))).map(q=>q.rfn?{q:q.q,rfn:q.rfn,why:String(q.why||'')}:{q:q.q,options:q.options.map(String),answer:+q.answer,why:String(q.why||'')})};
+  if(gapsOf(t)<4||t.questions.length<3)throw new Error('ИИ вернул неполный текст, попробуйте ещё раз');
+  aiStories=[...aiStories,t];
+  if(db&&store?.kind==='db')await db.doc('stories/'+t.id).set(clean(t));else LS.set('wz-stories',aiStories);
+  rdGen=false;lesenRead(t.id);
+ }catch(e){rdGen=false;lesenLib();toast(e?.code==='rate_limited'?'ИИ занят, попробуйте через минуту':'Не получилось: '+(e?.message||'ошибка'))}
+}
+
 /* ---------- toast & routing ---------- */
 let tT=null;
 function toast(t,undo,sticky){
  $('#toast-t').textContent=t;const b=$('#toast-b');b.hidden=!undo;b.onclick=()=>{undo();$('#toast').style.display='none'};
  $('#toast').style.display='flex';clearTimeout(tT);if(!sticky)tT=setTimeout(()=>$('#toast').style.display='none',undo?6000:3000);
 }
-const VIEWS=['train','verbs','words','add'];
+const VIEWS=['train','verbs','lesen','words','add'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'train'}
 function route(){
  const v=view();
@@ -947,6 +1096,7 @@ function route(){
  if(v==='words')renderList();
  if(v==='train'&&loaded&&!ses)startSession(false);
  if(v==='verbs'&&loaded&&!vses)vStart(false);
+ if(v==='lesen')lesenOpen();
  if(v==='add'&&!editId)fillForm(null);
 }
 window.addEventListener('hashchange',route);

@@ -1,0 +1,45 @@
+{
+ "id": "neuer-job",
+ "title": "Ein neuer Job",
+ "level": "A2",
+ "topic": "Профессия · Perfekt",
+ "text": "Anna ist 28 Jahre alt und wohnt in Graz. Sie ist Ingenieurin, aber sie {{pick:arbeitet|arbeiten|arbeitest}} nicht gern im Büro. Sie möchte lieber draußen sein. Letzten Monat hat sie eine Anzeige {{type:gelesen|lesen → Perfekt}}: Ein Hotel in den Bergen sucht eine Managerin.\n\nAnna hat sofort eine E-Mail {{pick:geschrieben|geschreibt|schrieb}}. Eine Woche später hatte sie ein Gespräch mit dem Chef. Er hat viele Fragen gestellt: „Sprechen Sie Englisch? Können Sie mit einem Team {{pick:arbeiten|arbeitet|gearbeitet}}?“ Anna spricht drei {{type:Sprachen|язык, мн. ч.}}: Deutsch, Englisch und Italienisch.\n\nJetzt hat sie den Job. Ihr Freund ist nicht so {{pick:glücklich|teuer|einfach}}, denn das Hotel ist zwei Stunden von Graz entfernt. Aber am Wochenende gehen sie zusammen wandern, und am Sonntagabend fährt Anna wieder zur {{type:Arbeit|работа}}.",
+ "questions": [
+  {
+   "q": "Was ist Annas Beruf?",
+   "options": [
+    "Ärztin",
+    "Ingenieurin",
+    "Köchin"
+   ],
+   "answer": 1,
+   "why": "«Sie ist Ingenieurin.»"
+  },
+  {
+   "q": "Anna arbeitet gern im Büro.",
+   "rfn": "falsch",
+   "why": "«…sie arbeitet nicht gern im Büro.»"
+  },
+  {
+   "q": "Welche Sprache spricht Anna nicht?",
+   "options": [
+    "Englisch",
+    "Italienisch",
+    "Französisch"
+   ],
+   "answer": 2,
+   "why": "Она говорит на немецком, английском и итальянском — французского в списке нет."
+  },
+  {
+   "q": "Anna ist jetzt unter der Woche nicht in Graz.",
+   "rfn": "richtig",
+   "why": "В воскресенье вечером она уезжает на работу в отель за два часа от Граца."
+  },
+  {
+   "q": "Annas Freund hat auch einen neuen Job.",
+   "rfn": "nicht",
+   "why": "О работе её друга ничего не сказано."
+  }
+ ],
+ "order": 6
+}

@@ -1,0 +1,50 @@
+{
+ "id": "familienfest",
+ "title": "Einkaufen für das Familienfest",
+ "level": "A1–A2",
+ "topic": "Семья · покупки",
+ "text": "Am Sonntag hat Oma Geburtstag. Die ganze Familie kommt: die Eltern, meine Geschwister, Onkel Peter und Tante Anna. Deshalb {{pick:gehe|geht|gehen}} ich am Samstag in den Supermarkt.\n\nAuf meiner Liste stehen: Kartoffeln, Tomaten, Käse, Wurst, zwei Kilo Äpfel und eine Flasche {{type:Saft|сок}}. Mein Vater möchte {{pick:einen|eine|ein}} Kuchen backen, darum brauche ich auch Milch, Eier und Butter. Fleisch kaufe ich {{pick:nicht|nichts|keine}}, denn meine Schwester isst kein Fleisch und Oma mag lieber Fisch.\n\nAn der Kasse sehe ich den Preis: 48 Euro! Das ist ziemlich {{pick:teuer|billig|leer}}, aber für Oma ist das okay. Leider habe ich die Butter {{type:vergessen|vergessen → Perfekt}}. Also gehe ich noch einmal zurück. Zu Hause sagt mein Vater: „Danke! Aber wo {{pick:ist|sind|bist}} die Sahne?“ Die Sahne stand nicht auf der {{type:Liste|список}}.",
+ "questions": [
+  {
+   "q": "Warum gibt es ein Familienfest?",
+   "options": [
+    "Oma hat Geburtstag",
+    "Tante Anna heiratet",
+    "Es ist Weihnachten"
+   ],
+   "answer": 0,
+   "why": "«Am Sonntag hat Oma Geburtstag.»"
+  },
+  {
+   "q": "Die Schwester isst vegetarisch.",
+   "rfn": "richtig",
+   "why": "«…meine Schwester isst kein Fleisch» — значит, она вегетарианка."
+  },
+  {
+   "q": "Wie viel kostet der Einkauf?",
+   "options": [
+    "18 Euro",
+    "48 Euro",
+    "84 Euro"
+   ],
+   "answer": 1,
+   "why": "«An der Kasse sehe ich den Preis: 48 Euro!»"
+  },
+  {
+   "q": "Die Person geht zweimal in den Supermarkt.",
+   "rfn": "richtig",
+   "why": "Масло забыто, поэтому человек возвращается в магазин ещё раз."
+  },
+  {
+   "q": "Die Person hat die Sahne vergessen.",
+   "rfn": "falsch",
+   "why": "Сливок не было в списке — их никто не просил купить, это не забывчивость."
+  },
+  {
+   "q": "Onkel Peter bringt Wein mit.",
+   "rfn": "nicht",
+   "why": "О вине в тексте ничего не сказано."
+  }
+ ],
+ "order": 4
+}

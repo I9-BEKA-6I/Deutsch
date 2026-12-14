@@ -1,0 +1,50 @@
+{
+ "id": "wochenende-wien",
+ "title": "Ein Wochenende in Wien",
+ "level": "A2",
+ "topic": "Путешествия · Perfekt",
+ "text": "Letztes Wochenende {{pick:bin|habe|war}} ich mit meiner Schwester nach Wien gefahren. Wir haben in einem kleinen Hotel in der Stadtmitte {{type:gewohnt|wohnen → Perfekt}}. Am Samstagmorgen haben wir ein typisches Frühstück {{type:gegessen|essen → Perfekt}}: Kaffee, Brötchen mit Butter und ein Ei.\n\nDanach sind wir ins Museum {{pick:gegangen|gegeht|gingen}}. Das Museum war sehr {{pick:interessant|langweilig|leer}}, wir waren drei Stunden dort. Am Nachmittag haben wir im Kaffeehaus ein Stück Sachertorte {{type:probiert|probieren → Perfekt}}. Meine Schwester sagt, das ist der beste Kuchen der Welt.\n\nAm Abend {{pick:haben|sind|hat}} wir ein Konzert besucht. Die Musik war toll, aber die Karten waren ziemlich {{pick:teuer|billig|klein}}: Sie haben 60 Euro gekostet! Am Sonntag sind wir mit dem Zug nach Hause gefahren. Ich {{type:möchte|хотел бы (mögen)}} bald wieder nach Wien fahren.",
+ "questions": [
+  {
+   "q": "Mit wem ist die Person nach Wien gefahren?",
+   "options": [
+    "Mit dem Bruder",
+    "Mit der Schwester",
+    "Mit der Mutter"
+   ],
+   "answer": 1,
+   "why": "«…mit meiner Schwester nach Wien gefahren.»"
+  },
+  {
+   "q": "Das Hotel liegt weit weg vom Zentrum.",
+   "rfn": "falsch",
+   "why": "Отель «in der Stadtmitte» — в центре города."
+  },
+  {
+   "q": "Wie lange waren sie im Museum?",
+   "options": [
+    "Eine Stunde",
+    "Drei Stunden",
+    "Den ganzen Tag"
+   ],
+   "answer": 1,
+   "why": "«…wir waren drei Stunden dort.»"
+  },
+  {
+   "q": "Die Schwester mag Sachertorte sehr.",
+   "rfn": "richtig",
+   "why": "Она называет торт лучшим в мире — значит, он ей очень нравится."
+  },
+  {
+   "q": "Sie sind mit dem Auto nach Wien gefahren.",
+   "rfn": "nicht",
+   "why": "Сказано только, что домой они ехали на поезде. Как они добрались до Вены — неизвестно."
+  },
+  {
+   "q": "Die Reise hat der Person gefallen.",
+   "rfn": "richtig",
+   "why": "«Ich möchte bald wieder nach Wien fahren» — поездка понравилась."
+  }
+ ],
+ "order": 2
+}

@@ -184,7 +184,29 @@ def main():
         site.append(to_site(w, file))
     (BUILD / "words.json").write_text(json.dumps(site, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    print(f"слов в репозитории: {len(clean)}, на сайт: {len(site)}, картинок: {sum(1 for s in site if s['file'])}")
+    # 5. тексты для Lesen
+    tdir = ROOT / "texts"
+    if "--stories" in args:  # рассказы, созданные ИИ на сайте, сохраняем в репозиторий
+        for d in load_db(args[args.index("--stories") + 1]):
+            if d.get("id") and d.get("text") and not (tdir / f"{d['id']}.json").exists():
+                tdir.mkdir(exist_ok=True)
+                (tdir / f"{d['id']}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                report.append(f"рассказ с сайта сохранён: {d.get('title')}")
+    texts = []
+    for f in sorted(tdir.glob("*.json")) if tdir.exists() else []:
+        try:
+            t = json.loads(f.read_text(encoding="utf-8"))
+            gaps = re.findall(r"\{\{(pick|type):[^}]*\}\}", t["text"])
+            for q in t["questions"]:
+                assert q.get("rfn") in ("richtig", "falsch", "nicht") or 0 <= q["answer"] < len(q["options"]), q["q"]
+            assert gaps, "нет пропусков"
+            texts.append(t)
+        except Exception as e:
+            report.append(f"текст {f.name} пропущен: {e}")
+    texts.sort(key=lambda t: (t.get("order", 999), t.get("created", 0)))
+    (BUILD / "texts.json").write_text(json.dumps(texts, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print(f"слов в репозитории: {len(clean)}, на сайт: {len(site)}, картинок: {sum(1 for s in site if s['file'])}, текстов Lesen: {len(texts)}")
     print("\n".join(report) or "изменений нет")
 
 

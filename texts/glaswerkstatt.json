@@ -1,0 +1,50 @@
+{
+ "id": "glaswerkstatt",
+ "title": "In der Glaswerkstatt",
+ "level": "A2",
+ "topic": "Работа · гравировка",
+ "text": "Markus hat eine kleine Werkstatt. Dort {{pick:graviert|gravieren|gravierst}} er Bilder und Muster in Glas. Jeden Morgen {{pick:beginnt|beginnen|begann}} er um neun Uhr. Zuerst trinkt er einen Kaffee und liest seine E-Mails. Viele Kunden {{type:schreiben|писать}} ihm: Sie möchten ein Glas mit einem Namen oder mit einem Bild.\n\nHeute hat Markus einen besonderen Auftrag. Eine Frau möchte sechs Weingläser für die Hochzeit ihrer {{pick:Tochter|Sohn|Vater}}. Auf jedes Glas soll Markus zwei Namen und ein Herz gravieren. Die Arbeit ist nicht {{pick:einfach|billig|groß}}, denn Glas kann leicht kaputtgehen. Markus arbeitet langsam und sehr genau.\n\nAm Nachmittag macht er Fotos von den fertigen {{type:Gläsern|стаканы (дат. п., мн. ч.)}}. Die Fotos stellt er auf Instagram. Viele Leute finden seine Arbeit {{pick:toll|schrecklich|leer}} und schreiben Kommentare. Um sechs Uhr macht Markus Feierabend. Er ist {{type:zufrieden|довольный}}, denn heute ist kein Glas kaputtgegangen.",
+ "questions": [
+  {
+   "q": "Was macht Markus am Morgen zuerst?",
+   "options": [
+    "Er graviert ein Glas",
+    "Er trinkt Kaffee und liest E-Mails",
+    "Er macht Fotos"
+   ],
+   "answer": 1,
+   "why": "«Zuerst trinkt er einen Kaffee und liest seine E-Mails.»"
+  },
+  {
+   "q": "Wer heiratet bald?",
+   "options": [
+    "Die Tochter der Kundin",
+    "Markus",
+    "Die Kundin"
+   ],
+   "answer": 0,
+   "why": "Бокалы нужны «für die Hochzeit ihrer Tochter» — свадьба у дочери."
+  },
+  {
+   "q": "Markus arbeitet schnell.",
+   "rfn": "falsch",
+   "why": "«Markus arbeitet langsam und sehr genau.»"
+  },
+  {
+   "q": "Markus zeigt seine Arbeit im Internet.",
+   "rfn": "richtig",
+   "why": "Он выкладывает фото в Instagram, а люди пишут комментарии."
+  },
+  {
+   "q": "Ein graviertes Glas kostet 20 Euro.",
+   "rfn": "nicht",
+   "why": "О цене в тексте ничего не сказано."
+  },
+  {
+   "q": "Heute ist ein Glas kaputtgegangen.",
+   "rfn": "falsch",
+   "why": "«…heute ist kein Glas kaputtgegangen.»"
+  }
+ ],
+ "order": 3
+}
