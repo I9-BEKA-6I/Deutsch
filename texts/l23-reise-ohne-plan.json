@@ -1,0 +1,60 @@
+{
+ "id": "l23-reise-ohne-plan",
+ "title": "Eine Reise ohne Plan",
+ "level": "B1",
+ "topic": "Урок 23 · Wohin geht die Reise?",
+ "order": 123,
+ "text": "Lange hatten Lena und Tim die {{pick:Absicht|Aussicht|Genehmigung}}, einmal ganz ohne Plan zu reisen. Im Mai war es so weit: Sie legten nur das Reiseziel {{type:fest|festlegen: отделяемая приставка}} – Istrien, eine Halbinsel im Nordwesten Kroatiens – und nahmen eine alte {{pick:Landkarte|Datei|Broschüre}} mit. Hotels reservierten sie absichtlich nicht.\n\nAm ersten Abend merkten sie, dass das keine gute Idee gewesen war. In jedem Gasthaus und in jeder Pension hörten sie dasselbe: „Leider ist alles ausgebucht.“ {{pick:Nirgendwo|Irgendwo|Irgendwann}} war ein Zimmer frei. Schließlich fanden sie {{pick:außerhalb|innerhalb|bevor}} des Dorfes, zwei Kilometer vom Zentrum entfernt, einen kleinen Campingplatz. Der Besitzer war sehr freundlich, und der Platz war außerdem sehr {{type:preiswert/günstig/billig|недорогой}}: Eine Nacht kostete nur zwölf Euro.\n\nAm nächsten Morgen wurden sie von einer wunderbaren {{type:Aussicht/Ausblick|вид (с какого-то места)}} überrascht: Direkt hinter dem Zelt lag das Meer. Sie gingen stundenlang den Strand {{pick:entlang|außerhalb|bevor}} und schwammen im klaren Wasser. Weiter südlich wollten sie dann mit der {{type:Fähre|паром}} auf eine Insel fahren. Doch an diesem Tag war das Wetter so schlecht, dass keine Schiffe fuhren.\n\nTim ärgerte sich, aber Lena blieb ruhig. „Eine Reise ohne Plan ist eben eine Herausforderung“, sagte sie. Stattdessen wanderten sie auf einen {{pick:steilen|flachen|fetten}} Hügel, von dem man die ganze Gegend sehen konnte. Am Abend aßen sie in einem kleinen Restaurant am Ufer. Das Essen war einfach, aber sehr {{type:lecker/schmackhaft/fein|вкусный}}.\n\nHeute sagt Tim: „Nächstes Mal reserviere ich wenigstens die ersten zwei Nächte, {{pick:bevor|nachdem|während}} wir losfahren.“ Lena lacht nur. Sie plant schon die nächste Reise – natürlich wieder ohne Hotel.",
+ "questions": [
+  {
+   "q": "Warum hatten Lena und Tim kein Hotel?",
+   "options": [
+    "Alle Hotels waren zu teuer",
+    "Sie wollten ohne Plan reisen",
+    "Die Reservierung wurde nicht bestätigt"
+   ],
+   "answer": 1,
+   "why": "Они давно хотели поехать без плана и «Hotels reservierten sie absichtlich nicht» — нарочно."
+  },
+  {
+   "q": "Istrien ist eine Insel.",
+   "rfn": "falsch",
+   "why": "Истрия — «eine Halbinsel», полуостров."
+  },
+  {
+   "q": "Am ersten Abend fanden sie schnell ein Zimmer in einer Pension.",
+   "rfn": "falsch",
+   "why": "Везде всё было занято — «Nirgendwo war ein Zimmer frei»; ночевали в кемпинге."
+  },
+  {
+   "q": "Der Campingplatz lag in der Nähe des Meeres.",
+   "rfn": "richtig",
+   "why": "Утром они увидели, что море прямо за палаткой."
+  },
+  {
+   "q": "Warum konnten sie nicht auf die Insel fahren?",
+   "options": [
+    "Die Fähre war ausgebucht",
+    "Wegen des schlechten Wetters",
+    "Sie hatten keine Genehmigung"
+   ],
+   "answer": 1,
+   "why": "Погода была такой плохой, что корабли не ходили."
+  },
+  {
+   "q": "Lena hat sich über das Wetter sehr geärgert.",
+   "rfn": "falsch",
+   "why": "Злился Тим, а Лена осталась спокойной."
+  },
+  {
+   "q": "Lena und Tim sind mit dem Auto nach Kroatien gefahren.",
+   "rfn": "nicht",
+   "why": "Как они добрались до Хорватии, в тексте не сказано."
+  },
+  {
+   "q": "Lena will bei der nächsten Reise ein Hotel im Voraus buchen.",
+   "rfn": "falsch",
+   "why": "Она планирует следующую поездку «wieder ohne Hotel» — бронировать хочет только Тим."
+  }
+ ]
+}
