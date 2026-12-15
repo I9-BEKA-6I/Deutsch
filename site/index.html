@@ -405,7 +405,7 @@ async function syncRepo(){
   if(!r||typeof r.de!=='string'||!r.de||!r.ru)return;
   const c={de:r.de,article:['der','die','das'].includes(r.article)?r.article:'',pos:r.pos||'other',ru:String(r.ru),plural:r.plural||'',forms:r.forms||{},ex:r.ex||'',exRu:r.exRu||'',tag:r.tag||'',file:/^img\/[\w.-]+$/.test(r.file||'')?r.file:''};
   const h=fnv(CF(c));const ex=words.find(w=>key(w)===key(c));
-  if(!ex){out.push(newWord({...c,id:String(r.id||uid()),repoHash:h,added:base+k}));added++}
+  if(!ex){out.push(newWord({...c,id:String(r.id||uid()),repoHash:h,added:r.first===true?k:base+k}));added++}
   else if(ex.repoHash!==h){const n={...ex,...c,repoHash:h};if(c.file&&c.file!==ex.file){n.img='';n.imgData=''}out.push(n);upd++}
  });
  if(!out.length)return;

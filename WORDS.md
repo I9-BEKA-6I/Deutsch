@@ -1,6 +1,6 @@
 # Мои немецкие слова
 
-Всего слов: 2053. Список собирается автоматически из `words.json` — правьте там.
+Всего слов: 2164. Список собирается автоматически из `words.json` — правьте там.
 
 | Слово | Перевод | Формы | Пример | Картинка |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@
 | **abschließen** <sub>глагол</sub> | заканчивать | schließt ab, schloss ab, hat abgeschlossen | Er schließt die Ausbildung ab.<br>*Он заканчивает обучение.* |  |
 | **der Abschnitt** <sub>сущ.</sub> | абзац, отрезок | мн. die Abschnitte | Lies den ersten Abschnitt.<br>*Прочитай первый абзац.* |  |
 | **der Absender** <sub>сущ.</sub> | отправитель | мн. die Absender | Wer ist der Absender?<br>*Кто отправитель?* |  |
+| **die Absicht** <sub>сущ.</sub> | намерение | мн. die Absichten | Ich habe die Absicht, nächstes Jahr nach Island zu reisen.<br>*Я собираюсь в следующем году поехать в Исландию.* |  |
 | **absolut** <sub></sub> | абсолютно |  | Das ist absolut richtig.<br>*Это абсолютно верно.* |  |
 | **abwaschen** <sub>глагол</sub> | мыть (посуду) | wäscht ab, wusch ab, hat abgewaschen | Ich wasche das Geschirr ab.<br>*Я мою посуду.* |  |
 | **achten auf + A** <sub>глагол</sub> | обращать внимание на | achtet, achtete, hat geachtet | Ich achte auf die Kosten.<br>*Я слежу за расходами.* |  |
@@ -49,6 +50,7 @@
 | **also** <sub></sub> | итак |  | Also, gehen wir!<br>*Итак, пошли!* |  |
 | **alt** <sub>прил.</sub> | старый |  | Das Haus ist sehr alt.<br>*Дом очень старый.* |  |
 | **das Alter** <sub>сущ.</sub> | возраст |  | In meinem Alter reist man gern.<br>*В моём возрасте любят путешествовать.* |  |
+| **die Altstadt** <sub>сущ.</sub> | старый город | мн. die Altstädte | Die Altstadt von Prag ist wunderschön.<br>*Старый город в Праге прекрасен.* |  |
 | **am besten** <sub></sub> | лучше всего |  | Am besten fährst du mit dem Zug.<br>*Лучше всего поезжай на поезде.* |  |
 | **die Ampel** <sub>сущ.</sub> | светофор | мн. die Ampeln | Wir warten an der Ampel.<br>*Мы ждём у светофора.* |  |
 | **das Amt** <sub>сущ.</sub> | учреждение | мн. die Ämter | Ich gehe zum Amt.<br>*Я иду в учреждение.* |  |
@@ -99,6 +101,7 @@
 | **der Arbeitsplatz** <sub>сущ.</sub> | рабочее место | мн. die Arbeitsplätze | Mein Arbeitsplatz ist im Büro.<br>*Моё рабочее место в офисе.* |  |
 | **die Arbeitszeit** <sub>сущ.</sub> | рабочее время | мн. die Arbeitszeiten | Meine Arbeitszeit ist flexibel.<br>*Моё рабочее время гибкое.* |  |
 | **das Argument** <sub>сущ.</sub> | аргумент | мн. die Argumente | Das ist ein gutes Argument.<br>*Это хороший аргумент.* |  |
+| **arm** <sub>прил.</sub> | бедный | ärmer, am ärmsten | Das Land ist arm, aber sehr schön.<br>*Страна бедная, но очень красивая.* |  |
 | **die Art** <sub>сущ.</sub> | вид, способ | мн. die Arten | Auf diese Art geht es schneller.<br>*Таким способом быстрее.* |  |
 | **der Artikel** <sub>сущ.</sub> | статья; артикль | мн. die Artikel | Ich lese einen Artikel.<br>*Я читаю статью.* |  |
 | **der Artist** <sub>сущ.</sub> | артист (цирковой) | мн. die Artisten | Der Artist arbeitet im Zirkus.<br>*Артист работает в цирке.* |  |
@@ -117,6 +120,8 @@
 | **aufpassen** <sub>глагол</sub> | следить, быть внимательным | passt auf, passte auf, hat aufgepasst | Pass auf die Kinder auf!<br>*Следи за детьми!* |  |
 | **aufräumen** <sub>глагол</sub> | убирать | räumt auf, räumte auf, hat aufgeräumt | Ich räume mein Zimmer auf.<br>*Я убираю свою комнату.* |  |
 | **aufstehen** <sub>глагол</sub> | вставать | steht auf, stand auf, ist aufgestanden | Ich stehe um sechs auf.<br>*Я встаю в шесть.* |  |
+| **der Auftrag** <sub>сущ.</sub> | заказ, поручение | мн. die Aufträge | Der Glaskünstler hat einen großen Auftrag bekommen.<br>*Мастер по стеклу получил большой заказ.* |  |
+| **aufwärts** <sub></sub> | вверх |  | Der Weg geht steil aufwärts.<br>*Тропа круто идёт вверх.* |  |
 | **der Aufzug** <sub>сущ.</sub> | лифт | мн. die Aufzüge | Der Aufzug ist kaputt.<br>*Лифт сломан.* |  |
 | **das Auge** <sub>сущ.</sub> | глаз | мн. die Augen | Sie hat blaue Augen.<br>*У неё голубые глаза.* |  |
 | **der August** <sub>сущ.</sub> | апрель / август / декабрь |  | Im April regnet es oft.<br>*В апреле часто идёт дождь.* |  |
@@ -140,6 +145,8 @@
 | **aussehen** <sub>глагол</sub> | выглядеть (A: ausschauen) | sieht aus, sah aus, hat ausgesehen | Du siehst müde aus.<br>*Ты выглядишь усталым.* |  |
 | **das Aussehen** <sub>сущ.</sub> | внешность |  | Das Aussehen ist nicht wichtig.<br>*Внешность не важна.* |  |
 | **außerdem** <sub></sub> | кроме того |  | Außerdem habe ich Hunger.<br>*Кроме того, я голоден.* |  |
+| **außerhalb** <sub></sub> | вне, за пределами (+ Gen.) |  | Der Campingplatz liegt außerhalb der Stadt.<br>*Кемпинг находится за городом.* |  |
+| **die Aussicht** <sub>сущ.</sub> | вид (с горы, из окна); перспектива | мн. die Aussichten | Vom Gipfel hat man eine tolle Aussicht.<br>*С вершины открывается потрясающий вид.* |  |
 | **die Ausstellung** <sub>сущ.</sub> | выставка | мн. die Ausstellungen | Wir besuchen eine Ausstellung.<br>*Мы посещаем выставку.* |  |
 | **Ausstellungen besuchen** <sub></sub> | посещать выставки |  | Ich besuche gern Ausstellungen.<br>*Я люблю посещать выставки.* |  |
 | **auswählen** <sub>глагол</sub> | выбирать | wählt aus, wählte aus, hat ausgewählt | Wähle ein Foto aus.<br>*Выбери фото.* |  |
@@ -201,7 +208,9 @@
 | **der Bekannte** <sub>сущ.</sub> | знакомый, знакомая (der/die) | мн. die Bekannten | Ein Bekannter hilft mir.<br>*Один знакомый мне помогает.* |  |
 | **bekommen** <sub>глагол</sub> | получать | bekommt, bekam, hat bekommen | Ich bekomme einen Brief.<br>*Я получаю письмо.* |  |
 | **beliebt** <sub>прил.</sub> | популярный |  | Der Ort ist beliebt.<br>*Это место популярно.* |  |
+| **bemühen** <sub>глагол</sub> | стараться (sich) | bemüht, bemühte, hat bemüht | Ich bemühe mich, jeden Tag Deutsch zu sprechen.<br>*Я стараюсь каждый день говорить по-немецки.* |  |
 | **benutzen** <sub>глагол</sub> | использовать | benutzt, benutzte, hat benutzt | Ich benutze mein Handy oft.<br>*Я часто пользуюсь телефоном.* |  |
+| **beobachten** <sub>глагол</sub> | наблюдать | beobachtet, beobachtete, hat beobachtet | Wir beobachten die Vögel am See.<br>*Мы наблюдаем за птицами у озера.* |  |
 | **bequem** <sub>прил.</sub> | удобный |  | Das Sofa ist bequem.<br>*Диван удобный.* |  |
 | **berechnen** <sub>глагол</sub> | рассчитывать | berechnet, berechnete, hat berechnet | Wir berechnen die Kosten.<br>*Мы рассчитываем расходы.* |  |
 | **der Berg** <sub>сущ.</sub> | гора | мн. die Berge | Der Berg ist hoch.<br>*Гора высокая.* | [открыть](<images/der Berg.svg>) |
@@ -230,6 +239,7 @@
 | **besser** <sub></sub> | лучше |  | Heute geht es mir besser.<br>*Сегодня мне лучше.* |  |
 | **die Besserung** <sub>сущ.</sub> | улучшение |  | Gute Besserung!<br>*Выздоравливай!* |  |
 | **best-** <sub>прил.</sub> | лучший |  | Das ist der beste Tag.<br>*Это лучший день.* |  |
+| **bestätigen** <sub>глагол</sub> | подтверждать | bestätigt, bestätigte, hat bestätigt | Das Hotel hat die Reservierung bestätigt.<br>*Отель подтвердил бронирование.* |  |
 | **das Besteck** <sub>сущ.</sub> | столовые приборы | мн. die Bestecke | Das Besteck liegt neben dem Teller.<br>*Приборы лежат рядом с тарелкой.* |  |
 | **bestehen** <sub>глагол</sub> | сдавать (экзамен); состоять; сдавать (aus + D) | besteht, bestand, hat bestanden | Sie hat die Prüfung bestanden.<br>*Она сдала экзамен.* |  |
 | **bestellen** <sub>глагол</sub> | заказывать | bestellt, bestellte, hat bestellt | Wir bestellen Pizza.<br>*Мы заказываем пиццу.* |  |
@@ -237,6 +247,7 @@
 | **besuchen** <sub>глагол</sub> | посещать | besucht, besuchte, hat besucht | Wir besuchen Freunde.<br>*Мы навещаем друзей.* |  |
 | **der Besucher** <sub>сущ.</sub> | посетитель | мн. die Besucher | Die Besucher warten.<br>*Посетители ждут.* |  |
 | **das Bett** <sub>сущ.</sub> | кровать | мн. die Betten | Das Bett ist bequem.<br>*Кровать удобная.* |  |
+| **bevor** <sub></sub> | прежде чем, перед тем как |  | Bevor wir losfahren, kaufen wir eine Landkarte.<br>*Перед тем как выехать, мы купим карту.* |  |
 | **bewegen** <sub>глагол</sub> | двигаться (sich) | bewegt, bewegte, hat bewegt | Ich bewege mich zu wenig.<br>*Я слишком мало двигаюсь.* |  |
 | **bewölkt** <sub>прил.</sub> | облачный |  | Heute ist es bewölkt.<br>*Сегодня облачно.* |  |
 | **der Bewohner** <sub>сущ.</sub> | житель | мн. die Bewohner | Die Bewohner sind freundlich.<br>*Жители дружелюбны.* |  |
@@ -285,6 +296,7 @@
 | **die Brille** <sub>сущ.</sub> | очки | мн. die Brillen | Ich brauche eine Brille.<br>*Мне нужны очки.* |  |
 | **bringen** <sub>глагол</sub> | приносить | bringt, brachte, hat gebracht | Er bringt den Kaffee.<br>*Он приносит кофе.* |  |
 | **das Brötchen** <sub>сущ.</sub> | булочка (A: die Semmel) | мн. die Brötchen | Zum Frühstück esse ich ein Brötchen.<br>*На завтрак я ем булочку.* |  |
+| **die Broschüre** <sub>сущ.</sub> | брошюра | мн. die Broschüren | Im Hotel gibt es Broschüren über die Region.<br>*В отеле есть брошюры о регионе.* |  |
 | **das Brot** <sub>сущ.</sub> | хлеб | мн. die Brote | Wir kaufen frisches Brot.<br>*Мы покупаем свежий хлеб.* |  |
 | **der Bruder** <sub>сущ.</sub> | брат | мн. die Brüder | Mein Bruder wohnt in Linz.<br>*Мой брат живёт в Линце.* |  |
 | **die Brücke** <sub>сущ.</sub> | мост | мн. die Brücken | Die Brücke ist alt.<br>*Мост старый.* |  |
@@ -294,7 +306,10 @@
 | **der Bürger** <sub>сущ.</sub> | гражданин | мн. die Bürger | Die Bürger demonstrieren.<br>*Граждане протестуют.* |  |
 | **das Büro** <sub>сущ.</sub> | офис | мн. die Büros | Ich arbeite im Büro.<br>*Я работаю в офисе.* |  |
 | **die Butter** <sub>сущ.</sub> | масло (сливочное) |  | Butter liegt im Kühlschrank.<br>*Масло лежит в холодильнике.* |  |
+| **die Cafeteria** <sub>сущ.</sub> | кафетерий | мн. die Cafeterias | In der Pause gehen wir in die Cafeteria.<br>*В перерыв мы идём в кафетерий.* |  |
+| **das Café** <sub>сущ.</sub> | кафе | мн. die Cafés | Wir treffen uns im Café am Marktplatz.<br>*Встречаемся в кафе на рыночной площади.* |  |
 | **campen** <sub>глагол</sub> | жить в кемпинге (CH: campieren) | campt, campte, hat gecampt | Wir campen am See.<br>*Мы живём в кемпинге на озере.* |  |
+| **das Camping** <sub>сущ.</sub> | кемпинг, отдых в палатке |  | Im Sommer machen wir Camping am See.<br>*Летом мы отдыхаем в кемпинге у озера.* |  |
 | **der Campingurlaub** <sub>сущ.</sub> | отпуск в кемпинге | мн. die Campingurlaube | Wir machen Campingurlaub am See.<br>*Мы проводим отпуск в кемпинге на озере.* |  |
 | **der CD-Player** <sub>сущ.</sub> | CD-плеер | мн. die CD-Player | Der CD-Player ist alt.<br>*CD-плеер старый.* |  |
 | **der Cent** <sub>сущ.</sub> | цент | мн. die Cents | Das kostet 50 Cent.<br>*Это стоит 50 центов.* |  |
@@ -312,6 +327,7 @@
 | **das Computerprogramm** <sub>сущ.</sub> | компьютерная программа | мн. die Computerprogramme | Das Computerprogramm ist neu.<br>*Компьютерная программа новая.* |  |
 | **das Computersystem** <sub>сущ.</sub> | компьютерная система | мн. die Computersysteme | Das Computersystem ist ausgefallen.<br>*Компьютерная система вышла из строя.* |  |
 | **cool** <sub>прил.</sub> | классный |  | Das Foto ist cool.<br>*Фото классное.* |  |
+| **die Couch** <sub>сущ.</sub> | диван | мн. die Couchs | Nach der Wanderung liege ich auf der Couch.<br>*После похода я лежу на диване.* |  |
 | **der Cousin** <sub>сущ.</sub> | двоюродный брат / сестра | мн. die Cousins | Meine Cousine kommt aus Italien.<br>*Моя двоюродная сестра из Италии.* |  |
 | **die Cousine** <sub>сущ.</sub> | двоюродный брат / сестра | мн. die Cousinen | Meine Cousine kommt aus Italien.<br>*Моя двоюродная сестра из Италии.* |  |
 | **die Creme** <sub>сущ.</sub> | крем | мн. die Cremes | Ich benutze Creme.<br>*Я пользуюсь кремом.* |  |
@@ -329,6 +345,7 @@
 | **danke** <sub></sub> | спасибо |  | Danke für alles!<br>*Спасибо за всё!* |  |
 | **danken** <sub>глагол</sub> | благодарить (+ D) | dankt, dankte, hat gedankt | Ich danke dir.<br>*Я благодарю тебя.* |  |
 | **dass** <sub></sub> | что (союз) |  | Ich glaube, dass es regnet.<br>*Я думаю, что пойдёт дождь.* |  |
+| **die Datei** <sub>сущ.</sub> | файл | мн. die Dateien | Ich schicke dir die Datei mit den Fotos.<br>*Я пришлю тебе файл с фотографиями.* |  |
 | **das Datum** <sub>сущ.</sub> | дата | мн. die Daten | Welches Datum haben wir?<br>*Какое сегодня число?* |  |
 | **die Dauer** <sub>сущ.</sub> | длительность |  | Die Dauer beträgt zwei Stunden.<br>*Длительность два часа.* |  |
 | **dauern** <sub>глагол</sub> | длиться | dauert, dauerte, hat gedauert | Die Fahrt dauert eine Stunde.<br>*Поездка длится час.* |  |
@@ -361,6 +378,7 @@
 | **donnerstags** <sub></sub> | четвергам |  | Montags arbeite ich, sonntags ruhe ich mich aus.<br>*По понедельникам я работаю, по воскресеньям отдыхаю.* |  |
 | **doppelt** <sub>прил.</sub> | двойной |  | Das Zimmer kostet doppelt so viel.<br>*Номер стоит вдвое дороже.* |  |
 | **das Doppelzimmer** <sub>сущ.</sub> | двухместный / одноместный номер | мн. die Doppelzimmer | Wir möchten ein Doppelzimmer.<br>*Мы хотели бы двухместный номер.* |  |
+| **das Dorf** <sub>сущ.</sub> | деревня | мн. die Dörfer | Meine Großeltern wohnen in einem kleinen Dorf.<br>*Мои бабушка и дедушка живут в маленькой деревне.* |  |
 | **die Dose** <sub>сущ.</sub> | банка | мн. die Dosen | Ich öffne die Dose.<br>*Я открываю банку.* |  |
 | **draußen** <sub></sub> | на улице |  | Draußen ist es kalt.<br>*На улице холодно.* |  |
 | **drehen** <sub>глагол</sub> | вращать; снимать (фильм) | dreht, drehte, hat gedreht | Wir drehen einen Film.<br>*Мы снимаем фильм.* |  |
@@ -388,6 +406,7 @@
 | **die EC-Karte** <sub>сущ.</sub> | банковская карта | мн. die EC-Karten | Ich zahle mit EC-Karte.<br>*Я плачу банковской картой.* |  |
 | **echt** <sub>прил.</sub> | настоящий |  | Das ist echtes Leder.<br>*Это настоящая кожа.* |  |
 | **die Ecke** <sub>сущ.</sub> | угол | мн. die Ecken | Der Laden ist an der Ecke.<br>*Магазин на углу.* |  |
+| **eckig** <sub>прил.</sub> | угловатый, с углами |  | Der Tisch ist eckig, nicht rund.<br>*Стол угловатый, а не круглый.* |  |
 | **egal** <sub></sub> | всё равно |  | Das ist mir egal.<br>*Мне всё равно.* |  |
 | **die Ehefrau** <sub>сущ.</sub> | жена / муж | мн. die Ehefrauen | Meine Ehefrau kommt mit.<br>*Моя жена едет с нами.* |  |
 | **der Ehemann** <sub>сущ.</sub> | жена / муж | мн. die Ehemänner | Meine Ehefrau kommt mit.<br>*Моя жена едет с нами.* |  |
@@ -404,6 +423,7 @@
 | **einbauen** <sub>глагол</sub> | встраивать | baut ein, baute ein, hat eingebaut | Wir bauen eine neue Küche ein.<br>*Мы встраиваем новую кухню.* |  |
 | **der Eindruck** <sub>сущ.</sub> | впечатление | мн. die Eindrücke | Ich habe einen guten Eindruck.<br>*У меня хорошее впечатление.* |  |
 | **eine Ausbildung machen** <sub></sub> | проходить обучение на парикмахера (zum Friseur/…) |  | Sie macht eine Ausbildung zur Friseurin.<br>*Она учится на парикмахера.* |  |
+| **eine Reise buchen** <sub></sub> | забронировать поездку |  | Wir haben eine Reise nach Spanien gebucht.<br>*Мы забронировали поездку в Испанию.* |  |
 | **einen Plan haben** <sub></sub> | иметь план |  | Hast du einen Plan?<br>*У тебя есть план?* |  |
 | **einfach** <sub>прил.</sub> | простой |  | Die Aufgabe ist einfach.<br>*Задание простое.* |  |
 | **der Eingang** <sub>сущ.</sub> | вход | мн. die Eingänge | Der Eingang ist links.<br>*Вход слева.* |  |
@@ -445,6 +465,7 @@
 | **entfernen** <sub>глагол</sub> | удалять | entfernt, entfernte, hat entfernt | Entferne das Foto.<br>*Удали это фото.* |  |
 | **entfernt** <sub>прил.</sub> | удалённый |  | Das Hotel ist zwei Kilometer vom Strand entfernt.<br>*Отель находится в двух километрах от пляжа.* |  |
 | **enthalten** <sub>глагол</sub> | содержать | enthält, enthielt, hat enthalten | Das Produkt enthält Zucker.<br>*Продукт содержит сахар.* |  |
+| **entlang** <sub></sub> | вдоль |  | Wir gehen den Fluss entlang.<br>*Мы идём вдоль реки.* |  |
 | **entschuldigen** <sub>глагол</sub> | извиняться (sich) | entschuldigt, entschuldigte, hat entschuldigt | Ich entschuldige mich für den Fehler.<br>*Я извиняюсь за ошибку.* |  |
 | **entspannen** <sub>глагол</sub> | расслабляться (sich) | entspannt, entspannte, hat entspannt | Ich entspanne mich am Strand.<br>*Я расслабляюсь на пляже.* |  |
 | **entspannend** <sub>прил.</sub> | расслабляющий |  | Der Spaziergang ist entspannend.<br>*Прогулка расслабляет.* |  |
@@ -461,6 +482,7 @@
 | **erlauben** <sub>глагол</sub> | разрешать | erlaubt, erlaubte, hat erlaubt | Mein Chef erlaubt das.<br>*Мой начальник это разрешает.* |  |
 | **erlaubt** <sub>прил.</sub> | разрешённый |  | Fotografieren ist erlaubt.<br>*Фотографировать разрешено.* |  |
 | **erleben** <sub>глагол</sub> | переживать | erlebt, erlebte, hat erlebt | Wir erleben ein Abenteuer.<br>*Мы переживаем приключение.* |  |
+| **erledigen** <sub>глагол</sub> | выполнять, улаживать (дела) | erledigt, erledigte, hat erledigt | Vor der Reise muss ich noch viel erledigen.<br>*Перед поездкой мне нужно ещё многое сделать.* |  |
 | **erleichtern** <sub>глагол</sub> | облегчать | erleichtert, erleichterte, hat erleichtert | Das erleichtert die Arbeit.<br>*Это облегчает работу.* |  |
 | **die Ermäßigung** <sub>сущ.</sub> | скидка | мн. die Ermäßigungen | Studenten bekommen eine Ermäßigung.<br>*Студенты получают скидку.* |  |
 | **die Ernährung** <sub>сущ.</sub> | питание |  | Gesunde Ernährung ist wichtig.<br>*Здоровое питание важно.* |  |
@@ -486,6 +508,7 @@
 | **extra** <sub></sub> | специально |  | Das kostet extra.<br>*Это стоит дополнительно.* |  |
 | **die Fabrik** <sub>сущ.</sub> | фабрика | мн. die Fabriken | Er arbeitet in einer Fabrik.<br>*Он работает на фабрике.* |  |
 | **das Fach** <sub>сущ.</sub> | предмет; отделение | мн. die Fächer | Mein Lieblingsfach ist Biologie.<br>*Мой любимый предмет — биология.* |  |
+| **die Fähre** <sub>сущ.</sub> | паром | мн. die Fähren | Mit der Fähre fahren wir auf die Insel.<br>*На пароме мы плывём на остров.* |  |
 | **fahren** <sub>глагол</sub> | ехать | fährt, fuhr, ist gefahren | Wir fahren nach Wien.<br>*Мы едем в Вену.* |  |
 | **der Fahrer** <sub>сущ.</sub> | водитель | мн. die Fahrer | Der Fahrer wartet vor dem Hotel.<br>*Водитель ждёт перед отелем.* |  |
 | **die Fahrkarte** <sub>сущ.</sub> | билет (на транспорт) (A: der Fahrschein, CH: das Billett) | мн. die Fahrkarten | Ich kaufe eine Fahrkarte.<br>*Я покупаю билет.* |  |
@@ -494,6 +517,7 @@
 | **die Familie** <sub>сущ.</sub> | семья | мн. die Familien | Meine Familie wohnt in Wien.<br>*Моя семья живёт в Вене.* |  |
 | **die Familienähnlichkeit** <sub>сущ.</sub> | семейное сходство | мн. die Familienähnlichkeiten | Es gibt eine Familienähnlichkeit.<br>*Есть семейное сходство.* |  |
 | **der Fan** <sub>сущ.</sub> | фанат | мн. die Fans | Er ist ein Fan von Jazz.<br>*Он фанат джаза.* |  |
+| **die Fantasie** <sub>сущ.</sub> | фантазия, воображение | мн. die Fantasien | Kinder haben viel Fantasie.<br>*У детей богатое воображение.* |  |
 | **fantastisch** <sub>прил.</sub> | фантастический |  | Die Aussicht ist fantastisch.<br>*Вид фантастический.* |  |
 | **die Farbe** <sub>сущ.</sub> | цвет | мн. die Farben | Welche Farbe magst du?<br>*Какой цвет ты любишь?* |  |
 | **der Fasching** <sub>сущ.</sub> | карнавал (CH: die Fasnacht) |  | Im Fasching tragen alle Kostüme.<br>*На карнавале все носят костюмы.* |  |
@@ -513,6 +537,7 @@
 | **das Feld** <sub>сущ.</sub> | поле | мн. die Felder | Das Feld ist grün.<br>*Поле зелёное.* |  |
 | **der Fensterputzer** <sub>сущ.</sub> | мойщик окон | мн. die Fensterputzer | Der Fensterputzer kommt morgen.<br>*Мойщик окон придёт завтра.* |  |
 | **die Ferien** <sub>сущ.</sub> | каникулы (мн. ч.) |  | In den Ferien fahren wir nach Italien.<br>*На каникулах мы едем в Италию.* |  |
+| **das Ferienappartement** <sub>сущ.</sub> | апартаменты для отпуска | мн. die Ferienappartements | Das Ferienappartement hat eine eigene Küche.<br>*В апартаментах есть своя кухня.* |  |
 | **der Fernfahrer** <sub>сущ.</sub> | водитель-дальнобойщик | мн. die Fernfahrer | Mein Onkel ist Fernfahrer.<br>*Мой дядя — дальнобойщик.* |  |
 | **die Fernfahrerin** <sub>сущ.</sub> | водитель-дальнобойщик | мн. die Fernfahrerinnen | Mein Onkel ist Fernfahrer.<br>*Мой дядя — дальнобойщик.* |  |
 | **das Fernsehen** <sub>сущ.</sub> | телевидение |  | Im Fernsehen läuft ein Film.<br>*По телевизору идёт фильм.* |  |
@@ -524,7 +549,9 @@
 | **die Fernsehunterhaltung** <sub>сущ.</sub> | телевизионные развлечения |  | Ich mag Fernsehunterhaltung am Abend.<br>*Я люблю телеразвлечения вечером.* |  |
 | **fertig** <sub>прил.</sub> | готовый |  | Das Essen ist fertig.<br>*Еда готова.* |  |
 | **das Fest** <sub>сущ.</sub> | праздник | мн. die Feste | Wir feiern ein Fest.<br>*Мы празднуем праздник.* |  |
+| **festlegen** <sub>глагол</sub> | устанавливать, назначать | legt fest, legte fest, hat festgelegt | Wir haben den Termin für die Reise festgelegt.<br>*Мы назначили дату поездки.* |  |
 | **feststellen** <sub>глагол</sub> | устанавливать, замечать | stellt fest, stellte fest, hat festgestellt | Ich stelle fest, dass der Akku leer ist.<br>*Я замечаю, что аккумулятор разряжен.* |  |
+| **fett** <sub>прил.</sub> | жирный | fetter, am fettesten | Das Essen ist mir zu fett.<br>*Еда для меня слишком жирная.* |  |
 | **das Feuer** <sub>сущ.</sub> | огонь | мн. die Feuer | Wir machen ein Feuer.<br>*Мы разжигаем костёр.* |  |
 | **die Feuerwehr** <sub>сущ.</sub> | пожарная служба | мн. die Feuerwehren | Die Feuerwehr kommt schnell.<br>*Пожарные приезжают быстро.* |  |
 | **der Feuerwehrmann** <sub>сущ.</sub> | пожарный | мн. die Feuerwehrmänner | Mein Bruder ist Feuerwehrmann.<br>*Мой брат — пожарный.* |  |
@@ -533,6 +560,7 @@
 | **die Figur** <sub>сущ.</sub> | фигура | мн. die Figuren | Sie hat eine schlanke Figur.<br>*У неё стройная фигура.* |  |
 | **filmen** <sub>глагол</sub> | снимать на видео | filmt, filmte, hat gefilmt | Ich filme den Sonnenuntergang.<br>*Я снимаю закат на видео.* |  |
 | **der Filzstift** <sub>сущ.</sub> | фломастер | мн. die Filzstifte | Ich zeichne mit einem Filzstift.<br>*Я рисую фломастером.* |  |
+| **finanziell** <sub>прил.</sub> | финансовый |  | Die Reise ist für uns finanziell kein Problem.<br>*Финансово поездка для нас не проблема.* |  |
 | **finden** <sub>глагол</sub> | находить; считать | findet, fand, hat gefunden | Ich finde den Film toll.<br>*Я считаю фильм классным.* |  |
 | **der Finger** <sub>сущ.</sub> | палец | мн. die Finger | Ich habe mir den Finger geschnitten.<br>*Я порезал палец.* |  |
 | **der Fingernagel** <sub>сущ.</sub> | ноготь | мн. die Fingernägel | Er schneidet seine Fingernägel.<br>*Он стрижёт ногти.* |  |
@@ -542,17 +570,22 @@
 | **fit** <sub></sub> | в форме |  | Ich bin fit.<br>*Я в форме.* |  |
 | **die Fitness** <sub>сущ.</sub> | фитнес |  | Fitness ist mir wichtig.<br>*Фитнес для меня важен.* |  |
 | **der Fitnessraum** <sub>сущ.</sub> | тренажёрный зал | мн. die Fitnessräume | Der Fitnessraum ist offen.<br>*Тренажёрный зал открыт.* |  |
+| **flach** <sub>прил.</sub> | плоский, равнинный | flacher, am flachsten | Norddeutschland ist sehr flach.<br>*Северная Германия очень равнинная.* |  |
 | **die Flasche** <sub>сущ.</sub> | бутылка | мн. die Flaschen | Die Flasche ist leer.<br>*Бутылка пустая.* |  |
 | **das Fleisch** <sub>сущ.</sub> | мясо |  | Er isst kein Fleisch.<br>*Он не ест мясо.* |  |
 | **fleißig** <sub>прил.</sub> | прилежный |  | Sie ist fleißig.<br>*Она прилежная.* |  |
 | **die Fliege** <sub>сущ.</sub> | муха | мн. die Fliegen | Eine Fliege sitzt am Fenster.<br>*Муха сидит на окне.* |  |
 | **fliegen** <sub>глагол</sub> | лететь | fliegt, flog, ist geflogen | Wir fliegen nach Rom.<br>*Мы летим в Рим.* |  |
 | **fliehen** <sub>глагол</sub> | бежать | flieht, floh, ist geflohen | Die Tiere fliehen vor dem Feuer.<br>*Звери бегут от огня.* |  |
+| **fließen** <sub>глагол</sub> | течь | fließt, floss, ist geflossen | Die Donau fließt durch Wien.<br>*Дунай течёт через Вену.* |  |
 | **die Flöte** <sub>сущ.</sub> | флейта | мн. die Flöten | Sie spielt Flöte.<br>*Она играет на флейте.* |  |
 | **der Flohmarkt** <sub>сущ.</sub> | барахолка | мн. die Flohmärkte | Am Samstag gehen wir auf den Flohmarkt.<br>*В субботу мы идём на барахолку.* |  |
 | **die Flüssigkeit** <sub>сущ.</sub> | жидкость | мн. die Flüssigkeiten | Trink viel Flüssigkeit.<br>*Пей много жидкости.* |  |
 | **der Flug** <sub>сущ.</sub> | полёт, рейс | мн. die Flüge | Der Flug dauert zwei Stunden.<br>*Полёт длится два часа.* |  |
 | **der Flughafen** <sub>сущ.</sub> | аэропорт | мн. die Flughäfen | Wir fahren zum Flughafen.<br>*Мы едем в аэропорт.* |  |
+| **die Fluglinie** <sub>сущ.</sub> | авиакомпания | мн. die Fluglinien | Mit welcher Fluglinie fliegst du?<br>*Какой авиакомпанией ты летишь?* |  |
+| **das Flugticket** <sub>сущ.</sub> | авиабилет | мн. die Flugtickets | Das Flugticket war sehr preiswert.<br>*Авиабилет был очень дешёвым.* |  |
+| **die Flugverbindung** <sub>сущ.</sub> | авиасообщение, рейс | мн. die Flugverbindungen | Es gibt eine direkte Flugverbindung nach Rom.<br>*Есть прямой рейс в Рим.* |  |
 | **das Flugzeug** <sub>сущ.</sub> | самолёт | мн. die Flugzeuge | Das Flugzeug landet pünktlich.<br>*Самолёт приземляется вовремя.* |  |
 | **der Flugzeugpilot** <sub>сущ.</sub> | пилот самолёта | мн. die Flugzeugpiloten | Der Flugzeugpilot landet sicher.<br>*Пилот благополучно сажает самолёт.* |  |
 | **der Flur** <sub>сущ.</sub> | коридор | мн. die Flure | Im Flur hängt ein Spiegel.<br>*В коридоре висит зеркало.* |  |
@@ -615,9 +648,12 @@
 | **die Garderobe** <sub>сущ.</sub> | гардероб, прихожая | мн. die Garderoben | Die Jacke hängt an der Garderobe.<br>*Куртка висит в гардеробе.* |  |
 | **der Garten** <sub>сущ.</sub> | сад | мн. die Gärten | Wir sitzen im Garten.<br>*Мы сидим в саду.* |  |
 | **der Gast** <sub>сущ.</sub> | гость | мн. die Gäste | Die Gäste kommen um sieben.<br>*Гости придут в семь.* |  |
+| **das Gasthaus** <sub>сущ.</sub> | трактир, гостиница с рестораном | мн. die Gasthäuser | Im Gasthaus essen wir typische Speisen aus der Region.<br>*В трактире мы едим местные блюда.* |  |
 | **der Gasthof** <sub>сущ.</sub> | трактир | мн. die Gasthöfe | Wir essen im Gasthof.<br>*Мы едим в трактире.* |  |
+| **die Gaststätte** <sub>сущ.</sub> | ресторан, закусочная | мн. die Gaststätten | Die Gaststätte ist sonntags geschlossen.<br>*Ресторан по воскресеньям закрыт.* |  |
 | **das Gebäude** <sub>сущ.</sub> | здание | мн. die Gebäude | Das Gebäude ist sehr alt.<br>*Здание очень старое.* |  |
 | **geben** <sub>глагол</sub> | давать | gibt, gab, hat gegeben | Gib mir bitte das Salz.<br>*Дай мне, пожалуйста, соль.* |  |
+| **das Gebirge** <sub>сущ.</sub> | горы, горный массив | мн. die Gebirge | Die Alpen sind ein großes Gebirge in Europa.<br>*Альпы — большой горный массив в Европе.* |  |
 | **geboren** <sub>прил.</sub> | рождённый |  | Ich bin in Kiew geboren.<br>*Я родился в Киеве.* |  |
 | **die Gebühr** <sub>сущ.</sub> | сбор | мн. die Gebühren | Die Gebühr beträgt zehn Euro.<br>*Сбор составляет десять евро.* |  |
 | **die Geburt** <sub>сущ.</sub> | рождение | мн. die Geburten | Die Geburt ist im Mai.<br>*Рождение в мае.* |  |
@@ -633,10 +669,13 @@
 | **das Gefühl** <sub>сущ.</sub> | чувство | мн. die Gefühle | Ich habe ein gutes Gefühl.<br>*У меня хорошее предчувствие.* |  |
 | **gegen** <sub></sub> | против |  | Ich bin gegen den Plan.<br>*Я против плана.* |  |
 | **gegen etwas sein** <sub></sub> | против чего-то |  | Ich bin für das Rauchverbot.<br>*Я за запрет курения.* |  |
+| **die Gegend** <sub>сущ.</sub> | местность, район | мн. die Gegenden | In dieser Gegend gibt es viele Seen.<br>*В этой местности много озёр.* |  |
 | **der Gegensatz** <sub>сущ.</sub> | противоположность | мн. die Gegensätze | Das ist ein großer Gegensatz.<br>*Это большая противоположность.* |  |
 | **der Gegenstand** <sub>сущ.</sub> | предмет | мн. die Gegenstände | Auf dem Tisch liegen viele Gegenstände.<br>*На столе лежит много предметов.* |  |
 | **gegenüber** <sub></sub> | напротив |  | Der Bahnhof ist gegenüber vom Hotel.<br>*Вокзал напротив отеля.* |  |
 | **das Gehalt** <sub>сущ.</sub> | зарплата | мн. die Gehälter | Das Gehalt ist gut.<br>*Зарплата хорошая.* |  |
+| **geheim** <sub>прил.</sub> | тайный, секретный |  | Wir kennen einen geheimen Strand.<br>*Мы знаем секретный пляж.* |  |
+| **das Geheimnis** <sub>сущ.</sub> | тайна, секрет | мн. die Geheimnisse | Das ist unser Geheimnis!<br>*Это наш секрет!* |  |
 | **gehen** <sub>глагол</sub> | идти | geht, ging, ist gegangen | Ich gehe zu Fuß.<br>*Я иду пешком.* |  |
 | **gehören** <sub>глагол</sub> | принадлежать (+ D) | gehört, gehörte, hat gehört | Das Zelt gehört mir.<br>*Палатка принадлежит мне.* |  |
 | **gehören zu** <sub>глагол</sub> | относиться к | gehört, gehörte, hat gehört | Das gehört zu unserem Programm.<br>*Это входит в нашу программу.* |  |
@@ -649,14 +688,17 @@
 | **gemütlich** <sub>прил.</sub> | уютный |  | Das Café ist gemütlich.<br>*Кафе уютное.* |  |
 | **genau** <sub></sub> | точно |  | Das ist genau richtig.<br>*Это совершенно верно.* |  |
 | **genauso** <sub></sub> | точно так же |  | Ich denke genauso.<br>*Я думаю так же.* |  |
+| **die Genehmigung** <sub>сущ.</sub> | разрешение | мн. die Genehmigungen | Für das Zelten im Nationalpark braucht man eine Genehmigung.<br>*Чтобы ставить палатку в нацпарке, нужно разрешение.* |  |
 | **die Generation** <sub>сущ.</sub> | поколение | мн. die Generationen | Die junge Generation nutzt Medien.<br>*Молодое поколение пользуется медиа.* |  |
 | **genug** <sub></sub> | достаточно |  | Ich habe genug Geld.<br>*У меня достаточно денег.* |  |
 | **geöffnet** <sub>прил.</sub> | открытый |  | Der Laden ist geöffnet.<br>*Магазин открыт.* |  |
+| **die Geografie** <sub>сущ.</sub> | география |  | Geografie war in der Schule mein Lieblingsfach.<br>*География была моим любимым предметом в школе.* |  |
 | **das Gepäck** <sub>сущ.</sub> | багаж |  | Mein Gepäck ist schwer.<br>*Мой багаж тяжёлый.* |  |
 | **gerade** <sub></sub> | как раз |  | Ich koche gerade.<br>*Я как раз готовлю.* |  |
 | **geradeaus** <sub></sub> | прямо |  | Gehen Sie geradeaus.<br>*Идите прямо.* |  |
 | **das Gerät** <sub>сущ.</sub> | прибор | мн. die Geräte | Das Gerät funktioniert nicht.<br>*Прибор не работает.* |  |
 | **das Gericht** <sub>сущ.</sub> | блюдо; суд | мн. die Gerichte | Das ist mein Lieblingsgericht.<br>*Это моё любимое блюдо.* |  |
+| **gering** <sub>прил.</sub> | незначительный, небольшой | geringer, am geringsten | Die Kosten für die Fähre sind gering.<br>*Расходы на паром небольшие.* |  |
 | **gern** <sub></sub> | охотно, с удовольствием |  | Ich fotografiere gern.<br>*Я люблю фотографировать.* |  |
 | **die Gesamtschule** <sub>сущ.</sub> | общая школа | мн. die Gesamtschulen | Die Gesamtschule ist groß.<br>*Общая школа большая.* |  |
 | **das Geschäft** <sub>сущ.</sub> | магазин; дело | мн. die Geschäfte | Das Geschäft öffnet um neun.<br>*Магазин открывается в девять.* |  |
@@ -672,6 +714,7 @@
 | **die Geschwindigkeit** <sub>сущ.</sub> | скорость | мн. die Geschwindigkeiten | Die Geschwindigkeit ist zu hoch.<br>*Скорость слишком высокая.* |  |
 | **die Geschwister** <sub>сущ.</sub> | братья и сёстры (мн. ч.) |  | Ich habe zwei Geschwister.<br>*У меня двое братьев/сестёр.* |  |
 | **die Gesellschaft** <sub>сущ.</sub> | общество | мн. die Gesellschaften | Die Gesellschaft verändert sich.<br>*Общество меняется.* |  |
+| **das Gesetz** <sub>сущ.</sub> | закон | мн. die Gesetze | Das neue Gesetz schützt die Natur.<br>*Новый закон защищает природу.* |  |
 | **das Gesicht** <sub>сущ.</sub> | лицо | мн. die Gesichter | Sie hat ein freundliches Gesicht.<br>*У неё приветливое лицо.* |  |
 | **gesperrt** <sub>прил.</sub> | закрытый (о дороге) |  | Die Straße ist gesperrt.<br>*Дорога закрыта.* |  |
 | **das Gespräch** <sub>сущ.</sub> | разговор | мн. die Gespräche | Wir führen ein Gespräch.<br>*Мы ведём разговор.* |  |
@@ -692,6 +735,7 @@
 | **das Glas** <sub>сущ.</sub> | стакан | мн. die Gläser | Ich trinke ein Glas Wasser.<br>*Я пью стакан воды.* | [открыть](<images/das Glas.svg>) |
 | **glatt** <sub>прил.</sub> | скользкий; гладкий |  | Die Straße ist glatt.<br>*Дорога скользкая.* |  |
 | **gleich** <sub>прил.</sub> | одинаковый; сразу |  | Wir haben den gleichen Rucksack.<br>*У нас одинаковые рюкзаки.* |  |
+| **gleichzeitig** <sub></sub> | одновременно |  | Ich kann nicht gleichzeitig fahren und telefonieren.<br>*Я не могу одновременно вести машину и говорить по телефону.* |  |
 | **das Gleis** <sub>сущ.</sub> | путь (ж/д) | мн. die Gleise | Der Zug steht auf Gleis 5.<br>*Поезд стоит на пути 5.* |  |
 | **global** <sub>прил.</sub> | глобальный |  | Das ist ein globales Problem.<br>*Это глобальная проблема.* |  |
 | **das Glück** <sub>сущ.</sub> | счастье, удача |  | Viel Glück!<br>*Удачи!* |  |
@@ -713,8 +757,10 @@
 | **Großbritannien** <sub></sub> | Великобритания |  | Er studiert in Großbritannien.<br>*Он учится в Великобритании.* |  |
 | **die Großeltern** <sub>сущ.</sub> | бабушка и дедушка (мн. ч.) |  | Meine Großeltern leben auf dem Land.<br>*Мои бабушка и дедушка живут в деревне.* |  |
 | **die Großmutter** <sub>сущ.</sub> | бабушка | мн. die Großmütter | Oma backt einen Kuchen.<br>*Бабушка печёт пирог.* |  |
+| **die Großstadt** <sub>сущ.</sub> | большой город | мн. die Großstädte | In der Großstadt ist immer viel los.<br>*В большом городе всегда оживлённо.* |  |
 | **der Großvater** <sub>сущ.</sub> | дедушка | мн. die Großväter | Opa erzählt Geschichten.<br>*Дедушка рассказывает истории.* |  |
 | **grün** <sub>прил.</sub> | зелёный |  | Die Ampel ist grün.<br>*Светофор зелёный.* |  |
+| **der Grund** <sub>сущ.</sub> | причина; основание | мн. die Gründe | Aus welchem Grund bist du nicht gekommen?<br>*По какой причине ты не пришёл?* |  |
 | **die Grundschule** <sub>сущ.</sub> | начальная школа | мн. die Grundschulen | Meine Tochter geht in die Grundschule.<br>*Моя дочь ходит в начальную школу.* |  |
 | **die Gruppe** <sub>сущ.</sub> | группа | мн. die Gruppen | Wir reisen in einer Gruppe.<br>*Мы путешествуем группой.* |  |
 | **der Gruß** <sub>сущ.</sub> | привет | мн. die Grüße | Liebe Grüße aus Wien!<br>*Сердечный привет из Вены!* |  |
@@ -731,10 +777,12 @@
 | **hängen** <sub>глагол</sub> | висеть | hängt, hing, hat gehangen | Das Bild hängt an der Wand.<br>*Картина висит на стене.* |  |
 | **hässlich** <sub>прил.</sub> | некрасивый |  | Das Haus ist hässlich.<br>*Дом некрасивый.* |  |
 | **der Hafen** <sub>сущ.</sub> | порт | мн. die Häfen | Das Schiff liegt im Hafen.<br>*Корабль стоит в порту.* |  |
+| **die Hafenstadt** <sub>сущ.</sub> | портовый город | мн. die Hafenstädte | Hamburg ist eine große Hafenstadt.<br>*Гамбург — большой портовый город.* |  |
 | **der Hagel** <sub>сущ.</sub> | град |  | Der Hagel hat das Auto beschädigt.<br>*Град повредил машину.* |  |
 | **hageln** <sub>глагол</sub> | идти (о граде) | hagelt, hagelte, hat gehagelt | Gestern hat es gehagelt.<br>*Вчера шёл град.* |  |
 | **halb** <sub></sub> | половина |  | Es ist halb zwei.<br>*Половина второго.* |  |
 | **halb so schlimm** <sub></sub> | не так уж страшно |  | Das ist halb so schlimm.<br>*Это не так страшно.* |  |
+| **die Halbinsel** <sub>сущ.</sub> | полуостров | мн. die Halbinseln | Italien liegt auf einer Halbinsel.<br>*Италия расположена на полуострове.* |  |
 | **die Halbpension** <sub>сущ.</sub> | полупансион |  | Wir buchen Halbpension.<br>*Мы бронируем полупансион.* |  |
 | **halbtags** <sub></sub> | на полставки |  | Sie arbeitet halbtags.<br>*Она работает на полставки.* |  |
 | **der Hals** <sub>сущ.</sub> | шея, горло | мн. die Hälse | Mein Hals tut weh.<br>*У меня болит горло.* |  |
@@ -750,6 +798,7 @@
 | **hart** <sub>прил.</sub> | твёрдый, тяжёлый; жёсткий |  | Die Arbeit ist hart.<br>*Работа тяжёлая.* |  |
 | **der Hauptbahnhof** <sub>сущ.</sub> | главный вокзал (Hbf) | мн. die Hauptbahnhöfe | Der Zug fährt vom Hauptbahnhof.<br>*Поезд отходит с главного вокзала.* |  |
 | **die Hauptschule** <sub>сущ.</sub> | основная школа | мн. die Hauptschulen | Nach der Hauptschule beginnt er eine Lehre.<br>*После основной школы он начинает обучение.* |  |
+| **die Hauptstadt** <sub>сущ.</sub> | столица | мн. die Hauptstädte | Wien ist die Hauptstadt von Österreich.<br>*Вена — столица Австрии.* |  |
 | **das Haus** <sub>сущ.</sub> | дом | мн. die Häuser | Unser Haus steht am Wald.<br>*Наш дом стоит у леса.* | [открыть](<images/das Haus.svg>) |
 | **die Hausaufgabe** <sub>сущ.</sub> | домашнее задание | мн. die Hausaufgaben | Ich mache meine Hausaufgaben.<br>*Я делаю домашнее задание.* |  |
 | **das Hausdach** <sub>сущ.</sub> | крыша дома | мн. die Hausdächer | Das Hausdach ist nass.<br>*Крыша дома мокрая.* |  |
@@ -757,6 +806,7 @@
 | **der Haushalt** <sub>сущ.</sub> | домашнее хозяйство | мн. die Haushalte | Er macht den Haushalt.<br>*Он ведёт хозяйство.* |  |
 | **der Hausmann** <sub>сущ.</sub> | домохозяин | мн. die Hausmänner | Er ist Hausmann.<br>*Он домохозяин.* |  |
 | **das Haustier** <sub>сущ.</sub> | домашнее животное | мн. die Haustiere | Wir haben ein Haustier.<br>*У нас есть домашнее животное.* |  |
+| **das Heim** <sub>сущ.</sub> | дом, жилище; приют | мн. die Heime | Nach der Reise freue ich mich auf mein Heim.<br>*После поездки я рад вернуться домой.* |  |
 | **die Heimat** <sub>сущ.</sub> | родина |  | Ich vermisse meine Heimat.<br>*Я скучаю по родине.* |  |
 | **heimlich** <sub></sub> | тайно |  | Sie fotografiert heimlich.<br>*Она тайно фотографирует.* |  |
 | **das Heimweh** <sub>сущ.</sub> | тоска по дому |  | Im Urlaub bekam er Heimweh.<br>*В отпуске он затосковал по дому.* |  |
@@ -770,6 +820,7 @@
 | **das Hemd** <sub>сущ.</sub> | рубашка | мн. die Hemden | Das Hemd ist weiß.<br>*Рубашка белая.* |  |
 | **herauf** <sub></sub> | сюда вверх |  | Kommen Sie herein!<br>*Входите!* |  |
 | **heraus** <sub></sub> | сюда наружу |  | Kommen Sie herein!<br>*Входите!* |  |
+| **die Herausforderung** <sub>сущ.</sub> | вызов, сложная задача | мн. die Herausforderungen | Die Tour über die Alpen war eine echte Herausforderung.<br>*Переход через Альпы был настоящим испытанием.* |  |
 | **der Herbst** <sub>сущ.</sub> | осень | мн. die Herbste | Im Herbst wandern wir.<br>*Осенью мы ходим в походы.* |  |
 | **der Herd** <sub>сущ.</sub> | плита | мн. die Herde | Der Herd ist heiß.<br>*Плита горячая.* |  |
 | **herein** <sub></sub> | сюда внутрь |  | Kommen Sie herein!<br>*Входите!* |  |
@@ -805,10 +856,12 @@
 | **die Homepage** <sub>сущ.</sub> | домашняя страница | мн. die Homepages | Das steht auf der Homepage.<br>*Это написано на сайте.* |  |
 | **die Hose** <sub>сущ.</sub> | брюки | мн. die Hosen | Die Hose ist zu lang.<br>*Брюки слишком длинные.* |  |
 | **die Hosentasche** <sub>сущ.</sub> | карман брюк | мн. die Hosentaschen | Das Handy ist in der Hosentasche.<br>*Телефон в кармане брюк.* |  |
+| **das Hotel** <sub>сущ.</sub> | отель | мн. die Hotels | Unser Hotel liegt direkt am Strand.<br>*Наш отель находится прямо на пляже.* |  |
 | **die Hotelküche** <sub>сущ.</sub> | кухня отеля | мн. die Hotelküchen | Die Hotelküche ist ausgezeichnet.<br>*Кухня отеля превосходна.* |  |
 | **das Hotelzimmer** <sub>сущ.</sub> | номер в отеле | мн. die Hotelzimmer | Das Hotelzimmer ist sauber.<br>*Номер в отеле чистый.* |  |
 | **der Hubschrauberpilot** <sub>сущ.</sub> | пилот вертолёта | мн. die Hubschrauberpiloten | Der Hubschrauberpilot rettet Menschen.<br>*Пилот вертолёта спасает людей.* |  |
 | **hübsch** <sub>прил.</sub> | симпатичный |  | Das Mädchen ist hübsch.<br>*Девушка симпатичная.* |  |
+| **der Hügel** <sub>сущ.</sub> | холм | мн. die Hügel | Hinter dem Dorf liegt ein grüner Hügel.<br>*За деревней — зелёный холм.* |  |
 | **die Hühnerei** <sub>сущ.</sub> | куриное хозяйство |  | Wir besuchen eine Hühnerei.<br>*Мы посещаем птицеферму.* |  |
 | **die Hütte** <sub>сущ.</sub> | хижина | мн. die Hütten | Wir übernachten in einer Hütte.<br>*Мы ночуем в хижине.* |  |
 | **der Hund** <sub>сущ.</sub> | собака | мн. die Hunde | Der Hund läuft im Park.<br>*Собака бегает в парке.* |  |
@@ -831,6 +884,7 @@
 | **die Ingenieurin** <sub>сущ.</sub> | инженер | мн. die Ingenieurinnen | Sie ist Ingenieurin.<br>*Она инженер.* |  |
 | **inklusive** <sub>прил.</sub> | включая |  | Der Preis ist inklusive Frühstück.<br>*Цена включает завтрак.* |  |
 | **das Inland** <sub>сущ.</sub> | внутри страны |  | Wir reisen im Inland.<br>*Мы путешествуем по стране.* |  |
+| **innerhalb** <sub></sub> | в пределах, в течение (+ Gen.) |  | Innerhalb einer Woche haben wir alles gesehen.<br>*За неделю мы всё посмотрели.* |  |
 | **ins Museum gehen** <sub></sub> | ходить в музей |  | Am Sonntag gehen wir ins Museum.<br>*В воскресенье мы идём в музей.* |  |
 | **die Insel** <sub>сущ.</sub> | остров | мн. die Inseln | Wir fahren auf eine Insel.<br>*Мы едем на остров.* |  |
 | **insgesamt** <sub></sub> | всего |  | Insgesamt waren zehn Leute da.<br>*Всего там было десять человек.* |  |
@@ -846,9 +900,12 @@
 | **das Interview** <sub>сущ.</sub> | интервью | мн. die Interviews | Die Journalistin macht ein Interview.<br>*Журналистка берёт интервью.* |  |
 | **inzwischen** <sub></sub> | тем временем |  | Inzwischen ist er zurück.<br>*Тем временем он вернулся.* |  |
 | **irgend-** <sub></sub> | какой-нибудь |  | Hast du irgendeine Idee?<br>*У тебя есть какая-нибудь идея?* |  |
+| **irgendwann** <sub></sub> | когда-нибудь |  | Irgendwann möchte ich nach Japan reisen.<br>*Когда-нибудь я хочу поехать в Японию.* |  |
+| **irgendwo** <sub></sub> | где-нибудь, где-то |  | Irgendwo hier muss der Treffpunkt sein.<br>*Где-то здесь должно быть место встречи.* |  |
 | **irren** <sub>глагол</sub> | ошибаться (sich) | irrt, irrte, hat geirrt | Ich habe mich geirrt.<br>*Я ошибся.* |  |
 | **Italien** <sub></sub> | Италия |  | Italien ist mein Traumziel.<br>*Италия моя мечта.* |  |
 | **die Jacke** <sub>сущ.</sub> | куртка | мн. die Jacken | Die Jacke ist warm.<br>*Куртка тёплая.* |  |
+| **jährlich** <sub>прил.</sub> | ежегодный, ежегодно |  | Das Fest findet jährlich im Juli statt.<br>*Праздник проходит ежегодно в июле.* |  |
 | **das Jahr** <sub>сущ.</sub> | год | мн. die Jahre | Ein Jahr hat zwölf Monate.<br>*В году двенадцать месяцев.* |  |
 | **die Jahreszahl** <sub>сущ.</sub> | год (число) | мн. die Jahreszahlen | Wie ist die Jahreszahl?<br>*Какой год?* |  |
 | **die Jahreszeit** <sub>сущ.</sub> | время года | мн. die Jahreszeiten | Der Winter ist meine liebste Jahreszeit.<br>*Зима — моё любимое время года.* |  |
@@ -861,6 +918,7 @@
 | **jed-** <sub>прил.</sub> | каждый |  | Jede Woche fahre ich in die Berge.<br>*Каждую неделю я езжу в горы.* |  |
 | **jedenfalls** <sub></sub> | во всяком случае |  | Jedenfalls habe ich es versucht.<br>*Во всяком случае, я попробовал.* |  |
 | **jeder** <sub>прил.</sub> | каждый |  | Jeder kann kommen.<br>*Каждый может прийти.* |  |
+| **jederzeit** <sub></sub> | в любое время |  | Sie können uns jederzeit anrufen.<br>*Вы можете позвонить нам в любое время.* |  |
 | **jemand** <sub></sub> | кто-то |  | Ist jemand da?<br>*Кто-нибудь здесь?* |  |
 | **jetzt** <sub></sub> | сейчас |  | Jetzt gehen wir los.<br>*Сейчас мы выходим.* |  |
 | **jeweils** <sub></sub> | каждый раз, соответственно |  | Jeweils zwei Personen teilen ein Zimmer.<br>*По два человека делят комнату.* |  |
@@ -887,6 +945,7 @@
 | **kalt** <sub>прил.</sub> | холодный |  | Das Wasser ist kalt.<br>*Вода холодная.* |  |
 | **die Kamera** <sub>сущ.</sub> | камера | мн. die Kameras | Die Kamera ist neu.<br>*Камера новая.* | [открыть](<images/die Kamera.svg>) |
 | **der Kamm** <sub>сущ.</sub> | расчёска | мн. die Kämme | Ich brauche einen Kamm.<br>*Мне нужна расчёска.* |  |
+| **der Kanal** <sub>сущ.</sub> | канал | мн. die Kanäle | In Venedig fährt man mit dem Boot durch die Kanäle.<br>*В Венеции по каналам плавают на лодке.* |  |
 | **der Kandidat** <sub>сущ.</sub> | кандидат | мн. die Kandidaten | Der Kandidat beantwortet die Fragen.<br>*Кандидат отвечает на вопросы.* |  |
 | **die Kanne** <sub>сущ.</sub> | кувшин | мн. die Kannen | Die Kanne ist voll Wasser.<br>*Кувшин полон воды.* |  |
 | **die Kantine** <sub>сущ.</sub> | столовая | мн. die Kantinen | In der Kantine gibt es Suppe.<br>*В столовой есть суп.* |  |
@@ -931,10 +990,13 @@
 | **die Kleidung** <sub>сущ.</sub> | одежда | мн. die Kleidungen | Die Kleidung ist warm.<br>*Одежда тёплая.* |  |
 | **das Kleidungsstück** <sub>сущ.</sub> | предмет одежды | мн. die Kleidungsstücke | Jedes Kleidungsstück ist neu.<br>*Каждый предмет одежды новый.* |  |
 | **klein** <sub>прил.</sub> | маленький |  | Die Wohnung ist klein.<br>*Квартира маленькая.* |  |
+| **die Kleinstadt** <sub>сущ.</sub> | маленький город | мн. die Kleinstädte | Ich bin in einer Kleinstadt aufgewachsen.<br>*Я вырос в маленьком городе.* |  |
+| **klicken** <sub>глагол</sub> | кликать, щёлкать | klickt, klickte, hat geklickt | Klick hier, um die Datei zu öffnen.<br>*Кликни здесь, чтобы открыть файл.* |  |
 | **das Klima** <sub>сущ.</sub> | климат |  | Das Klima ist hier mild.<br>*Климат здесь мягкий.* |  |
 | **klingen** <sub>глагол</sub> | звучать | klingt, klang, hat geklungen | Das klingt gut.<br>*Это звучит хорошо.* |  |
 | **klopfen** <sub>глагол</sub> | стучать | klopft, klopfte, hat geklopft | Jemand klopft an die Tür.<br>*Кто-то стучит в дверь.* |  |
 | **der Kloß** <sub>сущ.</sub> | клёцка | мн. die Klöße | Zum Braten gibt es Klöße.<br>*К жаркому подают клёцки.* |  |
+| **der Klub** <sub>сущ.</sub> | клуб | мн. die Klubs | Am Wochenende gehen wir in einen Klub.<br>*На выходных мы идём в клуб.* |  |
 | **die Kneipe** <sub>сущ.</sub> | пивная, паб (A: das Beisl) | мн. die Kneipen | Abends gehen wir in die Kneipe.<br>*Вечером идём в паб.* |  |
 | **der Knochenbruch** <sub>сущ.</sub> | перелом | мн. die Knochenbrüche | Er hat einen Knochenbruch.<br>*У него перелом.* |  |
 | **der Knopf** <sub>сущ.</sub> | пуговица; кнопка | мн. die Knöpfe | Drück auf den Knopf!<br>*Нажми на кнопку!* |  |
@@ -957,6 +1019,7 @@
 | **die Konferenz** <sub>сущ.</sub> | конференция | мн. die Konferenzen | Die Konferenz dauert zwei Tage.<br>*Конференция длится два дня.* |  |
 | **der Konsum** <sub>сущ.</sub> | потребление |  | Der Konsum steigt.<br>*Потребление растёт.* |  |
 | **der Kontakt** <sub>сущ.</sub> | контакт | мн. die Kontakte | Wir bleiben in Kontakt.<br>*Мы остаёмся на связи.* |  |
+| **der Kontinent** <sub>сущ.</sub> | континент | мн. die Kontinente | Australien ist ein Kontinent und ein Land.<br>*Австралия — это и континент, и страна.* |  |
 | **das Konto** <sub>сущ.</sub> | счёт | мн. die Konten | Ich habe ein Konto bei der Bank.<br>*У меня есть счёт в банке.* |  |
 | **die Kontrolle** <sub>сущ.</sub> | проверка, контроль | мн. die Kontrollen | Es gibt eine Kontrolle am Flughafen.<br>*В аэропорту проходит проверка.* |  |
 | **kontrollieren** <sub>глагол</sub> | проверять | kontrolliert, kontrollierte, hat kontrolliert | Der Polizist kontrolliert die Papiere.<br>*Полицейский проверяет документы.* |  |
@@ -1010,9 +1073,11 @@
 | **die Lage** <sub>сущ.</sub> | расположение | мн. die Lagen | Das Hotel hat eine tolle Lage.<br>*У отеля отличное расположение.* |  |
 | **das Land** <sub>сущ.</sub> | страна; деревня (на земле) | мн. die Länder | Deutschland ist ein großes Land.<br>*Германия большая страна.* |  |
 | **landen** <sub>глагол</sub> | приземляться | landet, landete, ist gelandet | Das Flugzeug landet pünktlich.<br>*Самолёт приземляется вовремя.* |  |
+| **die Landkarte** <sub>сущ.</sub> | географическая карта | мн. die Landkarten | Auf der Landkarte suchen wir den Weg.<br>*Мы ищем дорогу на карте.* |  |
 | **die Landschaft** <sub>сущ.</sub> | пейзаж | мн. die Landschaften | Die Landschaft ist wunderschön.<br>*Пейзаж прекрасный.* |  |
 | **die Landung** <sub>сущ.</sub> | посадка | мн. die Landungen | Die Landung war weich.<br>*Посадка была мягкой.* |  |
 | **lang** <sub>прил.</sub> | длинный; долго |  | Der Weg ist lang.<br>*Дорога длинная.* |  |
+| **die Langeweile** <sub>сущ.</sub> | скука |  | Im Regen hatten die Kinder große Langeweile.<br>*Под дождём детям было очень скучно.* |  |
 | **langsam** <sub>прил.</sub> | медленный |  | Fahr bitte langsam.<br>*Езжай, пожалуйста, медленно.* |  |
 | **der Langstreckenflug** <sub>сущ.</sub> | дальний перелёт | мн. die Langstreckenflüge | Der Langstreckenflug dauert zehn Stunden.<br>*Дальний перелёт длится десять часов.* |  |
 | **langweilig** <sub>прил.</sub> | скучный |  | Der Film war langweilig.<br>*Фильм был скучным.* |  |
@@ -1027,6 +1092,7 @@
 | **das Lebensmittel** <sub>сущ.</sub> | продукт питания | мн. die Lebensmittel | Lebensmittel sind teuer.<br>*Продукты дорогие.* |  |
 | **der Lebenspartner** <sub>сущ.</sub> | спутник жизни | мн. die Lebenspartner | Er sucht einen Lebenspartner.<br>*Он ищет спутника жизни.* |  |
 | **die Lebenssituation** <sub>сущ.</sub> | жизненная ситуация | мн. die Lebenssituationen | In dieser Lebenssituation brauche ich Ruhe.<br>*В этой жизненной ситуации мне нужен покой.* |  |
+| **lecker** <sub>прил.</sub> | вкусный (A: schmackhaft; CH: fein) | leckerer, am leckersten | Der Kuchen ist sehr lecker.<br>*Пирог очень вкусный.* |  |
 | **das Leder** <sub>сущ.</sub> | кожа |  | Der Sattel ist aus Leder.<br>*Седло из кожи.* |  |
 | **leer** <sub>прил.</sub> | пустой |  | Das Glas ist leer.<br>*Стакан пустой.* |  |
 | **legen** <sub>глагол</sub> | класть | legt, legte, hat gelegt | Ich lege das Buch auf den Tisch.<br>*Я кладу книгу на стол.* |  |
@@ -1066,6 +1132,7 @@
 | **löschen** <sub>глагол</sub> | удалять | löscht, löschte, hat gelöscht | Ich lösche die Nachricht.<br>*Я удаляю сообщение.* |  |
 | **lösen** <sub>глагол</sub> | решать; растворять | löst, löste, hat gelöst | Wir lösen das Problem.<br>*Мы решаем проблему.* |  |
 | **die Lösung** <sub>сущ.</sub> | решение | мн. die Lösungen | Wir finden eine Lösung.<br>*Мы найдём решение.* |  |
+| **der Löwe** <sub>сущ.</sub> | лев | мн. die Löwen | Im Zoo schläft der Löwe den ganzen Tag.<br>*В зоопарке лев спит весь день.* |  |
 | **der Lohn** <sub>сущ.</sub> | заработная плата | мн. die Löhne | Der Lohn wird monatlich gezahlt.<br>*Зарплата выплачивается ежемесячно.* |  |
 | **das Lokal** <sub>сущ.</sub> | заведение, ресторанчик | мн. die Lokale | Das Lokal ist gemütlich.<br>*Заведение уютное.* |  |
 | **die Lüge** <sub>сущ.</sub> | ложь | мн. die Lügen | Das ist eine Lüge.<br>*Это ложь.* |  |
@@ -1088,6 +1155,7 @@
 | **die Managerin** <sub>сущ.</sub> | менеджер | мн. die Managerinnen | Die Managerin leitet das Team.<br>*Менеджер руководит командой.* |  |
 | **manch-** <sub></sub> | некоторые |  | Manche Leute reisen gern.<br>*Некоторые люди любят путешествовать.* |  |
 | **manchmal** <sub></sub> | иногда |  | Manchmal fahre ich mit dem Rad.<br>*Иногда я езжу на велосипеде.* |  |
+| **der Mangel** <sub>сущ.</sub> | недостаток, нехватка | мн. die Mängel | In der Wüste gibt es einen Mangel an Wasser.<br>*В пустыне не хватает воды.* |  |
 | **manipulieren** <sub>глагол</sub> | манипулировать | manipuliert, manipulierte, hat manipuliert | Man kann Fotos manipulieren.<br>*Фото можно подделать.* |  |
 | **der Mann** <sub>сущ.</sub> | мужчина; муж | мн. die Männer | Der Mann trägt einen Hut.<br>*Мужчина носит шляпу.* |  |
 | **der Mantel** <sub>сущ.</sub> | пальто | мн. die Mäntel | Im Winter trage ich einen Mantel.<br>*Зимой я ношу пальто.* |  |
@@ -1123,6 +1191,7 @@
 | **das Metall** <sub>сущ.</sub> | металл | мн. die Metalle | Der Löffel ist aus Metall.<br>*Ложка из металла.* |  |
 | **der Meter** <sub>сущ.</sub> | метр | мн. die Meter | Der Turm ist 50 Meter hoch.<br>*Башня высотой 50 метров.* |  |
 | **die Methode** <sub>сущ.</sub> | метод | мн. die Methoden | Das ist eine gute Methode.<br>*Это хороший метод.* |  |
+| **die Metropole** <sub>сущ.</sub> | мегаполис | мн. die Metropolen | Berlin ist eine lebendige Metropole.<br>*Берлин — живой мегаполис.* |  |
 | **mieten** <sub>глагол</sub> | арендовать | mietet, mietete, hat gemietet | Wir mieten ein Auto.<br>*Мы арендуем машину.* |  |
 | **die Milch** <sub>сущ.</sub> | молоко |  | Ich trinke Milch.<br>*Я пью молоко.* |  |
 | **der Milliliter** <sub>сущ.</sub> | миллилитр (ml) | мн. die Milliliter | Die Flasche hat 500 Milliliter.<br>*В бутылке 500 миллилитров.* |  |
@@ -1209,8 +1278,11 @@
 | **Neujahr** <sub></sub> | Новый год |  | An Weihnachten besuchen wir Oma.<br>*На Рождество мы навещаем бабушку.* |  |
 | **nichts** <sub></sub> | ничего |  | Ich sehe nichts.<br>*Я ничего не вижу.* |  |
 | **nie** <sub></sub> | никогда |  | Ich esse nie Fisch.<br>*Я никогда не ем рыбу.* |  |
+| **niedrig** <sub>прил.</sub> | низкий | niedriger, am niedrigsten | Die Preise sind hier niedrig.<br>*Цены здесь низкие.* |  |
 | **niemand** <sub></sub> | никто |  | Niemand ist zu Hause.<br>*Никого нет дома.* |  |
+| **nirgendwo** <sub></sub> | нигде |  | Ich finde meinen Pass nirgendwo.<br>*Я нигде не могу найти паспорт.* |  |
 | **noch** <sub></sub> | ещё |  | Ich brauche noch Zeit.<br>*Мне нужно ещё время.* |  |
+| **nördlich** <sub>прил.</sub> | северный; к северу от |  | Hamburg liegt nördlich von Hannover.<br>*Гамбург находится к северу от Ганновера.* |  |
 | **nötig** <sub>прил.</sub> | необходимый |  | Ist das nötig?<br>*Это необходимо?* |  |
 | **Nord-** <sub>прил.</sub> | северный |  | Wir fahren nach Südtirol.<br>*Мы едем в Южный Тироль.* |  |
 | **der Norden** <sub>сущ.</sub> | север / восток / юг / запад |  | Wir fahren in den Süden.<br>*Мы едем на юг.* |  |
@@ -1234,6 +1306,7 @@
 | **das Öl** <sub>сущ.</sub> | масло |  | Ich brate mit Öl.<br>*Я жарю на масле.* |  |
 | **Österreich** <sub></sub> | Австрия |  | Österreich hat viele Berge.<br>*В Австрии много гор.* |  |
 | **österreichisch** <sub>прил.</sub> | австрийский |  | Das ist ein österreichisches Wort.<br>*Это австрийское слово.* |  |
+| **östlich** <sub>прил.</sub> | восточный; к востоку от |  | Polen liegt östlich von Deutschland.<br>*Польша находится к востоку от Германии.* |  |
 | **offenbar** <sub></sub> | очевидно |  | Er ist offenbar krank.<br>*Он, очевидно, болен.* |  |
 | **offiziell** <sub>прил.</sub> | официальный |  | Das ist ein offizieller Termin.<br>*Это официальная встреча.* |  |
 | **oft** <sub></sub> | часто |  | Ich fahre oft in die Berge.<br>*Я часто езжу в горы.* |  |
@@ -1259,6 +1332,7 @@
 | **der Osten** <sub>сущ.</sub> | север / восток / юг / запад |  | Wir fahren in den Süden.<br>*Мы едем на юг.* |  |
 | **Ostern** <sub></sub> | Пасха |  | An Weihnachten besuchen wir Oma.<br>*На Рождество мы навещаем бабушку.* |  |
 | **die Ostsee** <sub>сущ.</sub> | Балтийское море |  | Im Sommer fahren wir an die Ostsee.<br>*Летом мы едем на Балтийское море.* |  |
+| **der Ozean** <sub>сущ.</sub> | океан | мн. die Ozeane | Der Pazifik ist der größte Ozean der Welt.<br>*Тихий океан — самый большой в мире.* |  |
 | **das Paar** <sub>сущ.</sub> | пара | мн. die Paare | Das Paar tanzt.<br>*Пара танцует.* |  |
 | **die Papiere** <sub>сущ.</sub> | документы (мн. ч.) |  | Ich habe meine Papiere dabei.<br>*Документы со мной.* |  |
 | **der Park** <sub>сущ.</sub> | парк | мн. die Parks | Wir spazieren im Park.<br>*Мы гуляем в парке.* |  |
@@ -1273,6 +1347,7 @@
 | **passieren** <sub>глагол</sub> | случаться | passiert, passierte, ist passiert | Was ist passiert?<br>*Что случилось?* |  |
 | **die Pause** <sub>сущ.</sub> | перерыв | мн. die Pausen | Wir machen eine Pause.<br>*Мы делаем перерыв.* |  |
 | **peinlich** <sub>прил.</sub> | неловкий |  | Das war mir peinlich.<br>*Мне было неловко.* |  |
+| **die Pension** <sub>сущ.</sub> | гостевой дом, пансион; пенсия | мн. die Pensionen | Wir übernachten in einer kleinen Pension.<br>*Мы ночуем в маленьком гостевом доме.* |  |
 | **perfekt** <sub>прил.</sub> | идеальный |  | Das Wetter ist perfekt.<br>*Погода идеальная.* |  |
 | **persönlich** <sub>прил.</sub> | личный |  | Das ist eine persönliche Frage.<br>*Это личный вопрос.* |  |
 | **pessimistisch** <sub>прил.</sub> | пессимистичный |  | Sie ist pessimistisch.<br>*Она пессимистка.* |  |
@@ -1310,6 +1385,7 @@
 | **praktisch** <sub>прил.</sub> | практичный |  | Der Rucksack ist praktisch.<br>*Рюкзак практичный.* |  |
 | **die Praxis** <sub>сущ.</sub> | врачебная практика, кабинет (A: die Ordination) | мн. die Praxen | Die Praxis ist von 8 bis 12 geöffnet.<br>*Кабинет работает с 8 до 12.* |  |
 | **der Preis** <sub>сущ.</sub> | цена | мн. die Preise | Der Preis ist hoch.<br>*Цена высокая.* |  |
+| **preiswert** <sub>прил.</sub> | недорогой, выгодный | preiswerter, am preiswertesten | Wir haben ein preiswertes Hotel gefunden.<br>*Мы нашли недорогой отель.* |  |
 | **prima** <sub></sub> | отлично |  | Das ist eine prima Idee!<br>*Это отличная идея!* |  |
 | **privat** <sub>прил.</sub> | частный |  | Das ist eine private Reise.<br>*Это личная поездка.* |  |
 | **die Privatsache** <sub>сущ.</sub> | личное дело | мн. die Privatsachen | Das ist meine Privatsache.<br>*Это моё личное дело.* |  |
@@ -1367,6 +1443,7 @@
 | **regelmäßig** <sub>прил.</sub> | регулярный |  | Ich trainiere regelmäßig.<br>*Я регулярно тренируюсь.* |  |
 | **der Regen** <sub>сущ.</sub> | дождь |  | Der Regen hört nicht auf.<br>*Дождь не прекращается.* |  |
 | **die Regierung** <sub>сущ.</sub> | правительство | мн. die Regierungen | Die Regierung trifft sich heute.<br>*Правительство собирается сегодня.* |  |
+| **die Region** <sub>сущ.</sub> | регион | мн. die Regionen | Die Region ist bekannt für ihren Wein.<br>*Регион известен своим вином.* |  |
 | **regnen** <sub>глагол</sub> | идти (о дожде) | regnet, regnete, hat geregnet | Es regnet seit Stunden.<br>*Дождь идёт уже несколько часов.* |  |
 | **reich** <sub>прил.</sub> | богатый |  | Er ist sehr reich.<br>*Он очень богат.* |  |
 | **reif** <sub>прил.</sub> | спелый |  | Die Birne ist reif.<br>*Груша спелая.* |  |
@@ -1378,14 +1455,18 @@
 | **die Reise** <sub>сущ.</sub> | поездка | мн. die Reisen | Die Reise war schön.<br>*Поездка была прекрасной.* |  |
 | **das Reisebüro** <sub>сущ.</sub> | турагентство | мн. die Reisebüros | Im Reisebüro buchen wir die Reise.<br>*В турагентстве мы бронируем поездку.* |  |
 | **der Reiseführer** <sub>сущ.</sub> | путеводитель; гид | мн. die Reiseführer | Der Reiseführer hilft uns.<br>*Путеводитель нам помогает.* |  |
+| **das Reiseland** <sub>сущ.</sub> | страна для путешествий | мн. die Reiseländer | Kroatien ist ein beliebtes Reiseland.<br>*Хорватия — популярная туристическая страна.* |  |
 | **reisen** <sub>глагол</sub> | путешествовать | reist, reiste, ist gereist | Er reist gern.<br>*Он любит путешествовать.* |  |
+| **die Reiseroute** <sub>сущ.</sub> | маршрут поездки | мн. die Reiserouten | Wir planen die Reiseroute durch Norwegen.<br>*Мы планируем маршрут по Норвегии.* |  |
 | **die Reisetasche** <sub>сущ.</sub> | дорожная сумка | мн. die Reisetaschen | Meine Reisetasche ist schwer.<br>*Моя дорожная сумка тяжёлая.* |  |
+| **das Reiseziel** <sub>сущ.</sub> | цель поездки | мн. die Reiseziele | Unser nächstes Reiseziel ist Island.<br>*Наша следующая цель — Исландия.* |  |
 | **reiten** <sub>глагол</sub> | ездить верхом | reitet, ritt, ist geritten | Sie reitet gern.<br>*Она любит ездить верхом.* |  |
 | **die Reklame** <sub>сущ.</sub> | реклама | мн. die Reklamen | Ich sehe viel Reklame.<br>*Я вижу много рекламы.* |  |
 | **renovieren** <sub>глагол</sub> | ремонтировать | renoviert, renovierte, hat renoviert | Wir renovieren das Haus.<br>*Мы ремонтируем дом.* |  |
 | **der Rentner** <sub>сущ.</sub> | пенсионер | мн. die Rentner | Der Rentner wandert viel.<br>*Пенсионер много ходит в походы.* |  |
 | **reparieren** <sub>глагол</sub> | ремонтировать | repariert, reparierte, hat repariert | Er repariert das Fahrrad.<br>*Он чинит велосипед.* |  |
 | **reservieren** <sub>глагол</sub> | резервировать | reserviert, reservierte, hat reserviert | Ich reserviere einen Tisch.<br>*Я бронирую столик.* |  |
+| **die Reservierung** <sub>сущ.</sub> | бронирование, бронь | мн. die Reservierungen | Ich habe eine Reservierung für zwei Personen.<br>*У меня бронь на двоих.* |  |
 | **der Respekt** <sub>сущ.</sub> | уважение |  | Ich habe Respekt vor ihm.<br>*Я уважаю его.* |  |
 | **der Rest** <sub>сущ.</sub> | остаток | мн. die Reste | Den Rest esse ich morgen.<br>*Остальное я съем завтра.* |  |
 | **das Restaurant** <sub>сущ.</sub> | ресторан | мн. die Restaurants | Wir essen im Restaurant.<br>*Мы едим в ресторане.* |  |
@@ -1408,6 +1489,7 @@
 | **der Rücken** <sub>сущ.</sub> | спина | мн. die Rücken | Mein Rücken tut weh.<br>*У меня болит спина.* |  |
 | **die Rückfahrt** <sub>сущ.</sub> | обратная дорога | мн. die Rückfahrten | Die Rückfahrt dauert drei Stunden.<br>*Обратная дорога занимает три часа.* |  |
 | **der Rückflug** <sub>сущ.</sub> | обратный рейс | мн. die Rückflüge | Der Rückflug ist am Sonntag.<br>*Обратный рейс в воскресенье.* |  |
+| **die Rückkehr** <sub>сущ.</sub> | возвращение |  | Nach der Rückkehr aus dem Urlaub muss ich viel arbeiten.<br>*После возвращения из отпуска мне нужно много работать.* |  |
 | **der Rückruf** <sub>сущ.</sub> | ответный звонок | мн. die Rückrufe | Ich warte auf deinen Rückruf.<br>*Я жду твоего ответного звонка.* |  |
 | **die Ruhe** <sub>сущ.</sub> | покой |  | Ich brauche Ruhe.<br>*Мне нужен покой.* |  |
 | **ruhig** <sub>прил.</sub> | спокойный |  | Das Zimmer ist ruhig.<br>*Номер тихий.* |  |
@@ -1483,6 +1565,7 @@
 | **der Schreibtisch** <sub>сущ.</sub> | письменный стол | мн. die Schreibtische | Mein Schreibtisch ist aufgeräumt.<br>*Мой письменный стол убран.* |  |
 | **der Schritt** <sub>сущ.</sub> | шаг | мн. die Schritte | Er macht einen Schritt nach vorn.<br>*Он делает шаг вперёд.* |  |
 | **der Schüler** <sub>сущ.</sub> | школьник | мн. die Schüler | Die Schüler schreiben einen Test.<br>*Школьники пишут тест.* |  |
+| **schützen** <sub>глагол</sub> | защищать | schützt, schützte, hat geschützt | Die Sonnencreme schützt die Haut.<br>*Солнцезащитный крем защищает кожу.* |  |
 | **der Schuh** <sub>сущ.</sub> | ботинок | мн. die Schuhe | Die Schuhe sind neu.<br>*Обувь новая.* |  |
 | **schuld sein** <sub></sub> | быть виноватым |  | Wer ist schuld?<br>*Кто виноват?* |  |
 | **die Schule** <sub>сущ.</sub> | школа | мн. die Schulen | Die Schule beginnt um acht.<br>*Школа начинается в восемь.* |  |
@@ -1503,6 +1586,7 @@
 | **die Schwimmbrille** <sub>сущ.</sub> | очки для плавания | мн. die Schwimmbrillen | Ich brauche eine Schwimmbrille.<br>*Мне нужны очки для плавания.* |  |
 | **schwimmen** <sub>глагол</sub> | плавать | schwimmt, schwamm, ist geschwommen | Wir schwimmen im See.<br>*Мы плаваем в озере.* |  |
 | **der See** <sub>сущ.</sub> | озеро | мн. die Seen | Der See ist ruhig.<br>*Озеро спокойное.* |  |
+| **die See** <sub>сущ.</sub> | море (die See) |  | Im Sommer fahren wir an die See.<br>*Летом мы едем на море.* |  |
 | **sehen** <sub>глагол</sub> | видеть | sieht, sah, hat gesehen | Ich sehe einen Berg.<br>*Я вижу гору.* |  |
 | **die Sehenswürdigkeit** <sub>сущ.</sub> | достопримечательность | мн. die Sehenswürdigkeiten | Wir besuchen alle Sehenswürdigkeiten.<br>*Мы посещаем все достопримечательности.* |  |
 | **sehr** <sub></sub> | очень |  | Das Foto ist sehr schön.<br>*Фото очень красивое.* |  |
@@ -1572,6 +1656,7 @@
 | **später** <sub></sub> | позже |  | Wir telefonieren später.<br>*Мы созвонимся позже.* |  |
 | **Spanien** <sub></sub> | Испания |  | Im Sommer fahren wir nach Spanien.<br>*Летом мы едем в Испанию.* |  |
 | **spannend** <sub>прил.</sub> | захватывающий |  | Der Krimi ist spannend.<br>*Детектив захватывающий.* |  |
+| **sparsam** <sub>прил.</sub> | экономный | sparsamer, am sparsamsten | Im Urlaub sind wir sparsam.<br>*В отпуске мы экономим.* |  |
 | **der Spaß** <sub>сущ.</sub> | удовольствие, шутка |  | Die Reise macht Spaß.<br>*Поездка приносит удовольствие.* |  |
 | **spazieren gehen** <sub>глагол</sub> | гулять | geht spazieren, ging spazieren, ist spazieren gegangen | Wir gehen im Park spazieren.<br>*Мы гуляем в парке.* |  |
 | **der Spaziergang** <sub>сущ.</sub> | прогулка | мн. die Spaziergänge | Wir machen einen Spaziergang.<br>*Мы идём на прогулку.* |  |
@@ -1600,15 +1685,18 @@
 | **die Stadt** <sub>сущ.</sub> | город | мн. die Städte | Graz ist eine schöne Stadt.<br>*Грац красивый город.* |  |
 | **der Stadtmensch** <sub>сущ.</sub> | городской житель | мн. die Stadtmenschen | Ich bin ein Stadtmensch.<br>*Я городской человек.* |  |
 | **der Stadtpark** <sub>сущ.</sub> | городской парк | мн. die Stadtparks | Wir gehen in den Stadtpark.<br>*Мы идём в городской парк.* |  |
+| **der Stadtplan** <sub>сущ.</sub> | план города | мн. die Stadtpläne | Ohne Stadtplan finde ich das Museum nicht.<br>*Без плана города я не найду музей.* |  |
 | **die Stadtregierung** <sub>сущ.</sub> | городская администрация | мн. die Stadtregierungen | Die Stadtregierung plant einen Park.<br>*Городская администрация планирует парк.* |  |
 | **das Stadtzentrum** <sub>сущ.</sub> | центр города | мн. die Stadtzentrumzentren | Das Hotel liegt im Stadtzentrum.<br>*Отель находится в центре города.* |  |
 | **die Städtereise** <sub>сущ.</sub> | поездка в город | мн. die Städtereisen | Wir machen eine Städtereise nach Prag.<br>*Мы едем в Прагу.* |  |
+| **städtisch** <sub>прил.</sub> | городской |  | Das städtische Museum ist montags geschlossen.<br>*Городской музей по понедельникам закрыт.* |  |
 | **ständig** <sub></sub> | постоянно |  | Er verliert ständig seine Schlüssel.<br>*Он постоянно теряет ключи.* |  |
 | **das Standesamt** <sub>сущ.</sub> | ЗАГС | мн. die Standesämter | Sie heiraten auf dem Standesamt.<br>*Они женятся в ЗАГСе.* |  |
 | **der Standpunkt** <sub>сущ.</sub> | точка зрения | мн. die Standpunkte | Das ist mein Standpunkt.<br>*Это моя точка зрения.* |  |
 | **der Star** <sub>сущ.</sub> | звезда | мн. die Stars | Der Star gibt ein Interview.<br>*Звезда даёт интервью.* |  |
 | **stark** <sub>прил.</sub> | сильный |  | Der Regen ist stark.<br>*Дождь сильный.* |  |
 | **der Starkregen** <sub>сущ.</sub> | ливень |  | Der Starkregen hat die Straße überflutet.<br>*Ливень затопил дорогу.* |  |
+| **der Start** <sub>сущ.</sub> | старт, начало; взлёт | мн. die Starts | Der Start des Flugzeugs hat sich verspätet.<br>*Взлёт самолёта задержался.* |  |
 | **die Statistik** <sub>сущ.</sub> | статистика | мн. die Statistiken | Die Statistik zeigt viele Unfälle.<br>*Статистика показывает много аварий.* |  |
 | **statistisch** <sub>прил.</sub> | статистический |  | Das ist eine statistische Zahl.<br>*Это статистическая цифра.* |  |
 | **stattfinden** <sub>глагол</sub> | проходить | findet statt, fand statt, hat stattgefunden | Das Konzert findet im Park statt.<br>*Концерт проходит в парке.* |  |
@@ -1616,6 +1704,7 @@
 | **die Steckdose** <sub>сущ.</sub> | розетка | мн. die Steckdosen | Die Steckdose ist neben dem Bett.<br>*Розетка рядом с кроватью.* |  |
 | **stecken** <sub>глагол</sub> | вставлять | steckt, steckte, hat gesteckt | Er steckt den Stecker in die Steckdose.<br>*Он вставляет вилку в розетку.* |  |
 | **stehen** <sub>глагол</sub> | стоять | steht, stand, hat gestanden | Das Auto steht vor dem Haus.<br>*Машина стоит перед домом.* |  |
+| **steil** <sub>прил.</sub> | крутой | steiler, am steilsten | Der Weg zur Hütte ist sehr steil.<br>*Тропа к хижине очень крутая.* |  |
 | **der Stein** <sub>сущ.</sub> | камень | мн. die Steine | Der Stein ist schwer.<br>*Камень тяжёлый.* |  |
 | **die Stelle** <sub>сущ.</sub> | место (работы) | мн. die Stellen | Ich suche eine Stelle.<br>*Я ищу работу.* |  |
 | **stellen** <sub>глагол</sub> | ставить | stellt, stellte, hat gestellt | Ich stelle die Flasche auf den Tisch.<br>*Я ставлю бутылку на стол.* |  |
@@ -1651,12 +1740,14 @@
 | **stumm** <sub>прил.</sub> | немой |  | Der Film ist stumm.<br>*Фильм немой.* |  |
 | **die Stunde** <sub>сущ.</sub> | час; урок | мн. die Stunden | Der Film dauert zwei Stunden.<br>*Фильм длится два часа.* |  |
 | **der Stundenkilometer** <sub>сущ.</sub> | километр в час | мн. die Stundenkilometer | Er fährt 100 Stundenkilometer.<br>*Он едет со скоростью 100 километров в час.* |  |
+| **stundenlang** <sub></sub> | часами |  | Wir sind stundenlang am Strand spazieren gegangen.<br>*Мы часами гуляли по пляжу.* |  |
 | **der Sturm** <sub>сущ.</sub> | буря | мн. die Stürme | Der Sturm war stark.<br>*Буря была сильной.* |  |
 | **die Suche** <sub>сущ.</sub> | поиск |  | Die Suche dauert lange.<br>*Поиск длится долго.* |  |
 | **suchen** <sub>глагол</sub> | искать | sucht, suchte, hat gesucht | Ich suche meine Kamera.<br>*Я ищу свою камеру.* |  |
 | **suchen nach** <sub>глагол</sub> | искать | sucht, suchte, hat gesucht | Ich suche nach meinem Schlüssel.<br>*Я ищу свой ключ.* |  |
 | **Süd-** <sub>прил.</sub> | южный |  | Wir fahren nach Südtirol.<br>*Мы едем в Южный Тироль.* |  |
 | **der Süden** <sub>сущ.</sub> | север / восток / юг / запад |  | Wir fahren in den Süden.<br>*Мы едем на юг.* |  |
+| **südlich** <sub>прил.</sub> | южный; к югу от |  | Die Alpen liegen südlich von München.<br>*Альпы находятся к югу от Мюнхена.* |  |
 | **süß** <sub>прил.</sub> | сладкий |  | Der Kuchen ist süß.<br>*Пирог сладкий.* |  |
 | **der Supermarkt** <sub>сущ.</sub> | супермаркет | мн. die Supermärkte | Ich gehe in den Supermarkt.<br>*Я иду в супермаркет.* |  |
 | **die Suppe** <sub>сущ.</sub> | суп | мн. die Suppen | Die Suppe ist heiß.<br>*Суп горячий.* |  |
@@ -1752,6 +1843,7 @@
 | **traurig** <sub>прил.</sub> | грустный |  | Er ist traurig.<br>*Ему грустно.* |  |
 | **treffen** <sub>глагол</sub> | встречать | trifft, traf, hat getroffen | Ich treffe einen Freund.<br>*Я встречаю друга.* |  |
 | **das Treffen** <sub>сущ.</sub> | встреча | мн. die Treffen | Das Treffen ist um drei.<br>*Встреча в три.* |  |
+| **der Treffpunkt** <sub>сущ.</sub> | место встречи | мн. die Treffpunkte | Unser Treffpunkt ist um acht am Bahnhof.<br>*Встречаемся в восемь у вокзала.* |  |
 | **trennen** <sub>глагол</sub> | разделять; расставаться (sich) | trennt, trennte, hat getrennt | Wir trennen den Müll.<br>*Мы сортируем мусор.* |  |
 | **die Treppe** <sub>сущ.</sub> | лестница | мн. die Treppen | Wir nehmen die Treppe.<br>*Мы идём по лестнице.* |  |
 | **trinken** <sub>глагол</sub> | пить | trinkt, trank, hat getrunken | Ich trinke Wasser.<br>*Я пью воду.* |  |
@@ -1775,17 +1867,22 @@
 | **übernachten** <sub>глагол</sub> | ночевать | übernachtet, übernachtete, hat übernachtet | Wir übernachten im Zelt.<br>*Мы ночуем в палатке.* |  |
 | **die Übernachtung** <sub>сущ.</sub> | ночёвка | мн. die Übernachtungen | Die Übernachtung kostet 60 Euro.<br>*Ночёвка стоит 60 евро.* |  |
 | **übernehmen** <sub>глагол</sub> | брать на себя | übernimmt, übernahm, hat übernommen | Ich übernehme die Kosten.<br>*Я беру расходы на себя.* |  |
+| **überraschen** <sub>глагол</sub> | удивлять, застать врасплох | überrascht, überraschte, hat überrascht | Die schöne Aussicht hat uns überrascht.<br>*Красивый вид нас удивил.* |  |
 | **die Überschrift** <sub>сущ.</sub> | заголовок | мн. die Überschriften | Die Überschrift ist interessant.<br>*Заголовок интересный.* |  |
 | **übersetzen** <sub>глагол</sub> | переводить | übersetzt, übersetzte, hat übersetzt | Ich übersetze den Text.<br>*Я перевожу текст.* |  |
 | **die Überstunde** <sub>сущ.</sub> | сверхурочный час | мн. die Überstunden | Er macht viele Überstunden.<br>*Он много работает сверхурочно.* |  |
 | **überweisen** <sub>глагол</sub> | переводить деньги | überweist, überwies, hat überwiesen | Ich überweise das Geld.<br>*Я перевожу деньги.* |  |
 | **überzeugen** <sub>глагол</sub> | убеждать | überzeugt, überzeugte, hat überzeugt | Du hast mich überzeugt.<br>*Ты меня убедил.* |  |
+| **die Überzeugung** <sub>сущ.</sub> | убеждение | мн. die Überzeugungen | Es ist meine Überzeugung, dass Reisen bildet.<br>*Я убеждён, что путешествия развивают.* |  |
 | **übrigens** <sub></sub> | кстати |  | Übrigens, ich habe angerufen.<br>*Кстати, я звонил.* |  |
+| **das Ufer** <sub>сущ.</sub> | берег | мн. die Ufer | Wir sitzen am Ufer und schauen aufs Wasser.<br>*Мы сидим на берегу и смотрим на воду.* |  |
 | **die Ukraine** <sub>сущ.</sub> | Украина |  | Meine Freunde kommen aus der Ukraine.<br>*Мои друзья из Украины.* |  |
 | **um** <sub></sub> | в (о времени) |  | Wir essen zu Mittag.<br>*Мы обедаем.* |  |
+| **um die Ecke gehen** <sub></sub> | завернуть за угол |  | Gehen Sie um die Ecke, dann sehen Sie das Hotel.<br>*Заверните за угол — и увидите отель.* |  |
 | **um … zu** <sub></sub> | чтобы |  | Ich spare, um zu reisen.<br>*Я коплю, чтобы путешествовать.* |  |
 | **umbauen** <sub>глагол</sub> | перестраивать | baut um, baute um, hat umgebaut | Sie bauen das Haus um.<br>*Они перестраивают дом.* |  |
 | **die Umfrage** <sub>сущ.</sub> | опрос | мн. die Umfragen | Die Umfrage zeigt interessante Ergebnisse.<br>*Опрос показывает интересные результаты.* |  |
+| **die Umgebung** <sub>сущ.</sub> | окрестности; окружение | мн. die Umgebungen | In der Umgebung von Salzburg kann man gut wandern.<br>*В окрестностях Зальцбурга хорошо ходить в походы.* |  |
 | **umräumen** <sub>глагол</sub> | переставлять | räumt um, räumte um, hat umgeräumt | Wir räumen das Zimmer um.<br>*Мы переставляем мебель в комнате.* |  |
 | **umsteigen** <sub>глагол</sub> | делать пересадку | steigt um, stieg um, ist umgestiegen | Wir steigen in Köln um.<br>*Мы делаем пересадку в Кёльне.* |  |
 | **das Umsteigen** <sub>сущ.</sub> | пересадка |  | Das Umsteigen dauert nur fünf Minuten.<br>*Пересадка занимает всего пять минут.* |  |
@@ -1799,6 +1896,8 @@
 | **der Unfall** <sub>сущ.</sub> | авария | мн. die Unfälle | Es gab einen Unfall.<br>*Произошла авария.* |  |
 | **das Unfallkrankenhaus** <sub>сущ.</sub> | травматологическая больница | мн. die Unfallkrankenhäuser | Er liegt im Unfallkrankenhaus.<br>*Он лежит в травматологической больнице.* |  |
 | **ungefährlich** <sub>прил.</sub> | неопасный |  | Der Hund ist ungefährlich.<br>*Собака неопасна.* |  |
+| **ungewöhnlich** <sub>прил.</sub> | необычный | ungewöhnlicher, am ungewöhnlichsten | Wir haben einen ungewöhnlichen Urlaub gemacht.<br>*Мы провели необычный отпуск.* |  |
+| **das Unglück** <sub>сущ.</sub> | несчастье; несчастный случай | мн. die Unglücke | Bei dem Unglück wurde niemand verletzt.<br>*При несчастном случае никто не пострадал.* |  |
 | **unglücklich** <sub>прил.</sub> | несчастный |  | Er ist unglücklich.<br>*Он несчастен.* |  |
 | **unhöflich** <sub>прил.</sub> | невежливый |  | Das war unhöflich.<br>*Это было невежливо.* |  |
 | **unnötig** <sub>прил.</sub> | ненужный |  | Das ist unnötig.<br>*Это не нужно.* |  |
@@ -1820,6 +1919,7 @@
 | **unzufrieden** <sub>прил.</sub> | недовольный |  | Der Kunde ist unzufrieden.<br>*Клиент недоволен.* |  |
 | **der Urlaub** <sub>сущ.</sub> | отпуск (CH: die Ferien) | мн. die Urlaube | Ich habe zwei Wochen Urlaub.<br>*У меня две недели отпуска.* |  |
 | **der Urlauber** <sub>сущ.</sub> | отдыхающий | мн. die Urlauber | Die Urlauber liegen am Strand.<br>*Отдыхающие лежат на пляже.* |  |
+| **der Urlaubsplan** <sub>сущ.</sub> | план на отпуск | мн. die Urlaubspläne | Habt ihr schon Urlaubspläne?<br>*У вас уже есть планы на отпуск?* |  |
 | **die Urlaubsplanung** <sub>сущ.</sub> | планирование отпуска |  | Die Urlaubsplanung macht Spaß.<br>*Планировать отпуск приятно.* |  |
 | **die Urlaubsreise** <sub>сущ.</sub> | поездка в отпуск | мн. die Urlaubsreisen | Unsere Urlaubsreise war toll.<br>*Наша поездка в отпуск была замечательной.* |  |
 | **die Ursache** <sub>сущ.</sub> | причина | мн. die Ursachen | Die Ursache ist unbekannt.<br>*Причина неизвестна.* |  |
@@ -1842,6 +1942,9 @@
 | **verdienen** <sub>глагол</sub> | зарабатывать | verdient, verdiente, hat verdient | Sie verdient gut.<br>*Она хорошо зарабатывает.* |  |
 | **vereinbaren** <sub>глагол</sub> | договариваться | vereinbart, vereinbarte, hat vereinbart | Wir vereinbaren einen Termin.<br>*Мы договариваемся о встрече.* |  |
 | **vergessen** <sub>глагол</sub> | забывать | vergisst, vergaß, hat vergessen | Ich habe die Kamera vergessen.<br>*Я забыл камеру.* |  |
+| **das Vergnügen** <sub>сущ.</sub> | удовольствие | мн. die Vergnügen | Es war mir ein Vergnügen, Sie kennenzulernen.<br>*Было приятно с вами познакомиться.* |  |
+| **vergnügen** <sub>глагол</sub> | развлекаться (sich) | vergnügt, vergnügte, hat vergnügt | Die Kinder vergnügen sich am Strand.<br>*Дети развлекаются на пляже.* |  |
+| **vergnügt** <sub>прил.</sub> | весёлый, довольный |  | Die Kinder spielen vergnügt im Wasser.<br>*Дети весело играют в воде.* |  |
 | **verheiratet** <sub>прил.</sub> | женатый, замужем |  | Sie sind seit zehn Jahren verheiratet.<br>*Они женаты десять лет.* |  |
 | **der Verkäufer** <sub>сущ.</sub> | продавец | мн. die Verkäufer | Die Verkäuferin hilft mir.<br>*Продавщица мне помогает.* |  |
 | **die Verkäuferin** <sub>сущ.</sub> | продавец | мн. die Verkäuferinnen | Die Verkäuferin hilft mir.<br>*Продавщица мне помогает.* |  |
@@ -1857,6 +1960,7 @@
 | **vermissen** <sub>глагол</sub> | скучать | vermisst, vermisste, hat vermisst | Ich vermisse meine Familie.<br>*Я скучаю по семье.* |  |
 | **vermuten** <sub>глагол</sub> | предполагать | vermutet, vermutete, hat vermutet | Ich vermute, dass er krank ist.<br>*Я предполагаю, что он болен.* |  |
 | **die Vermutung** <sub>сущ.</sub> | предположение | мн. die Vermutungen | Das ist nur eine Vermutung.<br>*Это лишь предположение.* |  |
+| **vernünftig** <sub>прил.</sub> | разумный | vernünftiger, am vernünftigsten | Das ist eine vernünftige Entscheidung.<br>*Это разумное решение.* |  |
 | **verrückt** <sub>прил.</sub> | сумасшедший |  | Das ist eine verrückte Idee.<br>*Это сумасшедшая идея.* |  |
 | **verschieben** <sub>глагол</sub> | переносить | verschiebt, verschob, hat verschoben | Wir verschieben den Termin.<br>*Мы переносим встречу.* |  |
 | **verschieden** <sub>прил.</sub> | разный |  | Wir haben verschiedene Hobbys.<br>*У нас разные хобби.* |  |
@@ -1896,6 +2000,7 @@
 | **vorlesen** <sub>глагол</sub> | читать вслух | liest vor, las vor, hat vorgelesen | Er liest den Kindern vor.<br>*Он читает детям вслух.* |  |
 | **vormittags** <sub></sub> | до обеда |  | Montags arbeite ich, sonntags ruhe ich mich aus.<br>*По понедельникам я работаю, по воскресеньям отдыхаю.* |  |
 | **vorn** <sub></sub> | впереди (e) |  | Vorne sitzt der Fahrer.<br>*Впереди сидит водитель.* |  |
+| **der Vorort** <sub>сущ.</sub> | пригород | мн. die Vororte | Wir wohnen in einem ruhigen Vorort von München.<br>*Мы живём в тихом пригороде Мюнхена.* |  |
 | **der Vorschlag** <sub>сущ.</sub> | предложение | мн. die Vorschläge | Das ist ein guter Vorschlag.<br>*Это хорошее предложение.* |  |
 | **vorstellen** <sub>глагол</sub> | представлять(ся) (sich) | stellt vor, stellte vor, hat vorgestellt | Darf ich mich vorstellen?<br>*Позвольте представиться?* |  |
 | **die Vorstellung** <sub>сущ.</sub> | представление | мн. die Vorstellungen | Ich habe keine Vorstellung davon.<br>*У меня нет об этом представления.* |  |
@@ -1938,8 +2043,10 @@
 | **weiß** <sub>прил.</sub> | белый |  | Der Schnee ist weiß.<br>*Снег белый.* |  |
 | **weit** <sub>прил.</sub> | далёкий |  | Der Weg ist weit.<br>*Дорога дальняя.* |  |
 | **weiter** <sub></sub> | дальше |  | Wir fahren weiter.<br>*Мы едем дальше.* |  |
+| **weiterreisen** <sub>глагол</sub> | ехать дальше | reist weiter, reiste weiter, ist weitergereist | Nach zwei Tagen in Rom reisen wir nach Neapel weiter.<br>*После двух дней в Риме мы едем дальше в Неаполь.* |  |
 | **welch-** <sub>прил.</sub> | какой |  | Welches Foto gefällt dir?<br>*Какое фото тебе нравится?* |  |
 | **die Welt** <sub>сущ.</sub> | мир |  | Er reist um die Welt.<br>*Он путешествует по миру.* |  |
+| **die Weltreise** <sub>сущ.</sub> | кругосветное путешествие | мн. die Weltreisen | Nach dem Studium möchte sie eine Weltreise machen.<br>*После учёбы она хочет отправиться в кругосветное путешествие.* |  |
 | **weltweit** <sub></sub> | по всему миру |  | Das Hotel ist weltweit bekannt.<br>*Отель известен по всему миру.* |  |
 | **wenden an + A** <sub>глагол</sub> | обращаться к (sich) | wendet, wandte, hat gewandt | Wenden Sie sich an den Chef.<br>*Обратитесь к начальнику.* |  |
 | **wenig** <sub></sub> | мало |  | Ich habe wenig Zeit.<br>*У меня мало времени.* |  |
@@ -1949,6 +2056,7 @@
 | **werfen** <sub>глагол</sub> | бросать | wirft, warf, hat geworfen | Er wirft den Ball.<br>*Он бросает мяч.* |  |
 | **das Werkzeug** <sub>сущ.</sub> | инструмент | мн. die Werkzeuge | Das Werkzeug liegt in der Garage.<br>*Инструмент лежит в гараже.* |  |
 | **der Westen** <sub>сущ.</sub> | север / восток / юг / запад |  | Wir fahren in den Süden.<br>*Мы едем на юг.* |  |
+| **westlich** <sub>прил.</sub> | западный; к западу от |  | Frankreich liegt westlich von Deutschland.<br>*Франция находится к западу от Германии.* |  |
 | **das Wetter** <sub>сущ.</sub> | погода |  | Das Wetter ist schön.<br>*Погода хорошая.* |  |
 | **der Wetterbericht** <sub>сущ.</sub> | прогноз погоды | мн. die Wetterberichte | Der Wetterbericht sagt Regen voraus.<br>*Прогноз обещает дождь.* |  |
 | **wie bitte?** <sub></sub> | что, простите? Wie bitte? Ich habe das nicht verstanden |  |  |  |
@@ -1958,6 +2066,7 @@
 | **wiederentdecken** <sub></sub> | заново открывать (sich) |  | Er entdeckt das Reisen wieder.<br>*Он заново открывает для себя путешествия.* |  |
 | **wiederholen** <sub>глагол</sub> | повторять | wiederholt, wiederholte, hat wiederholt | Wiederholen Sie bitte den Satz.<br>*Повторите, пожалуйста, предложение.* |  |
 | **wiedersehen** <sub>глагол</sub> | снова увидеть | sieht wieder, sah wieder, hat wiedergesehen | Wir sehen uns bald wieder.<br>*Мы скоро увидимся.* |  |
+| **die Wiese** <sub>сущ.</sub> | луг | мн. die Wiesen | Die Kühe stehen auf der Wiese.<br>*Коровы стоят на лугу.* |  |
 | **wild** <sub>прил.</sub> | дикий |  | Im Wald leben wilde Tiere.<br>*В лесу живут дикие звери.* |  |
 | **das Wildschwein** <sub>сущ.</sub> | кабан | мн. die Wildschweine | Im Wald lebt ein Wildschwein.<br>*В лесу живёт кабан.* |  |
 | **der Wind** <sub>сущ.</sub> | ветер | мн. die Winde | Der Wind ist stark.<br>*Ветер сильный.* |  |
@@ -2033,6 +2142,7 @@
 | **der Zugang** <sub>сущ.</sub> | доступ | мн. die Zugänge | Es gibt Zugang zum Strand.<br>*Есть доступ к пляжу.* |  |
 | **das Zuhause** <sub>сущ.</sub> | дом |  | Ich vermisse mein Zuhause.<br>*Я скучаю по дому.* |  |
 | **zuhören** <sub>глагол</sub> | слушать | hört zu, hörte zu, hat zugehört | Hör bitte zu!<br>*Послушай, пожалуйста!* |  |
+| **zuletzt** <sub></sub> | в последний раз; в конце |  | Wann warst du zuletzt im Urlaub?<br>*Когда ты последний раз был в отпуске?* |  |
 | **zum Glück** <sub></sub> | к счастью |  | Zum Glück ist nichts passiert.<br>*К счастью, ничего не случилось.* |  |
 | **zum Kochen** <sub></sub> | для приготовления |  | Das ist eine Soße zum Kochen.<br>*Это соус для готовки.* |  |
 | **zumachen** <sub>глагол</sub> | закрывать | macht zu, machte zu, hat zugemacht | Mach bitte das Fenster zu.<br>*Закрой, пожалуйста, окно.* |  |
@@ -2050,6 +2160,7 @@
 | **zusammenleben** <sub>глагол</sub> | жить вместе | lebt zusammen, lebte zusammen, hat zusammengelebt | Sie leben zusammen.<br>*Они живут вместе.* |  |
 | **zusammenziehen** <sub>глагол</sub> | съезжаться | zieht zusammen, zog zusammen, ist zusammengezogen | Sie ziehen zusammen.<br>*Они съезжаются.* |  |
 | **der Zuschauer** <sub>сущ.</sub> | зритель | мн. die Zuschauer | Die Zuschauer klatschen.<br>*Зрители аплодируют.* |  |
+| **zuverlässig** <sub>прил.</sub> | надёжный | zuverlässiger, am zuverlässigsten | Mein Rucksack ist alt, aber zuverlässig.<br>*Мой рюкзак старый, но надёжный.* |  |
 | **zwanzig** <sub></sub> | двадцать |  | Er ist dreizehn Jahre alt.<br>*Ему тринадцать лет.* |  |
 | **der Zweifel** <sub>сущ.</sub> | сомнение | мн. die Zweifel | Ich habe Zweifel.<br>*У меня есть сомнения.* |  |
 | **zweifeln** <sub>глагол</sub> | сомневаться (an + D) | zweifelt, zweifelte, hat gezweifelt | Ich zweifle an seiner Idee.<br>*Я сомневаюсь в его идее.* |  |

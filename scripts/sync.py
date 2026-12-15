@@ -19,7 +19,7 @@ EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}
 FORMS = [("p3", "praesens"), ("prt", "praeteritum"), ("perf", "perfekt"),
          ("komp", "komparativ"), ("sup", "superlativ")]
 FIELDS = ["id", "de", "article", "pos", "ru", "plural", "praesens", "praeteritum",
-          "perfekt", "komparativ", "superlativ", "ex", "exRu", "tag", "image"]
+          "perfekt", "komparativ", "superlativ", "ex", "exRu", "tag", "image", "first"]
 
 
 def fold(s):
@@ -72,7 +72,7 @@ def to_site(w, file):
     forms = {k: w[n] for k, n in FORMS if w.get(n)}
     return {"id": w["id"], "de": w["de"], "article": w.get("article", ""), "pos": w.get("pos") or "other",
             "ru": w.get("ru", ""), "plural": w.get("plural", ""), "forms": forms, "ex": w.get("ex", ""),
-            "exRu": w.get("exRu", ""), "tag": w.get("tag", ""), "file": file}
+            "exRu": w.get("exRu", ""), "tag": w.get("tag", ""), "file": file, **({"first": True} if w.get("first") else {})}
 
 
 def from_site(d, w=None):
