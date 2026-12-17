@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wortschatz — немецкие слова</title>
-<meta name="claude:search" content="Личный тренажёр немецких слов: добавляешь слова с переводом, артиклем, формами, примером и картинкой, а затем повторяешь их по системе интервальных повторений. Упражнения: написание слова, выбор перевода, сборка предложения, выбор картинки, выбор правильной грамматической формы отдельная тренировка форм глаголов Präteritum и Perfekt и раздел Lesen: рассказы с пропусками и вопросами по тексту. Жёлтая шапка в духе словаря, артикли окрашены: der синий, die красный, das зелёный. Слова и картинки также подтягиваются из файла words.json рядом со страницей. Похоже на карточки Anki или Quizlet.">
+<meta name="claude:search" content="Личный тренажёр немецких слов: добавляешь слова с переводом, артиклем, формами, примером и картинкой, а затем повторяешь их по системе интервальных повторений. Упражнения: написание слова, выбор перевода, сборка предложения, выбор картинки, выбор правильной грамматической формы отдельная тренировка форм глаголов Präteritum и Perfekt, раздел Lesen: рассказы с пропусками и вопросами по тексту, и тренажёр Passiv: переписать предложение с man в пассив с модальным глаголом и без. Жёлтая шапка в духе словаря, артикли окрашены: der синий, die красный, das зелёный. Слова и картинки также подтягиваются из файла words.json рядом со страницей. Похоже на карточки Anki или Quizlet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 .opt:disabled{cursor:default}
 .pics .opt{padding:6px}.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px;padding:10px;border-radius:12px}
+#pbuilt{border:2px dashed var(--line);background:var(--bg);margin-top:18px}
+#ppool .tile{background:var(--y);color:var(--yk);border-color:var(--yk)}
+.pman{font-size:clamp(22px,3.4vw,30px);font-weight:600;margin-top:8px}
+.rule{display:grid;gap:10px;font-size:15px}.rule b{font-weight:700}.rule .ex{background:var(--y);color:var(--yk);border-radius:8px;padding:6px 10px;font-size:14px}
+.linkbtn{border:0;background:none;color:var(--mut);text-decoration:underline;font-size:14px;padding:6px 0;margin-top:8px}
 #built{border:2px dashed var(--line);background:var(--bg);margin-top:18px}
 .tile{border:2px solid var(--ink);background:var(--bg);border-radius:8px;padding:8px 12px;font-size:18px;font-weight:600;min-height:44px}
 #pool .tile{background:var(--y);color:var(--yk);border-color:var(--yk)}
@@ -162,6 +167,7 @@ select.gap{padding-right:4px}
   <a href="#train" data-v="train">Тренировка</a>
   <a href="#verbs" data-v="verbs">Глаголы</a>
   <a href="#lesen" data-v="lesen">Lesen</a>
+  <a href="#passiv" data-v="passiv">Passiv</a>
   <a href="#words" data-v="words">Мои слова</a>
   <a href="#add" data-v="add">Добавить</a>
  </nav></div>
@@ -233,6 +239,36 @@ select.gap{padding-right:4px}
  </section>
 
  <section id="v-lesen" hidden><div id="lesen"><div class="empty">Загружаю тексты…</div></div></section>
+
+ <section id="v-passiv" hidden>
+  <div class="train">
+   <div>
+    <div class="modes" id="pmodes" role="group" aria-label="Как отвечать">
+     <button data-m="auto" aria-pressed="true">Сначала собрать, потом писать</button>
+     <button data-m="build" aria-pressed="false">Собрать из слов</button>
+     <button data-m="type" aria-pressed="false">Написать самому</button>
+    </div>
+    <div id="pcard"><div class="empty">Загружаю предложения…</div></div>
+   </div>
+   <aside>
+    <div class="panel">
+     <h3>Какие предложения</h3>
+     <select id="pkind" aria-label="Тип предложений"><option value="all">С модальными и без</option><option value="ohne">Только без модального глагола</option><option value="mit">Только с модальным глаголом</option></select>
+     <div class="bars" id="pbars" style="margin-top:14px"></div>
+    </div>
+    <div class="panel">
+     <h3>Как образуется</h3>
+     <div class="rule">
+      <div><b>Без модального:</b> werden + Partizip II в конце.<div class="ex">Man baut eine Schule. → Eine Schule <u>wird</u> gebaut.</div></div>
+      <div><b>С модальным:</b> модальный глагол + Partizip II + werden в конце.<div class="ex">Man muss die Wohnung renovieren. → Die Wohnung <u>muss</u> renoviert <u>werden</u>.</div></div>
+      <div><b>Akkusativ → Nominativ:</b> den Namen → der Name, mich → ich, uns → wir. Глагол согласуется с новым подлежащим: die Kinder <u>müssen</u>…</div>
+      <div><b>Нет объекта:</b> подлежащего нет, глагол в 3-м лице ед. ч., на первое место — es или обстоятельство.<div class="ex">Hier darf man nicht parken. → Hier darf nicht geparkt werden.</div></div>
+      <div><b>man</b> в пассиве исчезает.</div>
+     </div>
+    </div>
+   </aside>
+  </div>
+ </section>
 
  <section id="v-words" hidden>
   <div class="tools">
@@ -364,7 +400,7 @@ const use=n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>
 function goLocal(msg){
  if(store)return;
  store=localStore();loaded=true;
- reading=LS.get('wz-reading',{});aiStories=LS.get('wz-stories',[]);
+ reading=LS.get('wz-reading',{});pst=LS.get('wz-passiv',{});aiStories=LS.get('wz-stories',[]);
  if(msg)$('#mode-note').textContent=msg;
  refresh();autoStart();syncRepo();
 }
@@ -383,6 +419,7 @@ function boot(){
    if(!repoDone&&!snap.metadata?.fromCache)syncRepo();
   },err=>{clearTimeout(timer);goLocal('Нет доступа к облачному словарю ('+(err?.message||err?.code||'ошибка')+') — работаю в этом браузере.')});
   db.doc('meta/stats').onSnapshot(s=>{if(s.exists){stats={...stats,...s.data()};refreshStats()}},()=>{});
+  db.doc('meta/passiv').onSnapshot(s=>{if(s.exists){pst={...s.data(),...pst};if(view()==='passiv'&&!pses)pBars()}},()=>{});
   db.doc('meta/reading').onSnapshot(s=>{if(s.exists){reading={...s.data()};if(view()==='lesen'&&!rd)lesenLib()}},()=>{});
   db.collection('stories').onSnapshot(s=>{aiStories=s.docs.map(d=>({...d.data(),id:(d.data()||{}).id||d.id}));if(view()==='lesen'&&!rd)lesenLib()},()=>{});
  });
@@ -1108,13 +1145,144 @@ ${B?'Напиши связный рассказ на немецком (230–300
  }catch(e){rdGen='';lesenLib();toast(e?.code==='rate_limited'?'ИИ занят, попробуйте через минуту':'Не получилось: '+(e?.message||'ошибка'))}
 }
 
+/* ---------- Passiv ---------- */
+let psents=null,pst={},pses=null,pmode='auto';
+const PMOD={wird:'werden',werden:'wird',werde:'wird',wirst:'wird',muss:'müssen',müssen:'muss',darf:'dürfen',dürfen:'darf',kann:'können',können:'kann',soll:'sollen',sollen:'soll',sollte:'sollten',sollten:'sollte',könnt:'kann'};
+const PMODAL=/\b(muss|müssen|darf|dürfen|kann|können|könnt|soll|sollen|sollte|sollten|will|wollen)\b/i;
+const pIsModal=s=>PMODAL.test(s.passiv[0]);
+const pn=s=>s.toLowerCase().replace(/[„“”"«»‚‘’]/g,'').replace(/[.,!?;:]+(\s|$)/g,'$1').replace(/\s+/g,' ').trim();
+const pTok=s=>s.passiv[0].replace(/[.!?]$/,'').split(' ');
+function pParts(s){const t=pTok(s),m=pIsModal(s);const fin=t.find(x=>PMOD[x.toLowerCase()]||PMODAL.test(x));return{fin,pp:m?t[t.length-2]:t[t.length-1],m}}
+async function pOpen(){
+ if(!psents){try{const r=await fetch('passiv.json',{cache:'no-store'});psents=r.ok?await r.json():[]}catch{psents=[]}if(!Array.isArray(psents))psents=[]}
+ if(!pses)pStart(false);
+}
+function pPool(){const k=$('#pkind').value;return psents.filter(s=>k==='all'||(k==='mit')===pIsModal(s))}
+function pSave(){if(db&&store?.kind==='db')db.doc('meta/passiv').set(clean(pst)).catch(()=>{});else LS.set('wz-passiv',pst)}
+function pBars(){
+ if(!psents)return;const l=pPool(),n=l.length||1;
+ const learn=l.filter(s=>pst[s.id]?.l>=3).length,work=l.filter(s=>pst[s.id]&&pst[s.id].l<3).length;
+ $('#pbars').innerHTML=`<div><span>выучено</span><span><i style="width:${Math.max(learn?4:0,learn/n*100)}%;background:var(--okb)"></i></span><em>${learn}</em></div><div><span>в работе</span><span><i style="width:${Math.max(work?4:0,work/n*100)}%"></i></span><em>${work}</em></div><p class="note" style="margin:6px 0 0">Всего предложений: ${l.length}. Выучено — 3 верных ответа подряд.</p>`;
+}
+function pStart(force){
+ if(!psents)return;pBars();
+ const l=pPool();
+ if(!l.length){$('#pcard').innerHTML='<div class="empty">Нет предложений.</div>';return}
+ let due=shuffle(l.filter(s=>pst[s.id]&&pst[s.id].d<=today())).sort((a,b)=>pst[a.id].l-pst[b.id].l).slice(0,10);
+ let fresh=l.filter(s=>!pst[s.id]).slice(0,Math.max(4,10-due.length));
+ if(!force&&!due.length&&!fresh.length){
+  const nxt=l.map(s=>pst[s.id]?.d).filter(Boolean).sort()[0];pses=null;
+  $('#pcard').innerHTML=`<div class="done"><div class="big">Всё повторено!</div><p class="hint">${nxt?'Следующее повторение: '+esc(nxt)+'. ':''}Можно потренироваться ещё — пойдут самые трудные предложения.</p><div class="row"><button class="btn pri" data-p="force">Тренироваться ещё</button></div></div>`;return}
+ if(force&&!due.length&&!fresh.length)due=shuffle(l).sort((a,b)=>(pst[a.id]?.l||0)-(pst[b.id]?.l||0)).slice(0,10);
+ pses={q:shuffle([...due,...fresh]).map(s=>s.id),i:0,ok:0,near:0,bad:0,re:new Set(),miss:[],done:false,cur:null};
+ pShow();
+}
+function pShow(){
+ if(pses.i>=pses.q.length)return pSummary();
+ const s=psents.find(x=>x.id===pses.q[pses.i]);if(!s){pses.i++;return pShow()}
+ const lv=pst[s.id]?.l||0;const type=pmode==='auto'?(lv<2?'build':'type'):pmode;
+ const P=pParts(s);pses.done=false;pses.cur={s,type,P,hint:false};
+ let body;
+ if(type==='build'){
+  const man=s.man.split(' ').slice(1);
+  const t=pTok(s).map((x,i)=>i===0&&!man.includes(x)?x[0].toLowerCase()+x.slice(1):x);
+  const extra=[];const sw=PMOD[P.fin?.toLowerCase()];if(sw)extra.push(sw);
+  extra.push(P.m?(P.fin==='wird'?'werden':'wird'):'worden');
+  pses.cur.t=[...t,...extra.filter(x=>!t.includes(x)).slice(0,2)];pses.cur.n=t.length;
+  pses.cur.pool=shuffle(pses.cur.t.map((_,i)=>i));pses.cur.built=[];
+  body=`<div class="tiles" id="pbuilt"></div><div class="tiles" id="ppool"></div>
+  <div class="row"><button class="btn pri" data-p="bcheck" id="pbcheck" disabled>Проверить</button><button class="btn" data-p="idk">Не знаю</button></div>`;
+ }else body=`<input id="pans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${P.m?'… '+esc(P.fin||'')+' … werden.':'… wird / werden …'}" aria-label="Предложение в пассиве" style="margin-top:18px;font-size:18px">
+  <div class="uml">${['ä','ö','ü','ß'].map(x=>`<button data-p="uml" data-c="${x}" tabindex="-1">${x}</button>`).join('')}</div>
+  <div class="hint" id="phint" style="margin-top:8px"></div>
+  <div class="row"><button class="btn pri" data-p="check">Проверить</button><button class="btn" data-p="hint">Подсказка</button><button class="btn" data-p="idk">Не знаю</button></div>`;
+ $('#pcard').innerHTML=`<div class="cbar"><span>${P.m?'Passiv mit Modalverb':'Passiv Präsens'} · ${type==='build'?'соберите из слов':'напишите'}</span><span>${pses.i+1} / ${pses.q.length}</span></div><div class="prog"><i style="width:${pses.i/pses.q.length*100}%"></i></div>
+ <div class="q"><div class="hint">Перепишите в пассиве${s.src?' · '+esc(s.src):''}</div><div class="pman">${esc(s.man)}</div>${body}</div><div id="pfb"></div>`;
+ if(type==='build')pTiles();else $('#pans').focus({preventScroll:true});
+}
+function pTiles(){
+ const c=pses.cur;
+ $('#pbuilt').innerHTML=c.built.map((v,i)=>`<button class="tile" data-p="untile" data-i="${i}">${esc(c.t[v])}</button>`).join('');
+ $('#ppool').innerHTML=c.pool.map((v,i)=>`<button class="tile" data-p="tile" data-i="${i}">${esc(c.t[v])}</button>`).join('');
+ $('#pbcheck').disabled=c.built.length<2;
+}
+const pBag=s=>pn(s).split(' ').sort().join(' ');
+function pDiag(a,s,P){
+ const w=pn(a).split(' ');
+ if(w.includes('man'))return'В пассиве <b>man</b> исчезает.';
+ if(P.pp&&!w.includes(pn(P.pp)))return`Partizip II здесь — <b>${esc(P.pp)}</b>.`;
+ if(P.m&&w[w.length-1]!=='werden')return'С модальным глаголом в конце стоит <b>werden</b>: … Partizip II + werden.';
+ if(P.fin&&!w.includes(pn(P.fin)))return`Глагол должен согласоваться с подлежащим: <b>${esc(P.fin)}</b>.`;
+ if(!P.m&&w[w.length-1]!==pn(P.pp))return'Partizip II стоит в конце предложения.';
+ return'';
+}
+function pCheck(v){
+ const {s,P}=pses.cur;if(!v.trim())return;
+ const a=pn(v),vs=s.passiv.map(pn);let res='bad',msg='',own=false;
+ if(vs.includes(a)){res='ok'}
+ else if(vs.some(x=>fold(x)===fold(a))){res='near';msg='Не забывайте умлауты и ß.'}
+ else if(vs.some(x=>pBag(x)===pBag(a))){res='near';msg='Слова верные, но порядок отличается от образца.';own=true}
+ else if(vs.some(x=>x.length>12&&lev(x,a)<=2)){res='near';msg='Небольшая опечатка.'}
+ else{msg=pDiag(v,s,P);own=!msg}
+ if(pses.cur.hint&&res==='ok'){res='near';msg='Верно — с подсказкой.'}
+ pFeedback(res,(msg?msg+' ':'')+(res!=='ok'?`<span class="note">Ваш ответ: ${esc(v)}</span>`:''),own);
+}
+function pFeedback(res,msg,own){
+ if(pses.done)return;pses.done=true;
+ const {s}=pses.cur;const o={l:0,...(pst[s.id]||{})};
+ if(res==='ok'){o.l=Math.min(o.l+1,IV.length-1);o.d=addDays(IV[o.l]||1)}else if(res==='near')o.d=addDays(1);else{o.l=0;o.d=today()}
+ pst={...pst,[s.id]:o};pSave();pBars();bump(res);pses[res]++;pses.cur.res=res;
+ if(res==='bad'&&!pses.re.has(s.id)){pses.re.add(s.id);pses.q.push(s.id);pses.miss.push(s.id)}
+ const P=pses.cur.P;
+ $('#pfb').innerHTML=`<div class="fb ${res}"><b>${{ok:'Верно!',near:'Почти!',bad:'Неверно'}[res]}</b> ${msg}
+ <div class="ans">${esc(s.passiv[0])} <button class="ic" data-p="say" aria-label="Произнести">${ICON.say}</button></div>
+ ${s.passiv.length>1?`<div class="note">Тоже верно: ${s.passiv.slice(1).map(esc).join(' · ')}</div>`:''}
+ <div class="note" style="margin-top:6px">${esc(s.ru||'')}</div>
+ <div class="note" style="margin-top:6px">${P.m?`${esc(P.fin)} + ${esc(P.pp)} + werden`:`${esc(P.fin)} + ${esc(P.pp)}`}${s.tip?' · '+esc(s.tip):''}</div>
+ ${own&&pses.cur.type==='type'&&res!=='ok'?'<button class="linkbtn" data-p="mine">Мой вариант тоже правильный — засчитать</button><br>':''}
+ <button class="btn pri" data-p="next" id="pnext" style="margin-top:12px">Дальше</button></div>`;
+ document.querySelectorAll('#pcard .row .btn').forEach(b=>b.disabled=true);const i=$('#pans');if(i)i.disabled=true;
+ $('#pnext').focus({preventScroll:true});$('#pfb').scrollIntoView({block:'nearest',behavior:'smooth'});
+ if(res!=='bad')say(s.passiv[0]);
+}
+function pSummary(){
+ const total=pses.ok+pses.near+pses.bad;const miss=[...new Set(pses.miss)].map(id=>psents.find(x=>x.id===id)).filter(Boolean);
+ $('#pcard').innerHTML=`<div class="done"><div class="hint">Раунд завершён</div><div class="big">${pses.ok} из ${total}</div><p class="hint">верно с первого раза${pses.near?` · почти: ${pses.near}`:''}</p>
+ ${miss.length?`<p style="margin-top:20px;text-align:left"><b>Повторите:</b><br>${miss.map(s=>`${esc(s.man)} → <b>${esc(s.passiv[0])}</b>`).join('<br>')}</p>`:''}
+ <div class="row"><button class="btn pri" data-p="again">Следующий раунд</button></div></div>`;
+ pses=null;pBars();
+}
+$('#pcard').addEventListener('click',e=>{
+ const b=e.target.closest('[data-p]');if(!b)return;const a=b.dataset.p;const c=pses?.cur;
+ if(a==='say'&&c)say(c.s.passiv[0]);
+ else if(a==='next'){pses.i++;pShow()}
+ else if(a==='check')pCheck($('#pans').value);
+ else if(a==='bcheck'&&c&&!pses.done){const v=c.built.map(i=>c.t[i]).join(' ');const ok=c.s.passiv.map(pn).includes(pn(v));pFeedback(ok?'ok':'bad',ok?'':(pDiag(v,c.s,c.P)+` <span class="note">Ваш ответ: ${esc(v)}</span>`))}
+ else if(a==='idk'&&c&&!pses.done)pFeedback('bad','');
+ else if(a==='hint'&&c&&!pses.done){c.hint=true;$('#phint').innerHTML=`Partizip II: <b>${esc(c.P.pp)}</b> · глагол: <b>${esc(c.P.fin)}</b>${c.P.m?' · в конце werden':''}`}
+ else if(a==='tile'&&c&&!pses.done){c.built.push(c.pool.splice(+b.dataset.i,1)[0]);pTiles()}
+ else if(a==='untile'&&c&&!pses.done){c.pool.push(c.built.splice(+b.dataset.i,1)[0]);pTiles()}
+ else if(a==='uml'){const i=$('#pans');if(i&&!i.disabled){const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+b.dataset.c+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1)}}
+ else if(a==='mine'&&c){const o={...(pst[c.s.id]||{l:0})};o.l=Math.min((o.l||0)+1,IV.length-1);o.d=addDays(IV[o.l]||1);pst={...pst,[c.s.id]:o};pSave();
+  pses[c.res]--;pses.ok++;if(c.res==='bad'){pses.re.delete(c.s.id);pses.miss=pses.miss.filter(x=>x!==c.s.id);const k=pses.q.lastIndexOf(c.s.id);if(k>pses.i)pses.q.splice(k,1)}
+  c.res='ok';const f=$('#pfb .fb');f.className='fb ok';f.querySelector('b').textContent='Засчитано!';b.remove();toast('Засчитано как верный ответ')}
+ else if(a==='again'||a==='force')pStart(true);
+});
+document.addEventListener('keydown',e=>{
+ if(view()!=='passiv'||!pses||e.key!=='Enter')return;
+ if(pses.done){e.preventDefault();pses.i++;pShow()}else if(e.target.id==='pans'){e.preventDefault();pCheck($('#pans').value)}
+});
+$('#pmodes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pmode=b.dataset.m;try{localStorage.setItem('wz-pmode',pmode)}catch{}document.querySelectorAll('#pmodes button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(pses&&!pses.done)pShow()});
+$('#pkind').addEventListener('change',()=>{try{localStorage.setItem('wz-pkind',$('#pkind').value)}catch{}pses=null;pStart(false)});
+try{const k=localStorage.getItem('wz-pkind');if(k)$('#pkind').value=k;const m=localStorage.getItem('wz-pmode');if(m){pmode=m;document.querySelectorAll('#pmodes button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}}catch{}
+
 /* ---------- toast & routing ---------- */
 let tT=null;
 function toast(t,undo,sticky){
  $('#toast-t').textContent=t;const b=$('#toast-b');b.hidden=!undo;b.onclick=()=>{undo();$('#toast').style.display='none'};
  $('#toast').style.display='flex';clearTimeout(tT);if(!sticky)tT=setTimeout(()=>$('#toast').style.display='none',undo?6000:3000);
 }
-const VIEWS=['train','verbs','lesen','words','add'];
+const VIEWS=['train','verbs','lesen','passiv','words','add'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'train'}
 function route(){
  const v=view();
@@ -1124,6 +1292,7 @@ function route(){
  if(v==='train'&&loaded&&!ses)startSession(false);
  if(v==='verbs'&&loaded&&!vses)vStart(false);
  if(v==='lesen')lesenOpen();
+ if(v==='passiv')pOpen();
  if(v==='add'&&!editId)fillForm(null);
 }
 window.addEventListener('hashchange',route);

@@ -206,6 +206,16 @@ def main():
     texts.sort(key=lambda t: (t.get("order", 999), t.get("created", 0)))
     (BUILD / "texts.json").write_text(json.dumps(texts, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    pfile, passiv = ROOT / "grammatik" / "passiv.json", []
+    if pfile.exists():
+        for x in json.loads(pfile.read_text(encoding="utf-8")):
+            if x.get("id") and x.get("man") and x.get("passiv"):
+                passiv.append(x)
+            else:
+                report.append(f"Passiv: пропущено предложение без id/man/passiv: {x}")
+    (BUILD / "passiv.json").write_text(json.dumps(passiv, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print(f"предложений Passiv: {len(passiv)}")
     print(f"слов в репозитории: {len(clean)}, на сайт: {len(site)}, картинок: {sum(1 for s in site if s['file'])}, текстов Lesen: {len(texts)}")
     print("\n".join(report) or "изменений нет")
 

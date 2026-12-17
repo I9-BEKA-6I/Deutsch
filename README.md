@@ -84,3 +84,19 @@ python3 scripts/import_docx.py source/Woerterbuch_Deutsch.docx
 
 Прогресс повторений (уровни, даты) живёт только на сайте и при обновлении не сбрасывается.
 Если одно и то же слово изменили и здесь, и на сайте, побеждает версия из репозитория.
+
+## Passiv
+
+Раздел **Passiv** на сайте: предложение с *man* нужно переписать в пассиве — с модальным глаголом
+(*Die Wohnung muss renoviert werden.*) или без (*In Brasilien wird Portugiesisch gesprochen.*).
+Сначала предложение собирается из слов, после двух верных ответов — пишется самому.
+
+Предложения лежат в `grammatik/passiv.json`:
+
+```json
+{"id": "m01", "man": "Man muss das Glas vorsichtig polieren.",
+ "passiv": ["Das Glas muss vorsichtig poliert werden."],
+ "ru": "Стекло нужно аккуратно отполировать.", "tip": "необязательная подсказка"}
+```
+
+В `passiv` первым идёт основной ответ, дальше — другие правильные варианты порядка слов.
