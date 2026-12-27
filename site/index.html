@@ -508,7 +508,8 @@ function bump(res){
 /* ---------- exercises ---------- */
 function formQs(w){
  const q=[],f=w.forms||{};
- if(w.pos==='noun'&&w.article)q.push({k:'art',q:`Какой артикль? <b>___ ${esc(w.de)}</b>`,c:w.article,opts:['der','die','das']});
+ const dual=words.some(x=>x!==w&&x.de===w.de&&x.article&&x.article!==w.article);
+ if(w.pos==='noun'&&w.article&&!dual)q.push({k:'art',q:`Какой артикль? <b>___ ${esc(w.de)}</b>`,c:w.article,opts:['der','die','das']});
  if(w.pos==='noun'&&w.plural&&w.plural!=='—'&&w.plural!=='-')q.push({k:'plural',q:`Множественное число: <b>${wordHtml(w)}</b> → die ___`,c:w.plural});
  if(f.p3)q.push({k:'p3',q:`Präsens: <b>er/sie/es ___</b> (${esc(w.de)})`,c:f.p3});
  if(f.prt)q.push({k:'prt',q:`Präteritum: <b>er/sie/es ___</b> (${esc(w.de)})`,c:f.prt});
@@ -532,10 +533,28 @@ function variants(c,k){
  return out;
 }
 const toks=s=>(s||'').trim().split(/\s+/).filter(Boolean);
+/* ru for prompts: без немецких подсказок в скобках и частей вроде «sich freuen — …» */
+const LAT=/[a-zäöüß]/;
+function ruQ(w){
+ const r=w.ru||'';let s=r.replace(/\([^)]*\)/g,m=>LAT.test(m)?'':m).replace(/\s+/g,' ').trim();
+ let parts=s.split(/;\s*/).map(x=>x.replace(/\s+([,;])/g,'$1').trim()).filter(x=>x&&!LAT.test(x));
+ if(!parts.length)parts=s.split(/;\s*/).map(x=>x.replace(/^.*—\s*/,'').replace(/[A-Za-zÄÖÜäöüß+.]+/g,'').replace(/\s+/g,' ').replace(/^[\s,–—-]+|[\s,–—-]+$/g,'')).filter(Boolean);
+ return parts.join('; ')||r;
+}
+/* пример годится для сборки, если в нём есть само слово или его форма */
+function exOk(w){
+ if(toks(w.ex).length<3)return false;if(exBlank(w))return true;
+ const ex=' '+(w.ex||'').toLowerCase().replace(/[^\p{L}\s]/gu,' ')+' ';const f=w.forms||{};
+ if([f.p3,f.prt,f.perf,w.plural].filter(Boolean).some(x=>x.toLowerCase().split(' ').some(t=>t.length>2&&ex.includes(' '+t+' '))))return true;
+ const STOP=new Set(['der','die','das','den','dem','des','sich','etwas','ein','eine','einen','sein','seine','haben','machen','gehen','mit','von','auf','über','für','gegen','um','zu']);
+ const de=(w.de||'').toLowerCase().split(/[^a-zäöüß]+/).filter(t=>t.length>2&&!STOP.has(t));
+ return de.some(t=>{const r=t.replace(/^(zurück|zusammen|weiter|vorbei|an|auf|aus|ab|mit|zu|vor|ein|weg|um|nach|bei|her|hin)(?=[a-zäöüß]{3})/,'');
+  return [t,r].some(x=>ex.includes(x.slice(0,Math.max(3,x.length-3))))});
+}
 const can={
  write:()=>true,
  choose:()=>words.length>=2,
- sentence:w=>toks(w.ex).length>=3||!!sample,
+ sentence:w=>exOk(w)||!!sample,
  picture:w=>!!imgSrc(w)&&words.filter(x=>imgSrc(x)).length>=2,
  forms:w=>formQs(w).length>0
 };
@@ -561,7 +580,7 @@ function startSession(force){
 }
 function pickType(w){
  if(mode!=='mix')return mode;
- const av=['write','choose','sentence','picture','forms'].filter(t=>can[t](w)&&!(t==='sentence'&&toks(w.ex).length<3));
+ const av=['write','choose','sentence','picture','forms'].filter(t=>can[t](w)&&!(t==='sentence'&&!exOk(w)));
  if(!(w.seen>0)){if(can.picture(w))return 'picture';if(can.choose(w))return 'choose'}
  return av[Math.floor(Math.random()*av.length)]||'write';
 }
@@ -585,7 +604,7 @@ function show(){
  let h='';
  if(type==='write'){
   const wh=writeHint(w);
-  h=`<div class="q">${pic}<div class="big">${esc(w.ru)}</div><div class="hint">${POS[w.pos]||''}${w.pos==='noun'&&w.article?' · напишите с артиклем':''}</div>${wh?`<div class="hint" style="max-width:60ch;margin:8px auto 0;color:var(--ink)">${esc(wh)}</div>`:''}
+  h=`<div class="q">${pic}<div class="big">${esc(ruQ(w))}</div><div class="hint">${POS[w.pos]||''}${w.pos==='noun'&&w.article?' · напишите с артиклем':''}</div>${wh?`<div class="hint" style="max-width:60ch;margin:8px auto 0;color:var(--ink)">${esc(wh)}</div>`:''}
   <input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="по-немецки…" aria-label="Ответ">
   <div class="uml">${['ä','ö','ü','ß'].map(c=>`<button data-act="uml" data-c="${c}" tabindex="-1">${c}</button>`).join('')}</div>
   <div class="row"><button class="btn pri" data-act="check">Проверить</button><button class="btn" data-act="idk">Не знаю</button></div></div>`;
@@ -595,8 +614,8 @@ function show(){
   const cand=words.filter(x=>ok(x)&&x.seen>0);const same=cand.filter(x=>x.pos===w.pos);
   const others=shuffle(same.length>=3?same:cand.length>=3?cand:words.filter(ok)).slice(0,3);
   cur.opts=shuffle([w,...others]);cur.ci=cur.opts.indexOf(w);
-  h=`<div class="q">${dir==='de'?pic:''}<div class="big">${dir==='de'?wordHtml(w)+' '+sayBtn:esc(w.ru)}</div><div class="hint">${dir==='de'?'Что это значит?':'Как это по-немецки?'}</div>
-  <div class="opts">${cur.opts.map((o,i)=>`<button class="opt" data-act="opt" data-v="${i}">${dir==='de'?esc(o.ru):wordHtml(o)}</button>`).join('')}</div></div>`;
+  h=`<div class="q">${dir==='de'?pic:''}<div class="big">${dir==='de'?wordHtml(w)+' '+sayBtn:esc(ruQ(w))}</div><div class="hint">${dir==='de'?'Что это значит?':'Как это по-немецки?'}</div>
+  <div class="opts">${cur.opts.map((o,i)=>`<button class="opt" data-act="opt" data-v="${i}">${dir==='de'?esc(ruQ(o)):wordHtml(o)}</button>`).join('')}</div></div>`;
  }else if(type==='picture'){
   const others=shuffle(words.filter(x=>x.id!==w.id&&imgSrc(x))).slice(0,3);
   cur.opts=shuffle([w,...others]);cur.ci=cur.opts.indexOf(w);
@@ -605,10 +624,10 @@ function show(){
  }else if(type==='forms'){
   const qs=formQs(w);const fq=qs[Math.floor(Math.random()*qs.length)];
   cur.opts=fq.k==='art'?fq.opts:shuffle([fq.c,...variants(fq.c,fq.k)]);cur.ci=cur.opts.indexOf(fq.c);
-  h=`<div class="q">${pic}<div class="hint">${esc(w.ru)}</div><div class="big" style="font-size:clamp(22px,3.4vw,30px)">${fq.q}</div>
+  h=`<div class="q">${pic}<div class="hint">${esc(ruQ(w))}</div><div class="big" style="font-size:clamp(22px,3.4vw,30px)">${fq.q}</div>
   <div class="opts">${cur.opts.map((o,i)=>`<button class="opt ${fq.k==='art'?'art a-'+esc(o):''}" data-act="opt" data-v="${i}">${esc(o)}</button>`).join('')}</div></div>`;
  }else if(type==='sentence'){
-  if(toks(w.ex).length>=3){
+  if(exOk(w)){
    cur.t=toks(w.ex);let order;let n=0;do{order=shuffle(cur.t.map((_,i)=>i))}while(cur.t.length>1&&order.every((v,i)=>cur.t[v]===cur.t[i])&&++n<10);
    cur.pool=order;cur.built=[];
    h=`<div class="q"><div class="hint">Переведите, собрав слова по порядку · слово: ${wordHtml(w)}</div><div class="big" style="font-size:clamp(22px,3.4vw,30px)">${esc(w.exRu||'')}</div>
@@ -637,7 +656,7 @@ const norm=s=>s.trim().replace(/\s+/g,' ').replace(/[.!?,]$/,'').toLowerCase();
 const fold=s=>norm(s).replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 /* слова с тем же переводом (der Arzt / die Ärztin — «врач») */
-const meanings=w=>(w.ru||'').toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(x=>x.trim()).filter(Boolean);
+const meanings=w=>ruQ(w).toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(x=>x.trim()).filter(Boolean);
 function twins(w){const m=new Set(meanings(w));return words.filter(x=>x.id!==w.id&&meanings(x).some(y=>m.has(y)))}
 const GEN={der:'мужской род (der)',die:'женский род (die)',das:'средний род (das)'};
 function exBlank(w){
@@ -659,7 +678,7 @@ function checkWrite(){
  const exp=full(w);let res='bad',msg='';
  const tw=twins(w).find(x=>norm(v)===norm(full(x))||(norm(v)===norm(x.de)&&norm(v)!==norm(w.de)));
  if(tw&&norm(v)!==norm(exp)){
-  $('#fb').innerHTML=`<div class="fb near"><b>Тоже «${esc(w.ru)}»,</b> но здесь имеется в виду другое слово — попробуйте ещё раз. Ошибкой не считается.<div class="note" style="margin-top:6px">${esc(writeHint(w)||'Подсказка: начинается на «'+w.de.slice(0,1)+'…»')}</div></div>`;
+  $('#fb').innerHTML=`<div class="fb near"><b>Тоже «${esc(ruQ(w))}»,</b> но здесь имеется в виду другое слово — попробуйте ещё раз. Ошибкой не считается.<div class="note" style="margin-top:6px">${esc(writeHint(w)||'Подсказка: начинается на «'+w.de.slice(0,1)+'…»')}</div></div>`;
   const i=$('#ans');i.select();i.focus();return;
  }
  if(norm(v)===norm(exp)){res='ok';if(v.trim().replace(/[.!?]$/,'')!==exp)msg='Обратите внимание на заглавные буквы.'}
@@ -965,7 +984,7 @@ function vShow(){
   <div class="uml">${['ä','ö','ü','ß'].map(x=>`<button data-v="uml" data-c="${x}" tabindex="-1">${x}</button>`).join('')}</div>
   <div class="row"><button class="btn pri" data-v="check">Проверить</button><button class="btn" data-v="idk">Не знаю</button></div>`;
  $('#vcard').innerHTML=`<div class="cbar"><span>${VF[it.f]} · ${type==='choose'?'выберите форму':'напишите форму'}</span><span>${vses.i+1} / ${vses.q.length}</span></div><div class="prog"><i style="width:${vses.i/vses.q.length*100}%"></i></div>
- <div class="q"><div class="big">${esc(w.de)} <button class="ic" data-v="say" aria-label="Произнести">${ICON.say}</button></div><div class="hint">${esc(w.ru)} · Präsens: er ${esc(w.forms.p3||'')}</div>
+ <div class="q"><div class="big">${esc(w.de)} <button class="ic" data-v="say" aria-label="Произнести">${ICON.say}</button></div><div class="hint">${esc(ruQ(w))} · Präsens: er ${esc(w.forms.p3||'')}</div>
  <div class="big" style="font-size:clamp(22px,3.4vw,30px);margin-top:18px">${VF[it.f]}: <span class="hint" style="font-size:inherit">er/sie/es</span> ___</div>${body}</div><div id="vfb"></div>`;
  $('#vans')?.focus({preventScroll:true});
 }
