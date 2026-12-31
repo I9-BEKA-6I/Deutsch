@@ -181,7 +181,6 @@ select.gap{padding-right:4px}
      <button data-m="mix" aria-pressed="true">Микс</button>
      <button data-m="write" aria-pressed="false">Написание</button>
      <button data-m="choose" aria-pressed="false">Перевод</button>
-     <button data-m="sentence" aria-pressed="false">Предложение</button>
      <button data-m="picture" aria-pressed="false">Картинка</button>
      <button data-m="forms" aria-pressed="false">Формы</button>
     </div>
@@ -600,7 +599,7 @@ function startSession(force){
 }
 function pickType(w){
  if(mode!=='mix')return mode;
- const av=['write','choose','sentence','picture','forms'].filter(t=>can[t](w)&&!(t==='sentence'&&!exOk(w)));
+ const av=['write','choose','picture','forms'].filter(t=>can[t](w));
  if(!(w.seen>0)){if(can.picture(w))return 'picture';if(can.choose(w))return 'choose'}
  return av[Math.floor(Math.random()*av.length)]||'write';
 }
