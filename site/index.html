@@ -635,6 +635,7 @@ function show(){
   h=`<div class="q">${pic}<div class="big">${esc(ruQ(w))}</div><div class="hint">${POS[w.pos]||''}${w.pos==='noun'&&w.article?' · скажите с артиклем':''} · нажмите на микрофон и произнесите слово по-немецки</div>${wh?`<div class="hint" style="max-width:60ch;margin:8px auto 0;color:var(--ink)">${esc(wh)}</div>`:''}
   <button class="micbtn" data-act="mic" id="micb" aria-label="Говорить">${ICON.mic}</button>
   <div id="heard" class="tmp"></div><div class="hint" id="micst">Нажмите и говорите</div>
+  ${micWays().length>1?`<label class="hint" style="display:inline-flex;gap:8px;align-items:center;margin-top:6px">Распознавание:<select id="micway" style="width:auto">${micWays().map(k=>`<option value="${k}"${k===micWay()?' selected':''}>${WAYS[k]}</option>`).join('')}</select></label>`:''}
   <div class="row"><button class="btn" data-act="idk">Не знаю</button><button class="btn" data-act="towrite">Написать вместо этого</button></div></div>`;
  }else if(type==='write'){
   const wh=writeHint(w);
@@ -710,6 +711,9 @@ function writeHint(w){
 /* ---------- голос: диктовка Claude (немецкий), иначе распознавание браузера ---------- */
 let dict=null,micBusy=false,micTxt='',micPart='',micAlts=[],micRec=null,micTimer=null,micVia='';
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const WAYS={de:'Claude · немецкий',auto:'Claude · авто',browser:'Браузер (de-DE)'};
+const micWay=()=>{let w=LS.get('wz-micway','de');if(w==='browser'&&!SRC)w='de';if(w!=='browser'&&!dict)w=SRC?'browser':'de';return w};
+const micWays=()=>Object.keys(WAYS).filter(k=>k==='browser'?!!SRC:!!dict);
 const micOK=()=>LS.get('wz-mic','')!=='off'&&(!!dict||!!SRC);
 function micInit(){
  if(SRC)document.body.classList.add('has-mic');
@@ -717,9 +721,8 @@ function micInit(){
   d.onPartial(({text})=>{if(micBusy&&text){micPart=text;micShow(micTxt+text,true)}});
   d.onFinal(({text})=>{if(!micBusy)return;micTxt=(micTxt+text).trim();micShow(micTxt,false);clearTimeout(micTimer);micTimer=setTimeout(()=>d.stop().catch(()=>{}),900)});
   d.onState(({state,reason})=>{micUi(state!=='idle');if(state==='idle'&&micBusy){micBusy=false;clearTimeout(micTimer);
-   const t=micTxt||micPart.trim();if(t)micJudge([t]);
-   else if(SRC&&['unavailable','upstream_error'].includes(reason)){dict=null;micErr(reason,'Claude');$('#micst').textContent+=' Переключаюсь на распознавание браузера — нажмите ещё раз.'}
-   else micErr(reason,'Claude')}});
+   const t=micTxt||micPart.trim();if(t)return micJudge([t]);
+   micErr(reason,micVia);micNext()}});
  });
 }
 function micShow(t,tmp){const e=$('#heard');if(e){e.textContent=t;e.classList.toggle('tmp',tmp)}}
@@ -732,22 +735,27 @@ function micErr(r,via){
  const st=$('#micst');if(st)st.innerHTML=esc(M[r]||'Ничего не услышал — нажмите и скажите ещё раз.')+`<br><small style="opacity:.6">код: ${esc(via||micVia||'?')} / ${esc(r||'пусто')}</small>`;
  if(r==='not_granted'||r==='not-allowed'||r==='unavailable')LS.set('wz-mic','off');
 }
+function micNext(){
+ const ws=micWays(),i=ws.indexOf(micWay());if(ws.length<2)return;
+ const nx=ws[(i+1)%ws.length];LS.set('wz-micway',nx);const sel=$('#micway');if(sel)sel.value=nx;
+ const st=$('#micst');if(st)st.insertAdjacentHTML('beforeend',`<br>Переключил способ на «${esc(WAYS[nx])}» — нажмите на микрофон ещё раз.`);
+}
 function micStart(){
  if(micBusy){micStop(false);return}
- micTxt='';micPart='';micAlts=[];micShow('',true);micVia=dict?'Claude':'браузер';
- if(dict){micBusy=true;dict.start({language:'de'}).catch(e=>{micBusy=false;micUi(false);
-   if(e?.code==='unavailable'&&SRC){dict=null;micStart();return}micErr(e?.code)});return}
+ micTxt='';micPart='';micAlts=[];micShow('',true);const way=micWay();micVia=WAYS[way];
+ if(way!=='browser'){micBusy=true;dict.start(way==='de'?{language:'de'}:undefined).catch(e=>{micBusy=false;micUi(false);
+   micErr(e?.code,micVia);if(['unavailable','upstream_error'].includes(e?.code))micNext()});return}
  if(!SRC)return;
  const r=micRec=new SRC();r.lang='de-DE';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;micBusy=true;micUi(true);
  r.onresult=e=>{const res=e.results[e.results.length-1];
   if(res.isFinal){micAlts=[...res].map(a=>a.transcript);micShow(micAlts[0],false)}else{micPart=res[0].transcript;micShow(micPart,true)}};
- r.onerror=e=>{micBusy=false;micUi(false);if(micPart.trim()&&e.error==='no-speech')return micJudge([micPart]);micErr(e.error,'браузер')};
- r.onend=()=>{micUi(false);if(!micBusy)return;micBusy=false;if(micAlts.length)micJudge(micAlts);else if(micPart.trim())micJudge([micPart]);else micErr('no-speech','браузер')};
+ r.onerror=e=>{micBusy=false;micUi(false);if(micPart.trim()&&e.error==='no-speech')return micJudge([micPart]);micErr(e.error,micVia);if(e.error!=='not-allowed')micNext()};
+ r.onend=()=>{micUi(false);if(!micBusy)return;micBusy=false;if(micAlts.length)micJudge(micAlts);else if(micPart.trim())micJudge([micPart]);else{micErr('no-speech',micVia);micNext()}};
  try{r.start()}catch{micBusy=false;micUi(false)}
 }
 function micStop(silent){
  if(!micBusy)return;if(silent)micBusy=false;clearTimeout(micTimer);
- if(dict)dict.stop().catch(()=>{});else if(micRec)try{micRec.stop()}catch{}
+ if(micVia!==WAYS.browser&&dict)dict.stop().catch(()=>{});else if(micRec)try{micRec.stop()}catch{}
 }
 const sclean=s=>norm((s||'').replace(/[.,!?;:„“"«»]/g,' '));
 function micJudge(alts){
@@ -865,6 +873,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 function setMode(m){mode=m;if(m==='speak')LS.set('wz-mic','');document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(loaded)startSession(false)}
+document.addEventListener('change',e=>{if(e.target.id==='micway'){micStop(true);LS.set('wz-micway',e.target.value);micUi(false)}});
 $('#cap').addEventListener('change',e=>{stats.cap=+e.target.value;store?.saveStats();refresh();if(!ses||ses.i===0){ses=null;startSession(false)}});
 $('#npd').addEventListener('change',e=>{stats.npd=+e.target.value;store?.saveStats();refresh();if(!ses||ses.i===0){ses=null;startSession(false)}});
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
