@@ -711,12 +711,13 @@ function writeHint(w){
 /* ---------- голос: диктовка Claude (немецкий), иначе распознавание браузера ---------- */
 let dict=null,micBusy=false,micTxt='',micPart='',micAlts=[],micRec=null,micTimer=null,micVia='';
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
-const WAYS={de:'Claude · немецкий',auto:'Claude · авто',browser:'Браузер (de-DE)'};
-const micWay=()=>{let w=LS.get('wz-micway','de');if(w==='browser'&&!SRC)w='de';if(w!=='browser'&&!dict)w=SRC?'browser':'de';return w};
-const micWays=()=>Object.keys(WAYS).filter(k=>k==='browser'?!!SRC:!!dict);
-const micOK=()=>LS.get('wz-mic','')!=='off'&&(!!dict||!!SRC);
+const WAYS={self:'Самопроверка (запись)',de:'Claude · немецкий',auto:'Claude · авто',browser:'Браузер (de-DE)'};
+const HASREC=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+const micWays=()=>Object.keys(WAYS).filter(k=>k==='self'?HASREC:k==='browser'?!!SRC:!!dict);
+const micWay=()=>{const ws=micWays(),w=LS.get('wz-micway','self');return ws.includes(w)?w:ws[0]||'self'};
+const micOK=()=>LS.get('wz-mic','')!=='off'&&micWays().length>0;
 function micInit(){
- if(SRC)document.body.classList.add('has-mic');
+ if(SRC||HASREC)document.body.classList.add('has-mic');
  use('dictation').then(d=>{dict=d;if(!d)return;document.body.classList.add('has-mic');
   d.onPartial(({text})=>{if(micBusy&&text){micPart=text;micShow(micTxt+text,true)}});
   d.onFinal(({text})=>{if(!micBusy)return;micTxt=(micTxt+text).trim();micShow(micTxt,false);clearTimeout(micTimer);micTimer=setTimeout(()=>d.stop().catch(()=>{}),900)});
@@ -735,6 +736,28 @@ function micErr(r,via){
  const st=$('#micst');if(st)st.innerHTML=esc(M[r]||'Ничего не услышал — нажмите и скажите ещё раз.')+`<br><small style="opacity:.6">код: ${esc(via||micVia||'?')} / ${esc(r||'пусто')}</small>`;
  if(r==='not_granted'||r==='not-allowed'||r==='unavailable')LS.set('wz-mic','off');
 }
+/* самопроверка: запись → прослушать себя и эталон → оценить самому */
+let recBusy=false,recMR=null,recStream=null,recUrl='',recChunks=[];
+async function recStart(){
+ if(recBusy){recStop(false);return}
+ const c=ses.cur;let st;
+ try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){micErr(e?.name==='NotFoundError'?'audio-capture':'not-allowed',micVia);return}
+ if(!ses.cur||ses.cur!==c||ses.done){st.getTracks().forEach(t=>t.stop());return}
+ recStream=st;recChunks=[];recMR=new MediaRecorder(st);recBusy=true;micUi(true);$('#micst').textContent='Запись… скажите слово и нажмите ещё раз';
+ recMR.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
+ recMR.onstop=()=>{recStream?.getTracks().forEach(t=>t.stop());recStream=null;micUi(false);
+  if(!recBusy)return;recBusy=false;if(recUrl)URL.revokeObjectURL(recUrl);
+  recUrl=recChunks.length?URL.createObjectURL(new Blob(recChunks,{type:recMR.mimeType||'audio/webm'})):'';recSelf()};
+ recMR.start();clearTimeout(micTimer);micTimer=setTimeout(()=>recStop(false),8000);
+}
+function recStop(silent){clearTimeout(micTimer);if(silent)recBusy=false;try{recMR&&recMR.state!=='inactive'&&recMR.stop()}catch{}if(silent){recStream?.getTracks().forEach(t=>t.stop());recStream=null}}
+function recSelf(){
+ const c=ses&&ses.cur;if(!c||ses.done||c.type!=='speak')return;const w=c.w;
+ $('#fb').innerHTML=`<div class="fb near"><b>Сравните:</b><div class="ans">${wordHtml(w)} — ${esc(w.ru)}</div>
+  <div class="row" style="justify-content:flex-start">${recUrl?`<button class="btn" data-act="recplay">▶ Моя запись</button>`:''}<button class="btn" data-act="say">▶ Эталон</button></div>
+  <div class="row" style="justify-content:flex-start"><button class="btn pri" data-act="selfok">Сказал верно</button><button class="btn" data-act="selfbad">Ошибся</button></div></div>`;
+ say(full(w));
+}
 function micNext(){
  const ws=micWays(),i=ws.indexOf(micWay());if(ws.length<2)return;
  const nx=ws[(i+1)%ws.length];LS.set('wz-micway',nx);const sel=$('#micway');if(sel)sel.value=nx;
@@ -743,6 +766,7 @@ function micNext(){
 function micStart(){
  if(micBusy){micStop(false);return}
  micTxt='';micPart='';micAlts=[];micShow('',true);const way=micWay();micVia=WAYS[way];
+ if(way==='self')return recStart();
  if(way!=='browser'){micBusy=true;dict.start(way==='de'?{language:'de'}:undefined).catch(e=>{micBusy=false;micUi(false);
    micErr(e?.code,micVia);if(['unavailable','upstream_error'].includes(e?.code))micNext()});return}
  if(!SRC)return;
@@ -754,6 +778,7 @@ function micStart(){
  try{r.start()}catch{micBusy=false;micUi(false)}
 }
 function micStop(silent){
+ if(recBusy){recStop(silent);return}
  if(!micBusy)return;if(silent)micBusy=false;clearTimeout(micTimer);
  if(micVia!==WAYS.browser&&dict)dict.stop().catch(()=>{});else if(micRec)try{micRec.stop()}catch{}
 }
@@ -843,6 +868,8 @@ $('#card').addEventListener('click',e=>{
  else if(a==='known'&&c)known();
  else if(a==='check')checkWrite();
  else if(a==='mic'&&c&&!ses.done)micStart();
+ else if(a==='recplay'&&recUrl){try{new Audio(recUrl).play().catch(()=>{})}catch{}}
+ else if((a==='selfok'||a==='selfbad')&&c&&!ses.done)feedback(a==='selfok'?'ok':'bad','');
  else if(a==='towrite'&&c&&!ses.done){micStop(true);ses.cur.forceWrite=true;show()}
  else if(a==='idk'&&c&&!ses.done){const i=$('#ans');if(i)i.disabled=true;feedback('bad','')}
  else if(a==='skip'&&c&&!ses.done){ses.i++;show()}
