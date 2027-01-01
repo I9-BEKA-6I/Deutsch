@@ -43,6 +43,11 @@ section[hidden]{display:none}
 .ic:hover{background:var(--card);color:var(--ink)}
 .ic svg{width:22px;height:22px}
 .ai{display:none!important}body.has-ai .ai{display:inline-flex!important}
+.mic-only{display:none!important}body.has-mic .mic-only{display:inline-flex!important}
+.micbtn{width:96px;height:96px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin:18px auto 6px;cursor:pointer;transition:transform .15s}
+.micbtn svg{width:40px;height:40px}.micbtn.on{background:#d33;animation:mpulse 1.2s infinite}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(221,51,51,.5)}100%{box-shadow:0 0 0 22px rgba(221,51,51,0)}}
+#heard{min-height:1.6em;font-size:22px;font-weight:600;margin:6px 0}#heard.tmp{opacity:.55}
 .art{font-weight:700}.a-der{color:var(--der)}.a-die{color:var(--die)}.a-das{color:var(--das)}
 /* train */
 .train{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
@@ -183,6 +188,7 @@ select.gap{padding-right:4px}
      <button data-m="choose" aria-pressed="false">Перевод</button>
      <button data-m="picture" aria-pressed="false">Картинка</button>
      <button data-m="forms" aria-pressed="false">Формы</button>
+     <button data-m="speak" aria-pressed="false" class="mic-only">Произношение</button>
     </div>
     <div id="card"><div class="empty">Загружаю словарь…</div></div>
    </div>
@@ -351,6 +357,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const IV=[0,1,2,4,7,15,30,60];
 const POS={noun:'сущ.',verb:'глагол',adj:'прил.',other:''};
 const ICON={
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
  say:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
@@ -440,6 +447,7 @@ function boot(){
   db.collection('stories').onSnapshot(s=>{aiStories=s.docs.map(d=>({...d.data(),id:(d.data()||{}).id||d.id}));if(view()==='lesen'&&!rd)lesenLib()},()=>{});
  });
  use('tts').then(t=>{tts=t});
+ micInit();
  use('assets').then(a=>{assets=a});
  use('sample').then(s=>{sample=s;if(s)document.body.classList.add('has-ai')});
 }
@@ -569,14 +577,15 @@ function exOk(w){
   return [t,r].some(x=>ex.includes(x.slice(0,Math.max(3,x.length-3))))});
 }
 const can={
+ speak:()=>micOK(),
  write:()=>true,
  choose:()=>words.length>=2,
  sentence:w=>exOk(w)||!!sample,
  picture:w=>!!imgSrc(w)&&words.filter(x=>imgSrc(x)).length>=2,
  forms:w=>formQs(w).length>0
 };
-const NEED={choose:'Нужно хотя бы 2 слова.',sentence:'Добавьте к словам примеры предложений.',picture:'Добавьте картинки хотя бы к двум словам.',forms:'Добавьте артикли, мн. число или формы глаголов.'};
-const LABEL={intro:'Знакомство',write:'Напишите по-немецки',choose:'Выберите перевод',sentence:'Соберите предложение',picture:'Найдите картинку',forms:'Выберите правильную форму'};
+const NEED={speak:'Голосовой ввод в этом окне недоступен — откройте сайт в Chrome на компьютере.',choose:'Нужно хотя бы 2 слова.',sentence:'Добавьте к словам примеры предложений.',picture:'Добавьте картинки хотя бы к двум словам.',forms:'Добавьте артикли, мн. число или формы глаголов.'};
+const LABEL={speak:'Скажите по-немецки',intro:'Знакомство',write:'Напишите по-немецки',choose:'Выберите перевод',sentence:'Соберите предложение',picture:'Найдите картинку',forms:'Выберите правильную форму'};
 
 function autoStart(){if(!ses&&view()==='train')startSession(false)}
 function startSession(force){
@@ -599,7 +608,7 @@ function startSession(force){
 }
 function pickType(w){
  if(mode!=='mix')return mode;
- const av=['write','choose','picture','forms'].filter(t=>can[t](w));
+ const av=['write','choose','picture','forms','speak'].filter(t=>can[t](w));
  if(!(w.seen>0)){if(can.picture(w))return 'picture';if(can.choose(w))return 'choose'}
  return av[Math.floor(Math.random()*av.length)]||'write';
 }
@@ -618,10 +627,16 @@ function show(){
   $('#card').innerHTML=shell(`<div class="q">${pic}<div class="hint">Новое слово</div><div class="big">${wordHtml(w)} ${sayBtn}</div><div style="font-size:22px;font-weight:600">${esc(w.ru)}</div>${extra.map(x=>`<div class="hint">${esc(x)}</div>`).join('')}${w.ex?`<p class="exs" style="font-size:18px;margin-top:16px">${esc(w.ex)}<br><span class="hint">${esc(w.exRu||'')}</span></p>`:''}<div class="row"><button class="btn pri" data-act="learnt" id="nextb">Запомнил — дальше</button><button class="btn" data-act="known" title="Слово уже знакомо: следующий повтор через месяц">Уже знаю</button></div></div>`,'intro');
   $('#nextb').focus({preventScroll:true});say(full(w));return;
  }
- const type=pickType(w);ses.done=false;
+ micStop(true);const type=ses.cur?.forceWrite&&ses.cur.w.id===w.id?'write':pickType(w);ses.done=false;
  const cur=ses.cur={w,type};
  let h='';
- if(type==='write'){
+ if(type==='speak'){
+  const wh=writeHint(w);
+  h=`<div class="q">${pic}<div class="big">${esc(ruQ(w))}</div><div class="hint">${POS[w.pos]||''}${w.pos==='noun'&&w.article?' · скажите с артиклем':''} · нажмите на микрофон и произнесите слово по-немецки</div>${wh?`<div class="hint" style="max-width:60ch;margin:8px auto 0;color:var(--ink)">${esc(wh)}</div>`:''}
+  <button class="micbtn" data-act="mic" id="micb" aria-label="Говорить">${ICON.mic}</button>
+  <div id="heard" class="tmp"></div><div class="hint" id="micst">Нажмите и говорите</div>
+  <div class="row"><button class="btn" data-act="idk">Не знаю</button><button class="btn" data-act="towrite">Написать вместо этого</button></div></div>`;
+ }else if(type==='write'){
   const wh=writeHint(w);
   h=`<div class="q">${pic}<div class="big">${esc(ruQ(w))}</div><div class="hint">${POS[w.pos]||''}${w.pos==='noun'&&w.article?' · напишите с артиклем':''}</div>${wh?`<div class="hint" style="max-width:60ch;margin:8px auto 0;color:var(--ink)">${esc(wh)}</div>`:''}
   <input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="по-немецки…" aria-label="Ответ">
@@ -692,6 +707,64 @@ function writeHint(w){
  const ex=exBlank(w);if(ex)bits.push(`пример: ${ex}`);
  return bits.length?`Этот перевод есть у нескольких слов. Подсказка: ${bits.join(' · ')}`:'';
 }
+/* ---------- голос: диктовка Claude (немецкий), иначе распознавание браузера ---------- */
+let dict=null,micBusy=false,micTxt='',micAlts=[],micRec=null,micTimer=null;
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micOK=()=>LS.get('wz-mic','')!=='off'&&(!!dict||!!SRC);
+function micInit(){
+ if(SRC)document.body.classList.add('has-mic');
+ use('dictation').then(d=>{dict=d;if(!d)return;document.body.classList.add('has-mic');
+  d.onPartial(({text})=>{if(micBusy&&text)micShow(micTxt+text,true)});
+  d.onFinal(({text})=>{if(!micBusy)return;micTxt=(micTxt+text).trim();micShow(micTxt,false);clearTimeout(micTimer);micTimer=setTimeout(()=>d.stop().catch(()=>{}),900)});
+  d.onState(({state,reason})=>{micUi(state!=='idle');if(state==='idle'&&micBusy){micBusy=false;clearTimeout(micTimer);
+   if(micTxt)micJudge([micTxt]);else micErr(reason)}});
+ });
+}
+function micShow(t,tmp){const e=$('#heard');if(e){e.textContent=t;e.classList.toggle('tmp',tmp)}}
+function micUi(on){const b=$('#micb');if(b)b.classList.toggle('on',on);const st=$('#micst');if(st)st.textContent=on?'Слушаю… говорите':'Нажмите и говорите'}
+function micErr(r){
+ const M={not_granted:'Нет доступа к микрофону. Разрешите его в настройках артефакта или напишите слово.',
+  'not-allowed':'Нет доступа к микрофону — голосовой ввод здесь недоступен. Можно написать слово.',
+  unavailable:'Распознавание речи здесь недоступно — напишите слово.','audio-capture':'Микрофон не найден.',
+  rate_limited:'Слишком много запросов — попробуйте через пару секунд.','no-speech':'Ничего не услышал — попробуйте ещё раз.'};
+ const st=$('#micst');if(st)st.textContent=M[r]||'Ничего не услышал — нажмите и скажите ещё раз.';
+ if(r==='not_granted'||r==='not-allowed'||r==='unavailable')LS.set('wz-mic','off');
+}
+function micStart(){
+ if(micBusy){micStop(false);return}
+ micTxt='';micAlts=[];micShow('',true);
+ if(dict){micBusy=true;dict.start({language:'de'}).catch(e=>{micBusy=false;micUi(false);
+   if(e?.code==='unavailable'&&SRC){dict=null;micStart();return}micErr(e?.code)});return}
+ if(!SRC)return;
+ const r=micRec=new SRC();r.lang='de-DE';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;micBusy=true;micUi(true);
+ r.onresult=e=>{const res=e.results[e.results.length-1];
+  if(res.isFinal){micAlts=[...res].map(a=>a.transcript);micShow(micAlts[0],false)}else micShow(res[0].transcript,true)};
+ r.onerror=e=>{micBusy=false;micUi(false);micErr(e.error)};
+ r.onend=()=>{micUi(false);if(!micBusy)return;micBusy=false;if(micAlts.length)micJudge(micAlts);else micErr('no-speech')};
+ try{r.start()}catch{micBusy=false;micUi(false)}
+}
+function micStop(silent){
+ if(!micBusy)return;if(silent)micBusy=false;clearTimeout(micTimer);
+ if(dict)dict.stop().catch(()=>{});else if(micRec)try{micRec.stop()}catch{}
+}
+const sclean=s=>norm((s||'').replace(/[.,!?;:„“"«»]/g,' '));
+function micJudge(alts){
+ const c=ses&&ses.cur;if(!c||ses.done||c.type!=='speak')return;const w=c.w;
+ const heard=alts.map(sclean);const exp=sclean(full(w)),bare=sclean(w.de.replace(/\s*\(.*\)/,''));
+ const shown=`<div class="note">Услышал: «${esc(alts[0].trim())}»</div>`;
+ const has=(h,x)=>(' '+h+' ').includes(' '+x+' ');
+ if(heard.some(h=>h===exp||has(h,exp)||(!w.article&&has(h,bare))))return feedback('ok',shown);
+ const tw=twins(w).find(x=>heard.some(h=>has(h,sclean(x.de))));
+ if(tw&&!heard.some(h=>has(h,bare))){$('#micst').innerHTML=`Это «${esc(full(tw))}» — тоже «${esc(ruQ(w))}», но здесь нужно другое слово. Попробуйте ещё раз.`;return}
+ if(w.article&&heard.some(h=>has(h,bare))){
+  const art=heard.map(h=>(h.match(new RegExp('\\b(der|die|das)\\s+'+bare.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')))||[])[1]).find(Boolean);
+  return feedback('near',shown+(art?`Артикль другой: нужно <span class="art a-${esc(w.article)}">${esc(w.article)}</span>.`:`Слово верно — не забудьте артикль <span class="art a-${esc(w.article)}">${esc(w.article)}</span>.`));
+ }
+ const last=h=>h.split(' ').slice(-bare.split(' ').length).join(' ');
+ if(heard.some(h=>{const x=fold(last(h)),y=fold(bare);return x===y||lev(x,y)<=Math.max(1,Math.floor(y.length/6))}))
+  return feedback('near',shown+'Очень похоже — проверьте произношение.');
+ feedback('bad',shown);
+}
 function checkWrite(){
  const w=ses.cur.w,v=$('#ans').value;if(!v.trim())return;
  const exp=full(w);let res='bad',msg='';
@@ -759,6 +832,8 @@ $('#card').addEventListener('click',e=>{
  else if(a==='learnt'&&c)learnt();
  else if(a==='known'&&c)known();
  else if(a==='check')checkWrite();
+ else if(a==='mic'&&c&&!ses.done)micStart();
+ else if(a==='towrite'&&c&&!ses.done){micStop(true);ses.cur.forceWrite=true;show()}
  else if(a==='idk'&&c&&!ses.done){const i=$('#ans');if(i)i.disabled=true;feedback('bad','')}
  else if(a==='skip'&&c&&!ses.done){ses.i++;show()}
  else if(a==='uml'){const i=$('#ans')||$('#own');if(i&&!i.disabled){const s=i.selectionStart??i.value.length;i.value=i.value.slice(0,s)+b.dataset.c+i.value.slice(i.selectionEnd??s);i.focus();i.setSelectionRange(s+1,s+1)}}
@@ -787,7 +862,7 @@ document.addEventListener('keydown',e=>{
   const o=document.querySelectorAll('#card .opt')[+e.key-1];if(o)o.click();
  }
 });
-function setMode(m){mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(loaded)startSession(false)}
+function setMode(m){mode=m;if(m==='speak')LS.set('wz-mic','');document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(loaded)startSession(false)}
 $('#cap').addEventListener('change',e=>{stats.cap=+e.target.value;store?.saveStats();refresh();if(!ses||ses.i===0){ses=null;startSession(false)}});
 $('#npd').addEventListener('change',e=>{stats.npd=+e.target.value;store?.saveStats();refresh();if(!ses||ses.i===0){ses=null;startSession(false)}});
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
