@@ -708,39 +708,41 @@ function writeHint(w){
  return bits.length?`Этот перевод есть у нескольких слов. Подсказка: ${bits.join(' · ')}`:'';
 }
 /* ---------- голос: диктовка Claude (немецкий), иначе распознавание браузера ---------- */
-let dict=null,micBusy=false,micTxt='',micAlts=[],micRec=null,micTimer=null;
+let dict=null,micBusy=false,micTxt='',micPart='',micAlts=[],micRec=null,micTimer=null,micVia='';
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 const micOK=()=>LS.get('wz-mic','')!=='off'&&(!!dict||!!SRC);
 function micInit(){
  if(SRC)document.body.classList.add('has-mic');
  use('dictation').then(d=>{dict=d;if(!d)return;document.body.classList.add('has-mic');
-  d.onPartial(({text})=>{if(micBusy&&text)micShow(micTxt+text,true)});
+  d.onPartial(({text})=>{if(micBusy&&text){micPart=text;micShow(micTxt+text,true)}});
   d.onFinal(({text})=>{if(!micBusy)return;micTxt=(micTxt+text).trim();micShow(micTxt,false);clearTimeout(micTimer);micTimer=setTimeout(()=>d.stop().catch(()=>{}),900)});
   d.onState(({state,reason})=>{micUi(state!=='idle');if(state==='idle'&&micBusy){micBusy=false;clearTimeout(micTimer);
-   if(micTxt)micJudge([micTxt]);else micErr(reason)}});
+   const t=micTxt||micPart.trim();if(t)micJudge([t]);
+   else if(SRC&&['unavailable','upstream_error'].includes(reason)){dict=null;micErr(reason,'Claude');$('#micst').textContent+=' Переключаюсь на распознавание браузера — нажмите ещё раз.'}
+   else micErr(reason,'Claude')}});
  });
 }
 function micShow(t,tmp){const e=$('#heard');if(e){e.textContent=t;e.classList.toggle('tmp',tmp)}}
 function micUi(on){const b=$('#micb');if(b)b.classList.toggle('on',on);const st=$('#micst');if(st)st.textContent=on?'Слушаю… говорите':'Нажмите и говорите'}
-function micErr(r){
+function micErr(r,via){
  const M={not_granted:'Нет доступа к микрофону. Разрешите его в настройках артефакта или напишите слово.',
   'not-allowed':'Нет доступа к микрофону — голосовой ввод здесь недоступен. Можно написать слово.',
   unavailable:'Распознавание речи здесь недоступно — напишите слово.','audio-capture':'Микрофон не найден.',
-  rate_limited:'Слишком много запросов — попробуйте через пару секунд.','no-speech':'Ничего не услышал — попробуйте ещё раз.'};
- const st=$('#micst');if(st)st.textContent=M[r]||'Ничего не услышал — нажмите и скажите ещё раз.';
+  rate_limited:'Слишком много запросов — попробуйте через пару секунд.',network:'Распознавание речи браузера не достучалось до сервера (в Edge так бывает) — попробуйте в Chrome.',upstream_error:'Сервис распознавания не ответил — попробуйте ещё раз.','service-not-allowed':'Браузер запретил распознавание речи на этой странице — попробуйте в Chrome.','no-speech':'Ничего не услышал — попробуйте ещё раз.'};
+ const st=$('#micst');if(st)st.innerHTML=esc(M[r]||'Ничего не услышал — нажмите и скажите ещё раз.')+`<br><small style="opacity:.6">код: ${esc(via||micVia||'?')} / ${esc(r||'пусто')}</small>`;
  if(r==='not_granted'||r==='not-allowed'||r==='unavailable')LS.set('wz-mic','off');
 }
 function micStart(){
  if(micBusy){micStop(false);return}
- micTxt='';micAlts=[];micShow('',true);
+ micTxt='';micPart='';micAlts=[];micShow('',true);micVia=dict?'Claude':'браузер';
  if(dict){micBusy=true;dict.start({language:'de'}).catch(e=>{micBusy=false;micUi(false);
    if(e?.code==='unavailable'&&SRC){dict=null;micStart();return}micErr(e?.code)});return}
  if(!SRC)return;
  const r=micRec=new SRC();r.lang='de-DE';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;micBusy=true;micUi(true);
  r.onresult=e=>{const res=e.results[e.results.length-1];
-  if(res.isFinal){micAlts=[...res].map(a=>a.transcript);micShow(micAlts[0],false)}else micShow(res[0].transcript,true)};
- r.onerror=e=>{micBusy=false;micUi(false);micErr(e.error)};
- r.onend=()=>{micUi(false);if(!micBusy)return;micBusy=false;if(micAlts.length)micJudge(micAlts);else micErr('no-speech')};
+  if(res.isFinal){micAlts=[...res].map(a=>a.transcript);micShow(micAlts[0],false)}else{micPart=res[0].transcript;micShow(micPart,true)}};
+ r.onerror=e=>{micBusy=false;micUi(false);if(micPart.trim()&&e.error==='no-speech')return micJudge([micPart]);micErr(e.error,'браузер')};
+ r.onend=()=>{micUi(false);if(!micBusy)return;micBusy=false;if(micAlts.length)micJudge(micAlts);else if(micPart.trim())micJudge([micPart]);else micErr('no-speech','браузер')};
  try{r.start()}catch{micBusy=false;micUi(false)}
 }
 function micStop(silent){
